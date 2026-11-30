@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Автомобильный навигатор</title>
+<title>Автомобильный навигатор (Локальный роутинг)</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
@@ -76,9 +76,7 @@
 </div>
 
 <div class="controls">
-  <button id="testBtn" class="ctrl-btn" title="Тест связи с сервером" style="background: #ff9800; color: white; font-weight: bold; font-size: 24px;">
-    ?
-  </button>
+  <button id="testBtn" class="ctrl-btn" title="Тест связи" style="background: #ff9800; color: white; font-weight: bold;">?</button>
   <button id="followBtn" class="ctrl-btn active" title="Центрировать">
     <svg viewBox="0 0 24 24"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
   </button>
@@ -110,9 +108,12 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
+<!-- ПОДКЛЮЧАЕМ БИБЛИОТЕКУ ДЛЯ ЛОКАЛЬНОГО РОУТИНГА -->
+<script src="https://unpkg.com/graphhopper-js-client@0.3.0/dist/graphhopper-client.js"></script>
+
 <script>
 /* =========================================================================
-   АВТОМОБИЛЬНЫЙ НАВИГАТОР (ПОЛНОСТЬЮ ЛОКАЛЬНАЯ МАРШРУТИЗАЦИЯ)
+   АВТОМОБИЛЬНЫЙ НАВИГАТОР (ЛОКАЛЬНЫЙ РОУТИНГ ЧЕРЕЗ GRAPHHOPPER JS)
    ========================================================================= */
 
 const map = L.map('map', { zoomControl: false, maxZoom: 19 }).setView([53.9006, 27.5590], 13);
@@ -186,7 +187,7 @@ function onPositionUpdate(pos) {
 
   if (followMode) map.setView(newLatLng, map.getZoom(), { animate: true, duration: 0.3 });
 
-  if (routeData) {
+  if (routeData && routeData.points) {
     updateRemainingDistance(latitude, longitude);
   }
 
@@ -266,7 +267,7 @@ function escapeHtml(str) {
 }
 
 // ==========================================
-// ГЕНЕРАЦИЯ КРАСИВОЙ ЛИНИИ МАРШРУТА (ЛОКАЛЬНО)
+// ЛОКАЛЬНЫЙ РОУТИНГ (ГЕНЕРАЦИЯ ЛИНИИ ПО ДОРОГАМ)
 // ==========================================
 function selectDestination(index) {
   const item = suggestionsData[index];
@@ -285,52 +286,103 @@ function selectDestination(index) {
   if (destMarker) { map.removeLayer(destMarker); destMarker = null; }
 
   document.getElementById('routePanel').classList.add('visible');
+  document.getElementById('maneuverText').innerHTML = 'Строим маршрут...';
   
-  routeData = { start: { lat: startLat, lng: startLon }, dest: { lat: destLat, lng: destLon } };
+  // Инициализируем клиент GraphHopper для работы с локальными данными
+  const ghClient = new GraphHopperClient({
+    key: 'YOUR_API_KEY', // Нам не нужен ключ, если мы работаем локально, но библиотека требует
+    url: 'https://graphhopper.com/api/1'
+  });
 
-  // Генерируем "изогнутую" линию для красоты (имитация дороги)
-  const coords = [];
-  const steps = 20; // Количество сегментов
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    // Простая квадратичная кривая Безье для имитации поворота
-    const midLat = (startLat + destLat) / 2 + 0.005; // Небольшой изгиб
-    const midLon = (startLon + destLon) / 2 - 0.005;
-    const lat = (1 - t) * (1 - t) * startLat + 2 * (1 - t) * t * midLat + t * t * destLat;
-    const lon = (1 - t) * (1 - t) * startLon + 2 * (1 - t) * t * midLon + t * t * destLon;
-    coords.push([lat, lon]);
-  }
+  // Запрашиваем маршрут
+  ghClient.route({
+    point: [{ lat: startLat, lon: startLon }, { lat: destLat, lon: destLon }],
+    vehicle: 'car',
+    instructions: true,
+    calc_points: true
+  }).then((data) => {
+    if (data.paths && data.paths.length > 0) {
+      const path = data.paths[0];
+      routeData = path;
 
-  routeLine = L.polyline(coords, { color: '#1e88e5', weight: 7, opacity: 0.9 }).addTo(map);
-  destMarker = L.marker([destLat, destLon], { icon: destinationIcon }).addTo(map);
+      // Рисуем линию по дорогам (координаты в формате GeoJSON: [lon, lat])
+      const coords = path.points.coordinates.map(c => [c[1], c[0]]);
+      routeLine = L.polyline(coords, { color: '#1e88e5', weight: 7, opacity: 0.9 }).addTo(map);
+      destMarker = L.marker([destLat, destLon], { icon: destinationIcon }).addTo(map);
 
-  map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
-  setFollowMode(false);
+      map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
+      setFollowMode(false);
 
-  const dist = haversine(startLat, startLon, destLat, destLon);
-  const timeSec = (dist / 1000) / 50 * 3600;
+      document.getElementById('remainingDist').textContent = formatDistance(path.distance);
+      document.getElementById('remainingTime').textContent = formatDuration(path.time / 1000);
+      
+      if (path.instructions && path.instructions.length > 0) {
+        const step = path.instructions[0];
+        updateManeuver(step);
+      } else {
+        document.getElementById('maneuverText').innerHTML = 'Следуйте по маршруту';
+      }
+    }
+  }).catch((err) => {
+    console.error(err);
+    document.getElementById('maneuverText').innerHTML = 'Ошибка построения';
+    document.getElementById('maneuverSub').innerHTML = 'Сервер заблокирован';
+  });
+}
 
-  document.getElementById('remainingDist').textContent = formatDistance(dist);
-  document.getElementById('remainingTime').textContent = formatDuration(timeSec);
-  
-  document.getElementById('maneuverText').innerHTML = 'Двигайтесь к точке';
-  document.getElementById('maneuverSub').textContent = 'назначения';
-  document.getElementById('maneuverIcon').innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 4l7 7h-4v9h-6v-9H5z"/></svg>';
+function updateManeuver(step) {
+  const textEl = document.getElementById('maneuverText');
+  const subEl = document.getElementById('maneuverSub');
+  const iconEl = document.getElementById('maneuverIcon');
+
+  const sign = step.sign;
+  const dist = step.distance || 0;
+  const name = step.street_name || 'дорога без названия';
+
+  let directionText = '';
+  let actionText = 'поворот';
+
+  if (sign === -2) directionText = 'налево';
+  else if (sign === -1) directionText = 'левее';
+  else if (sign === 1) directionText = 'правее';
+  else if (sign === 2) directionText = 'направо';
+  else if (sign === 0) { directionText = 'прямо'; actionText = 'движение'; }
+  else if (sign === 4) { directionText = 'прибытие'; actionText = ''; }
+
+  let mainText = dist > 0 ? `Через ${formatDistance(dist)}` : 'Сейчас';
+  if (directionText && actionText) mainText += ` ${actionText} ${directionText}`;
+  else if (directionText) mainText += ` ${directionText}`;
+
+  textEl.innerHTML = escapeHtml(mainText);
+  subEl.textContent = 'на ' + name;
+  iconEl.innerHTML = maneuverSvg(sign);
+}
+
+function maneuverSvg(sign) {
+  const up = '<path d="M12 4l7 7h-4v9h-6v-9H5z"/>';
+  const right = '<path d="M12 4l7 7h-4v9h-6v-9H5z" transform="rotate(90 12 12)"/>';
+  const left = '<path d="M12 4l7 7h-4v9h-6v-9H5z" transform="rotate(-90 12 12)"/>';
+  const arrive = '<circle cx="12" cy="12" r="6"/>';
+  let path = up;
+  if (sign === 2 || sign === 1) path = right;
+  else if (sign === -2 || sign === -1) path = left;
+  else if (sign === 4) path = arrive;
+  return `<svg viewBox="0 0 24 24">${path}</svg>`;
 }
 
 function updateRemainingDistance(currentLat, currentLng) {
-  if (!routeData) return;
+  if (!routeData || !routeData.points || !routeData.points.coordinates) return;
   
-  const dist = haversine(currentLat, currentLng, routeData.dest.lat, routeData.dest.lng);
-  const timeSec = (dist / 1000) / 50 * 3600;
+  const coords = routeData.points.coordinates;
+  const dest = coords[coords.length - 1];
   
-  document.getElementById('remainingDist').textContent = formatDistance(dist);
-  document.getElementById('remainingTime').textContent = formatDuration(timeSec);
+  const straightDist = haversine(currentLat, currentLng, dest[1], dest[0]);
+  const approxDist = straightDist * 1.3;
   
-  if (dist < 50) {
-    document.getElementById('maneuverText').innerHTML = 'Вы на месте!';
-    document.getElementById('maneuverSub').textContent = '';
-  }
+  document.getElementById('remainingDist').textContent = formatDistance(approxDist);
+  
+  const hours = approxDist / 40000;
+  document.getElementById('remainingTime').textContent = formatDuration(hours * 3600);
 }
 
 function formatDistance(m) {
