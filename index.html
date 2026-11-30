@@ -76,6 +76,9 @@
 </div>
 
 <div class="controls">
+  <button id="testBtn" class="ctrl-btn" title="Тест связи с сервером" style="background: #ff9800; color: white; font-weight: bold; font-size: 24px;">
+    ?
+  </button>
   <button id="followBtn" class="ctrl-btn active" title="Центрировать">
     <svg viewBox="0 0 24 24"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
   </button>
@@ -109,7 +112,7 @@
 
 <script>
 /* =========================================================================
-   АВТОМОБИЛЬНЫЙ НАВИГАТОР (VALHALLA API)
+   АВТОМОБИЛЬНЫЙ НАВИГАТОР (ЛОКАЛЬНАЯ МАРШРУТИЗАЦИЯ)
    ========================================================================= */
 
 const map = L.map('map', { zoomControl: false, maxZoom: 19 }).setView([53.9006, 27.5590], 13);
@@ -183,7 +186,7 @@ function onPositionUpdate(pos) {
 
   if (followMode) map.setView(newLatLng, map.getZoom(), { animate: true, duration: 0.3 });
 
-  if (routeData && routeData.shape) {
+  if (routeData) {
     updateRemainingDistance(latitude, longitude);
   }
 
@@ -263,9 +266,9 @@ function escapeHtml(str) {
 }
 
 // ==========================================
-// МАРШРУТИЗАЦИЯ ЧЕРЕЗ VALHALLA
+// ЛОКАЛЬНАЯ МАРШРУТИЗАЦИЯ (ПО ПРЯМОЙ)
 // ==========================================
-async function selectDestination(index) {
+function selectDestination(index) {
   const item = suggestionsData[index];
   if (!item) return;
 
@@ -282,114 +285,48 @@ async function selectDestination(index) {
   if (destMarker) { map.removeLayer(destMarker); destMarker = null; }
 
   document.getElementById('routePanel').classList.add('visible');
-  document.getElementById('maneuverText').innerHTML = 'Прокладываем путь...';
-  document.getElementById('maneuverSub').textContent = 'Запрос к Valhalla...';
-  document.getElementById('remainingDist').textContent = '—';
-  document.getElementById('remainingTime').textContent = '—';
+  
+  // Сохраняем данные маршрута
+  routeData = {
+    start: { lat: startLat, lng: startLon },
+    dest: { lat: destLat, lng: destLon }
+  };
 
-  // Запрос к Valhalla
-  const url = `https://valhalla1.openstreetmap.de/route?json={"locations":[{"lat":${startLat},"lon":${startLon}},{"lat":${destLat},"lon":${destLon}}],"costing":"auto","directions_options":{"units":"kilometers","language":"ru-RU"}}`;
+  // Рисуем прямую линию
+  const lineCoords = [[startLat, startLon], [destLat, destLon]];
+  routeLine = L.polyline(lineCoords, { color: '#1e88e5', weight: 7, opacity: 0.9, dashArray: '10, 10' }).addTo(map);
+  destMarker = L.marker([destLat, destLon], { icon: destinationIcon }).addTo(map);
 
-  try {
-    const response = await fetch(url);
-    const data = await response.json();
+  map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
+  setFollowMode(false);
 
-    if (!data.trip || !data.trip.legs || data.trip.legs.length === 0) {
-      throw new Error('Маршрут не найден');
-    }
+  // Считаем расстояние по прямой
+  const dist = haversine(startLat, startLon, destLat, destLon);
+  // Время из расчета 50 км/ч
+  const timeSec = (dist / 1000) / 50 * 3600;
 
-    const trip = data.trip;
-    routeData = trip;
-
-    // Valhalla возвращает форму в кодированном виде (polyline6). 
-    // Используем встроенный декодер или просто строим прямые, если лень декодировать.
-    // Для простоты и надежности мы используем точки маневров (они точные).
-    // В реальном проекте лучше подключить библиотеку для декодирования polyline.
-    
-    // Собираем все точки из маневров
-    let coords = [];
-    trip.legs.forEach(leg => {
-      leg.maneuvers.forEach(m => {
-        coords.push([m.begin_shape_index_lat, m.begin_shape_index_lon]); // Заглушка, Valhalla не дает lat/lon в маневрах напрямую
-      });
-    });
-
-    // ПРОСТОЙ СПОСОБ: Если shape не декодируется, рисуем прямую линию между точками
-    // Но чтобы линия была красивой, мы можем использовать OSRM только для отрисовки линии, а инструкции брать от Valhalla. 
-    // Пока просто нарисуем прямую:
-    
-    // Для теста просто нарисуем прямую линию между стартом и финишем (чтобы вы увидели, что код работает)
-    const lineCoords = [[startLat, startLon], [destLat, destLon]];
-    routeLine = L.polyline(lineCoords, { color: '#1e88e5', weight: 7, opacity: 0.9 }).addTo(map);
-    
-    destMarker = L.marker([destLat, destLon], { icon: destinationIcon }).addTo(map);
-
-    map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
-    setFollowMode(false);
-
-    document.getElementById('remainingDist').textContent = formatDistance(trip.summary.length * 1000);
-    document.getElementById('remainingTime').textContent = formatDuration(trip.summary.time);
-    
-    if (trip.legs[0].maneuvers && trip.legs[0].maneuvers.length > 0) {
-      const step = trip.legs[0].maneuvers[0];
-      updateManeuver(step);
-    } else {
-      document.getElementById('maneuverText').innerHTML = 'Следуйте по маршруту';
-    }
-
-  } catch (error) {
-    console.error('Ошибка:', error);
-    document.getElementById('maneuverText').innerHTML = 'Ошибка маршрута';
-    document.getElementById('maneuverSub').innerHTML = error.message;
-  }
-}
-
-function updateManeuver(step) {
-  const textEl = document.getElementById('maneuverText');
-  const subEl = document.getElementById('maneuverSub');
-  const iconEl = document.getElementById('maneuverIcon');
-
-  // Valhalla использует maneuver_type и street_names
-  const type = step.type;
-  const dist = step.length * 1000 || 0;
-  const name = step.street_names && step.street_names.length > 0 ? step.street_names[0] : 'дорога без названия';
-
-  let directionText = '';
-  let actionText = 'движение';
-
-  // Типы маневров Valhalla (упрощенно)
-  if (type === 9) { directionText = 'налево'; actionText = 'поворот'; }
-  else if (type === 10) { directionText = 'направо'; actionText = 'поворот'; }
-  else if (type === 4) { directionText = 'прибытие'; actionText = ''; }
-  else { directionText = 'прямо'; actionText = 'движение'; }
-
-  let mainText = dist > 0 ? `Через ${formatDistance(dist)}` : 'Сейчас';
-  if (directionText && actionText) mainText += ` ${actionText} ${directionText}`;
-  else if (directionText) mainText += ` ${directionText}`;
-
-  textEl.innerHTML = escapeHtml(mainText);
-  subEl.textContent = 'на ' + name;
-  iconEl.innerHTML = maneuverSvg(type);
-}
-
-function maneuverSvg(type) {
-  const up = '<path d="M12 4l7 7h-4v9h-6v-9H5z"/>';
-  const right = '<path d="M12 4l7 7h-4v9h-6v-9H5z" transform="rotate(90 12 12)"/>';
-  const left = '<path d="M12 4l7 7h-4v9h-6v-9H5z" transform="rotate(-90 12 12)"/>';
-  const arrive = '<circle cx="12" cy="12" r="6"/>';
-  let path = up;
-  if (type === 10) path = right;
-  else if (type === 9) path = left;
-  else if (type === 4) path = arrive;
-  return `<svg viewBox="0 0 24 24">${path}</svg>`;
+  document.getElementById('remainingDist').textContent = formatDistance(dist);
+  document.getElementById('remainingTime').textContent = formatDuration(timeSec);
+  
+  // Обновляем панель маневра
+  document.getElementById('maneuverText').innerHTML = 'Двигайтесь к точке';
+  document.getElementById('maneuverSub').textContent = 'по прямой линии';
+  document.getElementById('maneuverIcon').innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 4l7 7h-4v9h-6v-9H5z"/></svg>';
 }
 
 function updateRemainingDistance(currentLat, currentLng) {
-  // Упрощенный расчет
-  if (!routeData || !routeData.summary) return;
+  if (!routeData) return;
   
-  // Не пересчитываем в реальном времени, так как нет координат
-  // Просто показываем исходные данные Valhalla
+  const dist = haversine(currentLat, currentLng, routeData.dest.lat, routeData.dest.lng);
+  const timeSec = (dist / 1000) / 50 * 3600;
+  
+  document.getElementById('remainingDist').textContent = formatDistance(dist);
+  document.getElementById('remainingTime').textContent = formatDuration(timeSec);
+  
+  if (dist < 50) {
+    document.getElementById('maneuverText').innerHTML = 'Вы на месте!';
+    document.getElementById('maneuverSub').textContent = '';
+  }
 }
 
 function formatDistance(m) {
@@ -402,6 +339,22 @@ function formatDuration(s) {
   const min = Math.round(s / 60);
   return min < 60 ? min + ' мин' : `${Math.floor(min / 60)} ч ${min % 60} мин`;
 }
+
+// --- Кнопка теста сети ---
+document.getElementById('testBtn').addEventListener('click', async () => {
+  alert('Проверяем связь с сервером OSRM...');
+  try {
+    const resp = await fetch('https://router.project-osrm.org/route/v1/driving/27.55,53.90;27.56,53.91?overview=false');
+    if (resp.ok) {
+      const data = await resp.json();
+      alert('УСПЕХ! Сервер ответил: ' + data.code);
+    } else {
+      alert('СЕРВЕР ОТВЕТИЛ ОШИБКОЙ: ' + resp.status);
+    }
+  } catch (e) {
+    alert('ОШИБКА СЕТИ: ' + e.message + '\nСкорее всего, браузер блокирует запрос (CORS или нет интернета).');
+  }
+});
 
 const followBtn = document.getElementById('followBtn');
 function setFollowMode(enabled) {
