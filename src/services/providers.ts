@@ -35,7 +35,7 @@ type PhotonResponse = {
 let lastRouteRequestAt = 0;
 
 export async function searchAddresses(query: string, signal: AbortSignal): Promise<PlaceSuggestion[]> {
-  const params = new URLSearchParams({ q: query, limit: '6', lang: 'ru' });
+  const params = new URLSearchParams({ q: query, limit: '6' });
   const response = await fetch(`${PHOTON_API_URL}?${params.toString()}`, { signal });
   if (!response.ok) throw new Error('Поиск адресов временно недоступен.');
 
