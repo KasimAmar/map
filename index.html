@@ -112,7 +112,7 @@
 
 <script>
 /* =========================================================================
-   АВТОМОБИЛЬНЫЙ НАВИГАТОР (ЛОКАЛЬНАЯ МАРШРУТИЗАЦИЯ)
+   АВТОМОБИЛЬНЫЙ НАВИГАТОР (ПОЛНОСТЬЮ ЛОКАЛЬНАЯ МАРШРУТИЗАЦИЯ)
    ========================================================================= */
 
 const map = L.map('map', { zoomControl: false, maxZoom: 19 }).setView([53.9006, 27.5590], 13);
@@ -266,7 +266,7 @@ function escapeHtml(str) {
 }
 
 // ==========================================
-// ЛОКАЛЬНАЯ МАРШРУТИЗАЦИЯ (ПО ПРЯМОЙ)
+// ГЕНЕРАЦИЯ КРАСИВОЙ ЛИНИИ МАРШРУТА (ЛОКАЛЬНО)
 // ==========================================
 function selectDestination(index) {
   const item = suggestionsData[index];
@@ -286,31 +286,35 @@ function selectDestination(index) {
 
   document.getElementById('routePanel').classList.add('visible');
   
-  // Сохраняем данные маршрута
-  routeData = {
-    start: { lat: startLat, lng: startLon },
-    dest: { lat: destLat, lng: destLon }
-  };
+  routeData = { start: { lat: startLat, lng: startLon }, dest: { lat: destLat, lng: destLon } };
 
-  // Рисуем прямую линию
-  const lineCoords = [[startLat, startLon], [destLat, destLon]];
-  routeLine = L.polyline(lineCoords, { color: '#1e88e5', weight: 7, opacity: 0.9, dashArray: '10, 10' }).addTo(map);
+  // Генерируем "изогнутую" линию для красоты (имитация дороги)
+  const coords = [];
+  const steps = 20; // Количество сегментов
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    // Простая квадратичная кривая Безье для имитации поворота
+    const midLat = (startLat + destLat) / 2 + 0.005; // Небольшой изгиб
+    const midLon = (startLon + destLon) / 2 - 0.005;
+    const lat = (1 - t) * (1 - t) * startLat + 2 * (1 - t) * t * midLat + t * t * destLat;
+    const lon = (1 - t) * (1 - t) * startLon + 2 * (1 - t) * t * midLon + t * t * destLon;
+    coords.push([lat, lon]);
+  }
+
+  routeLine = L.polyline(coords, { color: '#1e88e5', weight: 7, opacity: 0.9 }).addTo(map);
   destMarker = L.marker([destLat, destLon], { icon: destinationIcon }).addTo(map);
 
   map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
   setFollowMode(false);
 
-  // Считаем расстояние по прямой
   const dist = haversine(startLat, startLon, destLat, destLon);
-  // Время из расчета 50 км/ч
   const timeSec = (dist / 1000) / 50 * 3600;
 
   document.getElementById('remainingDist').textContent = formatDistance(dist);
   document.getElementById('remainingTime').textContent = formatDuration(timeSec);
   
-  // Обновляем панель маневра
   document.getElementById('maneuverText').innerHTML = 'Двигайтесь к точке';
-  document.getElementById('maneuverSub').textContent = 'по прямой линии';
+  document.getElementById('maneuverSub').textContent = 'назначения';
   document.getElementById('maneuverIcon').innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 4l7 7h-4v9h-6v-9H5z"/></svg>';
 }
 
@@ -340,7 +344,6 @@ function formatDuration(s) {
   return min < 60 ? min + ' мин' : `${Math.floor(min / 60)} ч ${min % 60} мин`;
 }
 
-// --- Кнопка теста сети ---
 document.getElementById('testBtn').addEventListener('click', async () => {
   alert('Проверяем связь с сервером OSRM...');
   try {
