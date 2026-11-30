@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Автомобильный навигатор (Локальный роутинг)</title>
+<title>Автомобильный навигатор</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
@@ -108,12 +108,9 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-<!-- ПОДКЛЮЧАЕМ БИБЛИОТЕКУ ДЛЯ ЛОКАЛЬНОГО РОУТИНГА -->
-<script src="https://unpkg.com/graphhopper-js-client@0.3.0/dist/graphhopper-client.js"></script>
-
 <script>
 /* =========================================================================
-   АВТОМОБИЛЬНЫЙ НАВИГАТОР (ЛОКАЛЬНЫЙ РОУТИНГ ЧЕРЕЗ GRAPHHOPPER JS)
+   АВТОМОБИЛЬНЫЙ НАВИГАТОР (ЧЕРЕЗ CORS-ПРОКСИ ALLORIGINS)
    ========================================================================= */
 
 const map = L.map('map', { zoomControl: false, maxZoom: 19 }).setView([53.9006, 27.5590], 13);
@@ -187,7 +184,7 @@ function onPositionUpdate(pos) {
 
   if (followMode) map.setView(newLatLng, map.getZoom(), { animate: true, duration: 0.3 });
 
-  if (routeData && routeData.points) {
+  if (routeData) {
     updateRemainingDistance(latitude, longitude);
   }
 
@@ -267,9 +264,9 @@ function escapeHtml(str) {
 }
 
 // ==========================================
-// ЛОКАЛЬНЫЙ РОУТИНГ (ГЕНЕРАЦИЯ ЛИНИИ ПО ДОРОГАМ)
+// МАРШРУТИЗАЦИЯ ЧЕРЕЗ CORS-ПРОКСИ
 // ==========================================
-function selectDestination(index) {
+async function selectDestination(index) {
   const item = suggestionsData[index];
   if (!item) return;
 
@@ -286,48 +283,53 @@ function selectDestination(index) {
   if (destMarker) { map.removeLayer(destMarker); destMarker = null; }
 
   document.getElementById('routePanel').classList.add('visible');
-  document.getElementById('maneuverText').innerHTML = 'Строим маршрут...';
+  document.getElementById('maneuverText').innerHTML = 'Прокладываем путь...';
+  document.getElementById('maneuverSub').textContent = 'Запрос через прокси...';
+  document.getElementById('remainingDist').textContent = '—';
+  document.getElementById('remainingTime').textContent = '—';
+
+  // Формируем оригинальный URL OSRM
+  const osrmTarget = `https://router.project-osrm.org/route/v1/driving/${startLon},${startLat};${destLon},${destLat}?overview=full&geometries=geojson&steps=true`;
   
-  // Инициализируем клиент GraphHopper для работы с локальными данными
-  const ghClient = new GraphHopperClient({
-    key: 'YOUR_API_KEY', // Нам не нужен ключ, если мы работаем локально, но библиотека требует
-    url: 'https://graphhopper.com/api/1'
-  });
+  // Оборачиваем его в надежный CORS-прокси
+  const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(osrmTarget)}`;
 
-  // Запрашиваем маршрут
-  ghClient.route({
-    point: [{ lat: startLat, lon: startLon }, { lat: destLat, lon: destLon }],
-    vehicle: 'car',
-    instructions: true,
-    calc_points: true
-  }).then((data) => {
-    if (data.paths && data.paths.length > 0) {
-      const path = data.paths[0];
-      routeData = path;
+  try {
+    const response = await fetch(proxyUrl);
+    if (!response.ok) throw new Error('Сетевая ошибка ' + response.status);
+    const data = await response.json();
 
-      // Рисуем линию по дорогам (координаты в формате GeoJSON: [lon, lat])
-      const coords = path.points.coordinates.map(c => [c[1], c[0]]);
-      routeLine = L.polyline(coords, { color: '#1e88e5', weight: 7, opacity: 0.9 }).addTo(map);
-      destMarker = L.marker([destLat, destLon], { icon: destinationIcon }).addTo(map);
-
-      map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
-      setFollowMode(false);
-
-      document.getElementById('remainingDist').textContent = formatDistance(path.distance);
-      document.getElementById('remainingTime').textContent = formatDuration(path.time / 1000);
-      
-      if (path.instructions && path.instructions.length > 0) {
-        const step = path.instructions[0];
-        updateManeuver(step);
-      } else {
-        document.getElementById('maneuverText').innerHTML = 'Следуйте по маршруту';
-      }
+    if (data.code !== 'Ok') {
+      throw new Error('OSRM: ' + (data.message || data.code));
     }
-  }).catch((err) => {
-    console.error(err);
-    document.getElementById('maneuverText').innerHTML = 'Ошибка построения';
-    document.getElementById('maneuverSub').innerHTML = 'Сервер заблокирован';
-  });
+
+    const route = data.routes[0];
+    routeData = route;
+
+    const coords = route.geometry.coordinates.map(c => [c[1], c[0]]);
+    routeLine = L.polyline(coords, { color: '#1e88e5', weight: 7, opacity: 0.9 }).addTo(map);
+
+    destMarker = L.marker([destLat, destLon], { icon: destinationIcon }).addTo(map);
+
+    map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
+    setFollowMode(false);
+
+    document.getElementById('remainingDist').textContent = formatDistance(route.distance);
+    document.getElementById('remainingTime').textContent = formatDuration(route.duration);
+    
+    if (route.legs && route.legs[0] && route.legs[0].steps && route.legs[0].steps.length > 0) {
+      const step = route.legs[0].steps[0];
+      updateManeuver(step);
+    } else {
+      document.getElementById('maneuverText').innerHTML = 'Следуйте по синему маршруту';
+      document.getElementById('maneuverSub').textContent = '';
+    }
+
+  } catch (error) {
+    console.error('Ошибка:', error);
+    document.getElementById('maneuverText').innerHTML = 'Ошибка маршрута';
+    document.getElementById('maneuverSub').innerHTML = error.message;
+  }
 }
 
 function updateManeuver(step) {
@@ -335,45 +337,49 @@ function updateManeuver(step) {
   const subEl = document.getElementById('maneuverSub');
   const iconEl = document.getElementById('maneuverIcon');
 
-  const sign = step.sign;
+  const type = step.maneuver ? step.maneuver.type : '';
+  const modifier = step.maneuver ? step.maneuver.modifier : '';
   const dist = step.distance || 0;
-  const name = step.street_name || 'дорога без названия';
+  const name = step.name || 'дорога без названия';
 
-  let directionText = '';
-  let actionText = 'поворот';
-
-  if (sign === -2) directionText = 'налево';
-  else if (sign === -1) directionText = 'левее';
-  else if (sign === 1) directionText = 'правее';
-  else if (sign === 2) directionText = 'направо';
-  else if (sign === 0) { directionText = 'прямо'; actionText = 'движение'; }
-  else if (sign === 4) { directionText = 'прибытие'; actionText = ''; }
+  const directionText = modifierToText(modifier);
+  const actionText = typeToAction(type);
 
   let mainText = dist > 0 ? `Через ${formatDistance(dist)}` : 'Сейчас';
-  if (directionText && actionText) mainText += ` ${actionText} ${directionText}`;
-  else if (directionText) mainText += ` ${directionText}`;
+  mainText += directionText ? ` ${actionText} ${directionText}` : ` ${actionText}`;
 
   textEl.innerHTML = escapeHtml(mainText);
   subEl.textContent = 'на ' + name;
-  iconEl.innerHTML = maneuverSvg(sign);
+  iconEl.innerHTML = maneuverSvg(type, modifier);
 }
 
-function maneuverSvg(sign) {
+function typeToAction(type) {
+  const dict = { 'turn': 'поворот', 'new name': 'продолжайте', 'merge': 'слияние', 'on ramp': 'выезд', 'off ramp': 'съезд', 'fork': 'развилка', 'roundabout': 'круговое', 'continue': 'продолжайте', 'arrive': 'прибытие', 'depart': 'начните движение' };
+  return dict[type] || type || 'движение';
+}
+
+function modifierToText(mod) {
+  const dict = { 'left': 'налево', 'right': 'направо', 'slight left': 'левее', 'slight right': 'правее', 'sharp left': 'резко налево', 'sharp right': 'резко направо', 'uturn': 'разворот', 'straight': 'прямо' };
+  return dict[mod] || '';
+}
+
+function maneuverSvg(type, modifier) {
   const up = '<path d="M12 4l7 7h-4v9h-6v-9H5z"/>';
   const right = '<path d="M12 4l7 7h-4v9h-6v-9H5z" transform="rotate(90 12 12)"/>';
   const left = '<path d="M12 4l7 7h-4v9h-6v-9H5z" transform="rotate(-90 12 12)"/>';
-  const arrive = '<circle cx="12" cy="12" r="6"/>';
+  const uTurn = '<path d="M8 4v6a4 4 0 0 0 8 0V6l3 3 1-1-5-5-5 5 1 1 3-3v4a2 2 0 0 1-4 0V4z"/>';
   let path = up;
-  if (sign === 2 || sign === 1) path = right;
-  else if (sign === -2 || sign === -1) path = left;
-  else if (sign === 4) path = arrive;
+  if (modifier && modifier.includes('right')) path = right;
+  else if (modifier && modifier.includes('left')) path = left;
+  else if (modifier === 'uturn') path = uTurn;
+  else if (type === 'arrive') path = '<circle cx="12" cy="12" r="6"/>';
   return `<svg viewBox="0 0 24 24">${path}</svg>`;
 }
 
 function updateRemainingDistance(currentLat, currentLng) {
-  if (!routeData || !routeData.points || !routeData.points.coordinates) return;
+  if (!routeData || !routeData.geometry || !routeData.geometry.coordinates) return;
   
-  const coords = routeData.points.coordinates;
+  const coords = routeData.geometry.coordinates;
   const dest = coords[coords.length - 1];
   
   const straightDist = haversine(currentLat, currentLng, dest[1], dest[0]);
@@ -397,9 +403,9 @@ function formatDuration(s) {
 }
 
 document.getElementById('testBtn').addEventListener('click', async () => {
-  alert('Проверяем связь с сервером OSRM...');
+  alert('Проверяем связь с сервером OSRM через прокси...');
   try {
-    const resp = await fetch('https://router.project-osrm.org/route/v1/driving/27.55,53.90;27.56,53.91?overview=false');
+    const resp = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent('https://router.project-osrm.org/route/v1/driving/27.55,53.90;27.56,53.91?overview=false'));
     if (resp.ok) {
       const data = await resp.json();
       alert('УСПЕХ! Сервер ответил: ' + data.code);
@@ -407,7 +413,7 @@ document.getElementById('testBtn').addEventListener('click', async () => {
       alert('СЕРВЕР ОТВЕТИЛ ОШИБКОЙ: ' + resp.status);
     }
   } catch (e) {
-    alert('ОШИБКА СЕТИ: ' + e.message + '\nСкорее всего, браузер блокирует запрос (CORS или нет интернета).');
+    alert('ОШИБКА СЕТИ: ' + e.message);
   }
 });
 
