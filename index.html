@@ -25,36 +25,36 @@
   .suggestion-item small { display: block; color: #777; font-size: 15px; margin-top: 3px; }
 
   .controls { position: absolute; right: 12px; top: 90px; z-index: 1000; display: flex; flex-direction: column; gap: 12px; }
-  .ctrl-btn { width: 64px; height: 64px; border-radius: 50%; border: none; background: #ffffff; color: #1e88e5; font-size: 26px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 18px rgba(0,0,0,0.35); cursor: pointer; transition: transform 0.1s, background 0.2s; }
+  .ctrl-btn { width: 68px; height: 68px; border-radius: 50%; border: none; background: #ffffff; color: #1e88e5; font-size: 30px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 18px rgba(0,0,0,0.35); cursor: pointer; transition: transform 0.1s, background 0.2s; }
   .ctrl-btn:active { transform: scale(0.92); }
   .ctrl-btn.active { background: #1e88e5; color: #fff; }
-  .ctrl-btn svg { width: 32px; height: 32px; fill: currentColor; }
+  .ctrl-btn svg { width: 34px; height: 34px; fill: currentColor; }
 
-  .speedometer { position: absolute; left: 12px; bottom: 12px; z-index: 1000; background: rgba(20,20,20,0.9); color: #fff; border-radius: 18px; padding: 10px 20px; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,0.5); border: 2px solid #1e88e5; min-width: 125px; }
+  .speedometer { position: absolute; left: 12px; bottom: 12px; z-index: 1000; background: rgba(20,20,20,0.88); color: #fff; border-radius: 18px; padding: 10px 18px; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,0.5); border: 2px solid #1e88e5; min-width: 135px; }
   .speedometer .value { font-size: 54px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
   .speedometer .unit { font-size: 16px; color: #90caf9; letter-spacing: 1px; margin-top: 2px; }
-  .speedometer .gps-status { font-size: 11px; color: #81c784; margin-top: 4px; white-space: nowrap; }
-  .speedometer .gps-status.err { color: #e57373; }
+  .speedometer .gps-status { font-size: 12px; color: #81c784; margin-top: 4px; font-weight: 600; }
+  .speedometer .gps-status.warn { color: #ffb74d; }
 
-  .route-panel { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 999; background: rgba(20,20,20,0.94); color: #fff; border-radius: 18px; padding: 16px 20px; box-shadow: 0 6px 24px rgba(0,0,0,0.6); border: 2px solid #1e88e5; display: none; flex-direction: column; gap: 12px; margin-left: 150px; }
+  .route-panel { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 999; background: rgba(20,20,20,0.94); color: #fff; border-radius: 18px; padding: 16px 20px; box-shadow: 0 6px 24px rgba(0,0,0,0.6); border: 2px solid #1e88e5; display: none; flex-direction: column; gap: 12px; margin-left: 160px; }
   .route-panel.visible { display: flex; }
   .route-maneuver { display: flex; align-items: center; gap: 16px; }
-  .maneuver-icon { width: 60px; height: 60px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #1e88e5; border-radius: 14px; }
-  .maneuver-icon svg { width: 42px; height: 42px; fill: #fff; }
-  .maneuver-text { font-size: 22px; font-weight: 600; line-height: 1.2; flex: 1; }
-  .maneuver-text small { display: block; font-size: 15px; color: #90caf9; font-weight: 400; margin-top: 4px; word-break: break-word; }
+  .maneuver-icon { width: 62px; height: 62px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #1e88e5; border-radius: 14px; }
+  .maneuver-icon svg { width: 44px; height: 44px; fill: #fff; }
+  .maneuver-text { font-size: 23px; font-weight: 600; line-height: 1.2; flex: 1; }
+  .maneuver-text small { display: block; font-size: 16px; color: #90caf9; font-weight: 400; margin-top: 4px; word-break: break-word; }
   
-  .route-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid #333; padding-top: 10px; flex-wrap: wrap; }
-  .route-stats { display: flex; gap: 22px; font-size: 17px; color: #ccc; }
+  .route-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #333; padding-top: 12px; flex-wrap: wrap; }
+  .route-stats { display: flex; gap: 22px; font-size: 18px; color: #ccc; }
   .route-stats b { color: #fff; font-size: 21px; font-weight: 700; }
-
+  
   .route-actions { display: flex; gap: 10px; }
-  .btn-go { background: #2e7d32; color: #fff; border: none; border-radius: 12px; padding: 12px 26px; font-size: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(46,125,50,0.4); }
+  .btn-go { background: #2e7d32; color: #fff; border: none; border-radius: 12px; padding: 12px 24px; font-size: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(46,125,50,0.4); }
   .btn-go:active { transform: scale(0.95); background: #1b5e20; }
-  .btn-cancel { background: #c62828; color: #fff; border: none; border-radius: 12px; padding: 12px 18px; font-size: 18px; font-weight: 600; cursor: pointer; }
-  .btn-cancel:active { transform: scale(0.95); background: #8e0000; }
+  .btn-stop { background: #c62828; color: #fff; border: none; border-radius: 12px; padding: 12px 18px; font-size: 18px; font-weight: 600; cursor: pointer; }
+  .btn-stop:active { transform: scale(0.95); background: #8e0000; }
 
-  body.night .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.92); }
+  body.night .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.95); }
   body.night .search-input { background: #1c1c1e; color: #fff; border-color: #555; }
   body.night .search-input::placeholder { color: #aaa; }
   body.night .suggestions { background: #1c1c1e; }
@@ -67,11 +67,11 @@
   .car-marker { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
   .car-marker svg { width: 56px; height: 56px; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); transition: transform 0.25s linear; }
 
-  @media (max-width: 750px) {
+  @media (max-width: 760px) {
+    .speedometer { padding: 8px 14px; min-width: 115px; }
     .speedometer .value { font-size: 44px; }
-    .route-panel { margin-left: 12px; bottom: 165px; }
+    .route-panel { margin-left: 12px; bottom: 135px; }
     .maneuver-text { font-size: 19px; }
-    .btn-go { padding: 10px 20px; font-size: 18px; }
   }
 </style>
 </head>
@@ -102,7 +102,7 @@
 <div class="speedometer">
   <div class="value" id="speedValue">0</div>
   <div class="unit">км/ч</div>
-  <div class="gps-status" id="gpsStatus">Поиск GPS...</div>
+  <div class="gps-status warn" id="gpsStatus">Поиск GPS...</div>
 </div>
 
 <div id="routePanel" class="route-panel">
@@ -122,7 +122,7 @@
     </div>
     <div class="route-actions">
       <button id="goBtn" class="btn-go">Поехали!</button>
-      <button id="cancelBtn" class="btn-cancel">Сброс</button>
+      <button id="stopBtn" class="btn-stop">Сброс</button>
     </div>
   </div>
 </div>
@@ -136,156 +136,132 @@ const dayTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png
 dayTiles.addTo(map);
 let isNight = false;
 
+let voiceEnabled = true;
+let lastSpokenText = '';
+
+function speak(text) {
+  if (!voiceEnabled || !('speechSynthesis' in window)) return;
+  if (text === lastSpokenText) return;
+  lastSpokenText = text;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'ru-RU';
+  utterance.rate = 1.05;
+  window.speechSynthesis.speak(utterance);
+}
+
+const voiceBtn = document.getElementById('voiceBtn');
+voiceBtn.addEventListener('click', function() {
+  voiceEnabled = !voiceEnabled;
+  voiceBtn.classList.toggle('active', voiceEnabled);
+  document.getElementById('voiceIconOn').style.display = voiceEnabled ? 'block' : 'none';
+  document.getElementById('voiceIconOff').style.display = voiceEnabled ? 'none' : 'block';
+  if (voiceEnabled) {
+    lastSpokenText = '';
+    speak('Голосовые подсказки включены');
+  } else if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+});
+
 const carIcon = L.divIcon({
   className: 'car-marker',
   html: '<svg id="carSvg" viewBox="0 0 48 48"><polygon points="24,4 40,40 24,32 8,40" fill="#1e88e5" stroke="#ffffff" stroke-width="2"/></svg>',
-  iconSize: L.point(56, 56),
-  iconAnchor: L.point(28, 28)
+  iconSize: [56, 56],
+  iconAnchor: [28, 28]
 });
 
 let carMarker = L.marker([53.9006, 27.5590], { icon: carIcon, zIndexOffset: 1000, interactive: false }).addTo(map);
 let carState = { lat: 53.9006, lng: 27.5590, heading: 0, speedKmh: 0 };
 let followMode = true;
-let lastPosition = null;
+let lastFix = null;
 let smoothSpeed = 0;
-let gpsGotFix = false;
 
 let routeLine = null;
 let routeData = null;
+let routeCoords = [];
 let destMarker = null;
-let isNavigating = false;
+let destCoords = null;
 let routeSteps = [];
 let currentStepIndex = 0;
-let lastSpokenStep = -1;
+let isNavigating = false;
+let isRerouting = false;
+let lastRerouteTime = 0;
+const OFF_ROUTE_THRESHOLD_METERS = 45;
 
 const destinationIcon = L.divIcon({
   className: '',
   html: '<div style="width:40px;height:40px;background:#e53935;border:4px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.5);"><div style="width:14px;height:14px;background:#fff;border-radius:50%;"></div></div>',
-  iconSize: L.point(40, 40),
-  iconAnchor: L.point(20, 20)
+  iconSize: [40, 40],
+  iconAnchor: [20, 20]
 });
-
-// ==========================================
-// ГОЛОСОВОЙ СИНТЕЗАТОР
-// ==========================================
-let voiceEnabled = true;
-const voiceBtn = document.getElementById('voiceBtn');
-const voiceIconOn = document.getElementById('voiceIconOn');
-const voiceIconOff = document.getElementById('voiceIconOff');
-
-function speak(text) {
-  if (!voiceEnabled || !('speechSynthesis' in window)) return;
-  try {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'ru-RU';
-    utterance.rate = 1.05;
-    window.speechSynthesis.speak(utterance);
-  } catch (e) {
-    console.warn('Ошибка синтезатора речи:', e);
-  }
-}
-
-voiceBtn.addEventListener('click', function() {
-  voiceEnabled = !voiceEnabled;
-  voiceBtn.classList.toggle('active', voiceEnabled);
-  voiceIconOn.style.display = voiceEnabled ? 'block' : 'none';
-  voiceIconOff.style.display = voiceEnabled ? 'none' : 'block';
-  if (voiceEnabled) speak('Голосовые подсказки включены');
-  else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-});
-
-// ==========================================
-// ГЕОЛОКАЦИЯ И СКОРОСТЬ ДЛЯ CHROME ANDROID
-// ==========================================
-const gpsStatusEl = document.getElementById('gpsStatus');
 
 function startGeolocation() {
+  const gpsStatusEl = document.getElementById('gpsStatus');
   if (!('geolocation' in navigator)) {
     gpsStatusEl.textContent = 'Нет GPS';
-    gpsStatusEl.classList.add('err');
     return;
   }
-
-  // Запрашиваем разовую точку для быстрого старта
-  navigator.geolocation.getCurrentPosition(
-    onPositionUpdate,
-    function(err) { handleGpsError(err); },
-    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-  );
-
-  // Постоянное отслеживание движения (maximumAge: 0 заставляет Chrome брать свежие спутники)
   navigator.geolocation.watchPosition(
     onPositionUpdate,
-    function(err) { handleGpsError(err); },
-    { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
+    function(err) {
+      console.warn('GPS Ошибка:', err.message);
+      gpsStatusEl.textContent = 'Ошибка GPS';
+      gpsStatusEl.classList.add('warn');
+    },
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 }
   );
-}
-
-function handleGpsError(err) {
-  if (err.code === 1) {
-    gpsStatusEl.textContent = 'Доступ запрещен';
-    gpsStatusEl.classList.add('err');
-  } else if (!gpsGotFix) {
-    gpsStatusEl.textContent = 'Слабый GPS...';
-    gpsStatusEl.classList.add('err');
-  }
 }
 
 function onPositionUpdate(pos) {
-  gpsGotFix = true;
   const latitude = pos.coords.latitude;
   const longitude = pos.coords.longitude;
   const heading = pos.coords.heading;
-  const rawSpeed = pos.coords.speed; // в м/с
-  const acc = Math.round(pos.coords.accuracy || 0);
+  const rawSpeed = pos.coords.speed;
+  const accuracy = pos.coords.accuracy;
   const now = performance.now();
 
-  gpsStatusEl.textContent = 'GPS ±' + acc + ' м';
-  gpsStatusEl.classList.remove('err');
+  const gpsStatusEl = document.getElementById('gpsStatus');
+  if (accuracy) {
+    gpsStatusEl.textContent = 'GPS ±' + Math.round(accuracy) + ' м';
+    gpsStatusEl.classList.toggle('warn', accuracy > 50);
+  } else {
+    gpsStatusEl.textContent = 'GPS активен';
+    gpsStatusEl.classList.remove('warn');
+  }
 
-  let calcSpeedKmh = 0;
-  let distMoved = 0;
-
-  if (lastPosition) {
-    distMoved = haversine(lastPosition.lat, lastPosition.lng, latitude, longitude);
-    const dtSec = (now - lastPosition.perfTime) / 1000;
-    if (dtSec >= 0.3 && distMoved > 0.5) {
-      calcSpeedKmh = (distMoved / dtSec) * 3.6;
+  let measuredKmh = 0;
+  if (rawSpeed !== null && rawSpeed !== undefined && !isNaN(rawSpeed) && rawSpeed > 0.3) {
+    measuredKmh = rawSpeed * 3.6;
+  } else if (lastFix) {
+    const dt = (now - lastFix.time) / 1000;
+    const dist = haversine(lastFix.lat, lastFix.lng, latitude, longitude);
+    if (dt >= 0.4 && dist > 1.2) {
+      measuredKmh = (dist / dt) * 3.6;
     }
   }
 
-  // Chrome на Android часто присылает speed: 0 или null даже в движении.
-  // Берем rawSpeed только если он реально больше 0.5 м/с (~1.8 км/ч), иначе берем расчет по координатам!
-  let instantKmh = 0;
-  if (rawSpeed !== null && rawSpeed !== undefined && !isNaN(rawSpeed) && rawSpeed > 0.5) {
-    instantKmh = rawSpeed * 3.6;
-  } else {
-    instantKmh = calcSpeedKmh;
-  }
-
-  // Отсекаем случайные выбросы GPS (> 220 км/ч) и микрошум на месте (< 2 км/ч)
-  if (instantKmh > 220) instantKmh = smoothSpeed;
-  if (instantKmh < 2) instantKmh = 0;
-
-  // Плавное сглаживание скорости
-  smoothSpeed = smoothSpeed === 0 ? instantKmh : (smoothSpeed * 0.4 + instantKmh * 0.6);
-  if (instantKmh === 0 && distMoved < 1.5) smoothSpeed = 0;
+  if (measuredKmh > 220) measuredKmh = smoothSpeed;
+  smoothSpeed = smoothSpeed * 0.4 + measuredKmh * 0.6;
+  if (smoothSpeed < 2) smoothSpeed = 0;
 
   carState.speedKmh = Math.round(smoothSpeed);
   document.getElementById('speedValue').textContent = carState.speedKmh;
 
-  // Направление движения (поворот стрелки)
   let newHeading = carState.heading;
-  if (heading !== null && heading !== undefined && !isNaN(heading) && rawSpeed > 0.5) {
+  if (heading !== null && heading !== undefined && !isNaN(heading) && carState.speedKmh > 3) {
     newHeading = heading;
-  } else if (lastPosition && distMoved > 2) {
-    newHeading = bearing(lastPosition.lat, lastPosition.lng, latitude, longitude);
+  } else if (lastFix) {
+    const moved = haversine(lastFix.lat, lastFix.lng, latitude, longitude);
+    if (moved > 2.5) {
+      newHeading = bearing(lastFix.lat, lastFix.lng, latitude, longitude);
+    }
   }
 
   carState.heading = newHeading;
   carState.lat = latitude;
   carState.lng = longitude;
+  lastFix = { lat: latitude, lng: longitude, time: now };
 
   const newLatLng = L.latLng(latitude, longitude);
   carMarker.setLatLng(newLatLng);
@@ -294,18 +270,103 @@ function onPositionUpdate(pos) {
   if (svg) svg.style.transform = 'rotate(' + newHeading + 'deg)';
 
   if (followMode) {
-    map.setView(newLatLng, map.getZoom(), { animate: true, duration: 0.3 });
+    const targetZoom = isNavigating ? Math.max(map.getZoom(), 17) : map.getZoom();
+    map.setView(newLatLng, targetZoom, { animate: true, duration: 0.3 });
   }
 
-  if (routeData) {
+  if (isNavigating && routeData && destCoords) {
+    const distFromRoute = distanceToPolyline(latitude, longitude, routeCoords);
+    if (distFromRoute > OFF_ROUTE_THRESHOLD_METERS && !isRerouting && (now - lastRerouteTime > 7000)) {
+      rerouteFromCurrentPosition();
+      return;
+    }
     updateNavigationProgress(latitude, longitude);
   }
-
-  lastPosition = { lat: latitude, lng: longitude, perfTime: now };
 
   if (!window._initialCentered) {
     map.setView(newLatLng, 16);
     window._initialCentered = true;
+  }
+}
+
+function pointToSegmentDistance(lat, lng, lat1, lng1, lat2, lng2) {
+  const cosLat = Math.cos((lat * Math.PI) / 180);
+  const px = lng * cosLat, py = lat;
+  const x1 = lng1 * cosLat, y1 = lat1;
+  const x2 = lng2 * cosLat, y2 = lat2;
+  const dx = x2 - x1, dy = y2 - y1;
+  let t = 0;
+  if (dx !== 0 || dy !== 0) {
+    t = ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy);
+    t = Math.max(0, Math.min(1, t));
+  }
+  const projLng = (x1 + t * dx) / cosLat;
+  const projLat = y1 + t * dy;
+  return haversine(lat, lng, projLat, projLng);
+}
+
+function distanceToPolyline(lat, lng, coords) {
+  if (!coords || coords.length === 0) return 0;
+  if (coords.length === 1) return haversine(lat, lng, coords[0][0], coords[0][1]);
+  let minDist = Infinity;
+  for (let i = 0; i < coords.length - 1; i++) {
+    const d = pointToSegmentDistance(lat, lng, coords[i][0], coords[i][1], coords[i + 1][0], coords[i + 1][1]);
+    if (d < minDist) minDist = d;
+  }
+  return minDist;
+}
+
+async function rerouteFromCurrentPosition() {
+  if (!destCoords || isRerouting) return;
+  isRerouting = true;
+  lastRerouteTime = performance.now();
+
+  document.getElementById('maneuverText').innerHTML = 'Перестроение маршрута...<small id="maneuverSub">Вы съехали с пути</small>';
+  lastSpokenText = '';
+  speak('Перестроение маршрута');
+
+  await buildRoute(carState.lat, carState.lng, destCoords.lat, destCoords.lon, true);
+  isRerouting = false;
+}
+
+function updateNavigationProgress(lat, lng) {
+  if (routeSteps && routeSteps.length > 0 && currentStepIndex < routeSteps.length) {
+    const step = routeSteps[currentStepIndex];
+    if (step.maneuver && step.maneuver.location) {
+      const stepLng = step.maneuver.location[0];
+      const stepLat = step.maneuver.location[1];
+      const distToStep = haversine(lat, lng, stepLat, stepLng);
+
+      if (distToStep < 35 && currentStepIndex < routeSteps.length - 1) {
+        currentStepIndex++;
+        const nextStep = routeSteps[currentStepIndex];
+        const phrase = updateManeuver(nextStep, nextStep.distance);
+        speak(phrase);
+      } else {
+        updateManeuver(step, distToStep);
+      }
+    }
+  }
+
+  if (routeCoords && routeCoords.length > 0) {
+    const dest = routeCoords[routeCoords.length - 1];
+    const straightDist = haversine(lat, lng, dest[0], dest[1]);
+    const approxDist = straightDist * 1.25;
+
+    if (straightDist < 30) {
+      document.getElementById('maneuverText').innerHTML = 'Вы прибыли в пункт назначения<small id="maneuverSub"></small>';
+      document.getElementById('remainingDist').textContent = '0 м';
+      document.getElementById('remainingTime').textContent = '0 мин';
+      speak('Вы прибыли в пункт назначения');
+      isNavigating = false;
+      document.getElementById('goBtn').style.display = 'none';
+      return;
+    }
+
+    document.getElementById('remainingDist').textContent = formatDistance(approxDist);
+    const speedForEta = Math.max(carState.speedKmh, 35);
+    const secondsLeft = (approxDist / 1000) / speedForEta * 3600;
+    document.getElementById('remainingTime').textContent = formatDuration(secondsLeft);
   }
 }
 
@@ -331,9 +392,6 @@ function bearing(lat1, lon1, lat2, lon2) {
   return (toDeg(Math.atan2(y, x)) + 360) % 360;
 }
 
-// ==========================================
-// ПОИСК АДРЕСОВ
-// ==========================================
 const searchInput = document.getElementById('searchInput');
 const suggestionsBox = document.getElementById('suggestions');
 let debounceTimer = null;
@@ -388,14 +446,8 @@ function escapeHtml(str) {
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-// ==========================================
-// ПОСТРОЕНИЕ И ВЕДЕНИЕ МАРШРУТА
-// ==========================================
-const goBtn = document.getElementById('goBtn');
-const cancelBtn = document.getElementById('cancelBtn');
-
 async function selectDestination(index) {
-  const item = suggestionsData.at(index);
+  const item = suggestionsData[index];
   if (!item) return;
 
   suggestionsBox.classList.remove('visible');
@@ -403,18 +455,24 @@ async function selectDestination(index) {
   searchInput.value = parts.length > 0 ? parts.slice(0, 2).join(', ') : item.display_name;
   searchInput.blur();
 
-  const destLat = parseFloat(item.lat);
-  const destLon = parseFloat(item.lon);
-  const startLat = carState.lat;
-  const startLon = carState.lng;
+  destCoords = { lat: parseFloat(item.lat), lon: parseFloat(item.lon) };
+  await buildRoute(carState.lat, carState.lng, destCoords.lat, destCoords.lon, false);
+}
 
-  clearRoute(false);
+async function buildRoute(startLat, startLon, destLat, destLon, keepNavigating) {
+  if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
+  if (destMarker) { map.removeLayer(destMarker); destMarker = null; }
+  if (!keepNavigating) {
+    isNavigating = false;
+  }
 
   document.getElementById('routePanel').classList.add('visible');
-  document.getElementById('maneuverText').innerHTML = 'Прокладываем путь...<small id="maneuverSub">Запрос к серверу...</small>';
-  document.getElementById('remainingDist').textContent = '—';
-  document.getElementById('remainingTime').textContent = '—';
-  goBtn.style.display = 'none';
+  document.getElementById('goBtn').style.display = keepNavigating ? 'none' : 'inline-block';
+  if (!keepNavigating) {
+    document.getElementById('maneuverText').innerHTML = 'Прокладываем путь...<small id="maneuverSub">Запрос к серверу...</small>';
+    document.getElementById('remainingDist').textContent = '—';
+    document.getElementById('remainingTime').textContent = '—';
+  }
 
   const osrmUrl = 'https://router.project-osrm.org/route/v1/driving/' +
                   startLon + ',' + startLat + ';' + destLon + ',' + destLat +
@@ -429,149 +487,97 @@ async function selectDestination(index) {
       throw new Error('Маршрут не найден: ' + (data.message || data.code));
     }
 
-    const route = data.routes.at(0);
+    const route = data.routes[0];
     routeData = route;
-    isNavigating = false;
-    currentStepIndex = 0;
-    lastSpokenStep = -1;
+    routeSteps = (route.legs && route.legs[0] && route.legs[0].steps) ? route.legs[0].steps : [];
+    currentStepIndex = routeSteps.length > 1 ? 1 : 0;
 
-    const coords = route.geometry.coordinates.map(function(c) {
-      return L.latLng(c.at(1), c.at(0));
+    routeCoords = route.geometry.coordinates.map(function(c) {
+      return [c[1], c[0]];
     });
-    routeLine = L.polyline(coords, { color: '#1e88e5', weight: 7, opacity: 0.9 }).addTo(map);
+    routeLine = L.polyline(routeCoords, { color: '#1e88e5', weight: 8, opacity: 0.9 }).addTo(map);
     destMarker = L.marker([destLat, destLon], { icon: destinationIcon }).addTo(map);
 
-    map.fitBounds(routeLine.getBounds(), { padding: L.point(60, 60) });
-    setFollowMode(false);
-
-    const distStr = formatDistance(route.distance);
-    const timeStr = formatDuration(route.duration);
-    document.getElementById('remainingDist').textContent = distStr;
-    document.getElementById('remainingTime').textContent = timeStr;
-    
-    if (route.legs && route.legs.length > 0 && route.legs.at(0).steps && route.legs.at(0).steps.length > 0) {
-      routeSteps = route.legs.at(0).steps;
-      updateManeuver(routeSteps.at(0), false);
-    } else {
-      routeSteps = [];
-      document.getElementById('maneuverText').innerHTML = 'Маршрут готов<small id="maneuverSub">Нажмите «Поехали!» для старта</small>';
+    if (!keepNavigating) {
+      map.fitBounds(routeLine.getBounds(), { padding: [60, 60] });
+      setFollowMode(false);
     }
 
-    goBtn.style.display = 'inline-block';
-    speak('Маршрут построен. Расстояние ' + distStr + '. Нажмите поехали.');
+    document.getElementById('remainingDist').textContent = formatDistance(route.distance);
+    document.getElementById('remainingTime').textContent = formatDuration(route.duration);
+    
+    if (routeSteps.length > 0) {
+      const stepToShow = routeSteps[currentStepIndex];
+      const phrase = updateManeuver(stepToShow, stepToShow.distance);
+      if (!keepNavigating) {
+        lastSpokenText = '';
+        speak('Маршрут построен. Нажмите поехали. ' + phrase);
+      } else {
+        lastSpokenText = '';
+        speak(phrase);
+      }
+    } else {
+      document.getElementById('maneuverText').innerHTML = 'Следуйте по синему маршруту<small id="maneuverSub"></small>';
+    }
 
   } catch (error) {
     console.error('Ошибка:', error);
     document.getElementById('maneuverText').innerHTML = 'Ошибка маршрута<small id="maneuverSub">' + escapeHtml(error.message) + '</small>';
-    speak('Не удалось построить маршрут');
+    document.getElementById('goBtn').style.display = 'none';
   }
 }
 
-goBtn.addEventListener('click', function() {
+document.getElementById('goBtn').addEventListener('click', function() {
   if (!routeData) return;
   isNavigating = true;
-  goBtn.style.display = 'none';
+  document.getElementById('goBtn').style.display = 'none';
   setFollowMode(true);
   map.setView([carState.lat, carState.lng], 17, { animate: true });
 
+  lastSpokenText = '';
   if (routeSteps.length > 0) {
-    const startStep = routeSteps.length > 1 ? 1 : 0;
-    currentStepIndex = startStep;
-    const text = updateManeuver(routeSteps.at(startStep), true);
-    lastSpokenStep = startStep;
-    speak('Поехали! ' + text);
+    const step = routeSteps[currentStepIndex];
+    const phrase = updateManeuver(step, step.distance);
+    speak('Поехали! ' + phrase);
   } else {
-    speak('Поехали! Следуйте по маршруту.');
+    speak('Поехали!');
   }
 });
 
-cancelBtn.addEventListener('click', function() {
-  clearRoute(true);
-  speak('Маршрут сброшен');
-});
-
-function clearRoute(hidePanel) {
+document.getElementById('stopBtn').addEventListener('click', function() {
+  isNavigating = false;
+  routeData = null;
+  routeCoords = [];
+  routeSteps = [];
+  destCoords = null;
+  currentStepIndex = 0;
   if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
   if (destMarker) { map.removeLayer(destMarker); destMarker = null; }
-  routeData = null;
-  routeSteps = [];
-  isNavigating = false;
-  currentStepIndex = 0;
-  lastSpokenStep = -1;
-  if (hidePanel) {
-    document.getElementById('routePanel').classList.remove('visible');
-    searchInput.value = '';
-  }
-}
+  document.getElementById('routePanel').classList.remove('visible');
+  searchInput.value = '';
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+});
 
-function updateNavigationProgress(currentLat, currentLng) {
-  if (!routeData || !routeData.geometry || !routeData.geometry.coordinates) return;
-
-  const coords = routeData.geometry.coordinates;
-  const dest = coords.at(-1);
-
-  const straightDist = haversine(currentLat, currentLng, dest.at(1), dest.at(0));
-  const approxDist = straightDist * 1.25;
-
-  document.getElementById('remainingDist').textContent = formatDistance(approxDist);
-  const speedForEta = carState.speedKmh > 10 ? (carState.speedKmh * 1000 / 3600) : 11.1;
-  document.getElementById('remainingTime').textContent = formatDuration(approxDist / speedForEta);
-
-  if (!isNavigating || routeSteps.length === 0) return;
-
-  if (straightDist < 30 && lastSpokenStep !== 999) {
-    lastSpokenStep = 999;
-    isNavigating = false;
-    document.getElementById('maneuverText').innerHTML = 'Вы прибыли в пункт назначения<small id="maneuverSub"></small>';
-    document.getElementById('maneuverIcon').innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg>';
-    speak('Вы прибыли в пункт назначения.');
-    return;
-  }
-
-  const step = routeSteps.at(currentStepIndex);
-  if (step && step.maneuver && step.maneuver.location) {
-    const mLoc = step.maneuver.location;
-    const distToManeuver = haversine(currentLat, currentLng, mLoc.at(1), mLoc.at(0));
-
-    const spokenText = updateManeuver(step, false, distToManeuver);
-
-    if (distToManeuver < 150 && lastSpokenStep !== currentStepIndex) {
-      lastSpokenStep = currentStepIndex;
-      speak(spokenText);
-    }
-
-    if (distToManeuver < 30 && currentStepIndex < routeSteps.length - 1) {
-      currentStepIndex++;
-      const nextStep = routeSteps.at(currentStepIndex);
-      const nextText = updateManeuver(nextStep, false);
-      lastSpokenStep = currentStepIndex;
-      speak(nextText);
-    }
-  }
-}
-
-function updateManeuver(step, shouldSpeak, customDist) {
+function updateManeuver(step, customDist) {
   const textEl = document.getElementById('maneuverText');
   const iconEl = document.getElementById('maneuverIcon');
 
   const type = step.maneuver ? step.maneuver.type : '';
   const modifier = step.maneuver ? step.maneuver.modifier : '';
-  const dist = customDist !== undefined ? customDist : (step.distance || 0);
+  const dist = (customDist !== undefined && customDist !== null) ? customDist : (step.distance || 0);
   const name = step.name || '';
 
   const directionText = modifierToText(modifier);
   const actionText = typeToAction(type);
 
-  let mainText = dist > 20 ? 'Через ' + formatDistance(dist) : 'Сейчас';
+  let mainText = dist > 15 ? 'Через ' + formatDistance(dist) : 'Сейчас';
   mainText += directionText ? ' ' + actionText + ' ' + directionText : ' ' + actionText;
 
-  const subText = name ? 'на ' + name : '';
+  const subText = name ? 'на ' + name : 'по маршруту';
   textEl.innerHTML = escapeHtml(mainText) + '<small id="maneuverSub">' + escapeHtml(subText) + '</small>';
   iconEl.innerHTML = maneuverSvg(type, modifier);
 
-  const fullVoiceText = mainText + (name ? ' на ' + name : '');
-  if (shouldSpeak) speak(fullVoiceText);
-  return fullVoiceText;
+  return name ? mainText + ' на ' + name : mainText;
 }
 
 function typeToAction(type) {
@@ -587,7 +593,7 @@ function typeToAction(type) {
     'arrive': 'прибытие',
     'depart': 'начните движение'
   };
-  return dict[type] || type || 'движение';
+  return dict[type] || 'движение';
 }
 
 function modifierToText(mod) {
@@ -628,9 +634,6 @@ function formatDuration(s) {
   return min < 60 ? min + ' мин' : Math.floor(min / 60) + ' ч ' + (min % 60) + ' мин';
 }
 
-// ==========================================
-// УПРАВЛЕНИЕ КАРТОЙ И ТЕМОЙ
-// ==========================================
 const followBtn = document.getElementById('followBtn');
 function setFollowMode(enabled) {
   followMode = enabled;
