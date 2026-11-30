@@ -59,7 +59,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(96, 145, 86,
 .route-fields { position: relative; display: flex; flex-direction: column; gap: 8px; }
 .field-connector { position: absolute; z-index: 1; left: 16px; top: 47px; height: 27px; border-left: 1px dashed #c8d0c4; pointer-events: none; }
 .place-field { position: relative; z-index: 2; display: flex; min-width: 0; min-height: 67px; align-items: center; gap: 12px; padding: 9px 11px; border: 1px solid #e7e9e3; border-radius: 13px; background: #fff; transition: border-color .16s ease, box-shadow .16s ease; }
-.place-field:focus-within, .place-field--active { border-color: #b6c9b1; box-shadow: 0 0 0 3px rgba(84, 125, 76, .055); }
+.place-field:focus-within, .place-field--active { z-index: 3; border-color: #b6c9b1; box-shadow: 0 0 0 3px rgba(84, 125, 76, .055); }
 .point-marker { z-index: 1; display: grid; flex: 0 0 32px; width: 32px; height: 32px; place-items: center; border-radius: 10px; font-size: 12px; font-weight: 800; }
 .point-marker--start { background: #eaf1e7; color: #365c3e; }
 .point-marker--finish { background: #fff1e3; color: #ad6c2d; }
