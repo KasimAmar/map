@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Автомобильный навигатор</title>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com" />
 
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -106,29 +106,25 @@
   </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com"></script>
 
 <script>
-/* =========================================================================
-   АВТОМОБИЛЬНЫЙ НАВИГАТОР (ЧЕРЕЗ CORS-ПРОКСИ ALLORIGINS)
-   ========================================================================= */
-
-const map = L.map('map', { zoomControl: false, maxZoom: 19 }).setView([53.9006, 27.5590], 13);
+const map = L.map('map', { zoomControl: false, maxZoom: 19 }).setView(L.latLng(53.9006, 27.5590), 13);
 
 const dayTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 });
-const nightTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 19 });
+const nightTiles = L.tileLayer('https://{s}://{z}/{x}/{y}{r}.png', { maxZoom: 19 });
 dayTiles.addTo(map);
 let currentTileLayer = dayTiles;
 let isNight = false;
 
 const carIcon = L.divIcon({
   className: 'car-marker',
-  html: `<svg id="carSvg" viewBox="0 0 48 48"><polygon points="24,4 40,40 24,32 8,40" fill="#1e88e5" stroke="#ffffff" stroke-width="2"/></svg>`,
-  iconSize: [56, 56],
-  iconAnchor: [28, 28]
+  html: '<svg id="carSvg" viewBox="0 0 48 48"><polygon points="24,4 40,40 24,32 8,40" fill="#1e88e5" stroke="#ffffff" stroke-width="2"/></svg>',
+  iconSize: L.point(56, 56),
+  iconAnchor: L.point(28, 28)
 });
 
-let carMarker = L.marker([53.9006, 27.5590], { icon: carIcon, zIndexOffset: 1000, interactive: false }).addTo(map);
+let carMarker = L.marker(L.latLng(53.9006, 27.5590), { icon: carIcon, zIndexOffset: 1000, interactive: false }).addTo(map);
 let carState = { lat: 53.9006, lng: 27.5590, heading: 0, speedKmh: 0 };
 let followMode = true;
 let lastPosition = null;
@@ -139,21 +135,25 @@ let destMarker = null;
 
 const destinationIcon = L.divIcon({
   className: '',
-  html: `<div style="width:40px;height:40px;background:#e53935;border:4px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.5);"><div style="width:14px;height:14px;background:#fff;border-radius:50%;"></div></div>`,
-  iconSize: [40, 40], iconAnchor: [20, 20]
+  html: '<div style="width:40px;height:40px;background:#e53935;border:4px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.5);"><div style="width:14px;height:14px;background:#fff;border-radius:50%;"></div></div>',
+  iconSize: L.point(40, 40),
+  iconAnchor: L.point(20, 20)
 });
 
 function startGeolocation() {
   if (!('geolocation' in navigator)) return;
   navigator.geolocation.watchPosition(
     onPositionUpdate,
-    (err) => console.warn('GPS Ошибка:', err.message),
+    function(err) { console.warn('GPS Ошибка:', err.message); },
     { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 }
   );
 }
 
 function onPositionUpdate(pos) {
-  const { latitude, longitude, heading, speed } = pos.coords;
+  const latitude = pos.coords.latitude;
+  const longitude = pos.coords.longitude;
+  const heading = pos.coords.heading;
+  const speed = pos.coords.speed;
 
   let kmh = 0;
   if (speed !== null && speed !== undefined && !isNaN(speed)) {
@@ -180,7 +180,7 @@ function onPositionUpdate(pos) {
   carMarker.setLatLng(newLatLng);
 
   const svg = document.getElementById('carSvg');
-  if (svg) svg.style.transform = `rotate(${newHeading}deg)`;
+  if (svg) svg.style.transform = 'rotate(' + newHeading + 'deg)';
 
   if (followMode) map.setView(newLatLng, map.getZoom(), { animate: true, duration: 0.3 });
 
@@ -197,256 +197,238 @@ function onPositionUpdate(pos) {
 }
 
 function haversine(lat1, lon1, lat2, lon2) {
-  const R = 6371000, toRad = (d) => (d * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
-  const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon/2)**2;
-  return 2 * R * Math.asin(Math.sqrt(a));
+  const R = 6371000;
+  const toRad = function(d) { return (d * Math.PI) / 180; };
+const dLat = toRad(lat2 - lat1);
+const dLon = toRad(lon2 - lon1);
+const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+Math.sin(dLon / 2) * Math.sin(dLon / 2);
+return 2 * R * Math.asin(Math.sqrt(a));
 }
 function bearing(lat1, lon1, lat2, lon2) {
-  const toRad = (d) => (d * Math.PI) / 180, toDeg = (r) => (r * 180) / Math.PI;
-  const φ1 = toRad(lat1), φ2 = toRad(lat2), Δλ = toRad(lon2 - lon1);
-  const y = Math.sin(Δλ) * Math.cos(φ2);
-  const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
-  return (toDeg(Math.atan2(y, x)) + 360) % 360;
+const toRad = function(d) { return (d * Math.PI) / 180; };
+const toDeg = function(r) { return (r * 180) / Math.PI; };
+const f1 = toRad(lat1);
+const f2 = toRad(lat2);
+const dl = toRad(lon2 - lon1);
+const y = Math.sin(dl) * Math.cos(f2);
+const x = Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl);
+return (toDeg(Math.atan2(y, x)) + 360) % 360;
 }
-
 const searchInput = document.getElementById('searchInput');
 const suggestionsBox = document.getElementById('suggestions');
 let debounceTimer = null;
 let suggestionsData = [];
-
-searchInput.addEventListener('input', () => {
-  clearTimeout(debounceTimer);
-  const query = searchInput.value.trim();
-  if (query.length < 3) {
-    suggestionsBox.classList.remove('visible');
-    suggestionsBox.innerHTML = '';
-    suggestionsData = [];
-    return;
-  }
-  debounceTimer = setTimeout(() => fetchSuggestions(query), 350);
+searchInput.addEventListener('input', function() {
+clearTimeout(debounceTimer);
+const query = searchInput.value.trim();
+if (query.length < 3) {
+suggestionsBox.classList.remove('visible');
+suggestionsBox.innerHTML = '';
+suggestionsData = [];
+return;
+}
+debounceTimer = setTimeout(function() { fetchSuggestions(query); }, 350);
 });
-
 async function fetchSuggestions(query) {
-  try {
-    const url = 'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=7&accept-language=ru&q=' + encodeURIComponent(query);
-    const resp = await fetch(url);
-    if (!resp.ok) throw new Error('Ошибка сети');
-    const data = await resp.json();
-    suggestionsData = data;
-    renderSuggestions(data);
-  } catch (e) {
-    suggestionsBox.innerHTML = '<div class="suggestion-item">Не удалось получить подсказки</div>';
-    suggestionsBox.classList.add('visible');
-  }
+try {
+const url = 'openstreetmap.org' + encodeURIComponent(query);
+const resp = await fetch(url);
+if (!resp.ok) throw new Error('Ошибка сети');
+const data = await resp.json();
+suggestionsData = data;
+renderSuggestions(data);
+} catch (e) {
+suggestionsBox.innerHTML = 'Не удалось получить подсказки';
+suggestionsBox.classList.add('visible');
 }
-
+}
 function renderSuggestions(items) {
-  suggestionsBox.innerHTML = '';
-  if (!items || items.length === 0) {
-    suggestionsBox.innerHTML = '<div class="suggestion-item">Ничего не найдено</div>';
-    suggestionsBox.classList.add('visible');
-    return;
-  }
-  items.forEach((item, idx) => {
-    const div = document.createElement('div');
-    div.className = 'suggestion-item';
-    const main = item.display_name.split(',')[0] || item.display_name;
-    div.innerHTML = `${escapeHtml(main)}<small>${escapeHtml(item.display_name)}</small>`;
-    div.addEventListener('click', () => selectDestination(idx));
-    suggestionsBox.appendChild(div);
-  });
-  suggestionsBox.classList.add('visible');
+suggestionsBox.innerHTML = '';
+if (!items || items.length === 0) {
+suggestionsBox.innerHTML = 'Ничего не найдено';
+suggestionsBox.classList.add('visible');
+return;
 }
-
-function escapeHtml(str) {
-  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-// ==========================================
-// МАРШРУТИЗАЦИЯ ЧЕРЕЗ CORS-ПРОКСИ
-// ==========================================
-async function selectDestination(index) {
-  const item = suggestionsData[index];
-  if (!item) return;
-
-  suggestionsBox.classList.remove('visible');
-  searchInput.value = item.display_name.split(',')[0] || item.display_name;
-  searchInput.blur();
-
-  const destLat = parseFloat(item.lat);
-  const destLon = parseFloat(item.lon);
-  const startLat = carState.lat;
-  const startLon = carState.lng;
-
-  if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
-  if (destMarker) { map.removeLayer(destMarker); destMarker = null; }
-
-  document.getElementById('routePanel').classList.add('visible');
-  document.getElementById('maneuverText').innerHTML = 'Прокладываем путь...';
-  document.getElementById('maneuverSub').textContent = 'Запрос через прокси...';
-  document.getElementById('remainingDist').textContent = '—';
-  document.getElementById('remainingTime').textContent = '—';
-
-  // Формируем оригинальный URL OSRM
-  const osrmTarget = `https://router.project-osrm.org/route/v1/driving/${startLon},${startLat};${destLon},${destLat}?overview=full&geometries=geojson&steps=true`;
-  
-  // Оборачиваем его в надежный CORS-прокси
-  const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(osrmTarget)}`;
-
-  try {
-    const response = await fetch(proxyUrl);
-    if (!response.ok) throw new Error('Сетевая ошибка ' + response.status);
-    const data = await response.json();
-
-    if (data.code !== 'Ok') {
-      throw new Error('OSRM: ' + (data.message || data.code));
-    }
-
-    const route = data.routes[0];
-    routeData = route;
-
-    const coords = route.geometry.coordinates.map(c => [c[1], c[0]]);
-    routeLine = L.polyline(coords, { color: '#1e88e5', weight: 7, opacity: 0.9 }).addTo(map);
-
-    destMarker = L.marker([destLat, destLon], { icon: destinationIcon }).addTo(map);
-
-    map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
-    setFollowMode(false);
-
-    document.getElementById('remainingDist').textContent = formatDistance(route.distance);
-    document.getElementById('remainingTime').textContent = formatDuration(route.duration);
-    
-    if (route.legs && route.legs[0] && route.legs[0].steps && route.legs[0].steps.length > 0) {
-      const step = route.legs[0].steps[0];
-      updateManeuver(step);
-    } else {
-      document.getElementById('maneuverText').innerHTML = 'Следуйте по синему маршруту';
-      document.getElementById('maneuverSub').textContent = '';
-    }
-
-  } catch (error) {
-    console.error('Ошибка:', error);
-    document.getElementById('maneuverText').innerHTML = 'Ошибка маршрута';
-    document.getElementById('maneuverSub').innerHTML = error.message;
-  }
-}
-
-function updateManeuver(step) {
-  const textEl = document.getElementById('maneuverText');
-  const subEl = document.getElementById('maneuverSub');
-  const iconEl = document.getElementById('maneuverIcon');
-
-  const type = step.maneuver ? step.maneuver.type : '';
-  const modifier = step.maneuver ? step.maneuver.modifier : '';
-  const dist = step.distance || 0;
-  const name = step.name || 'дорога без названия';
-
-  const directionText = modifierToText(modifier);
-  const actionText = typeToAction(type);
-
-  let mainText = dist > 0 ? `Через ${formatDistance(dist)}` : 'Сейчас';
-  mainText += directionText ? ` ${actionText} ${directionText}` : ` ${actionText}`;
-
-  textEl.innerHTML = escapeHtml(mainText);
-  subEl.textContent = 'на ' + name;
-  iconEl.innerHTML = maneuverSvg(type, modifier);
-}
-
-function typeToAction(type) {
-  const dict = { 'turn': 'поворот', 'new name': 'продолжайте', 'merge': 'слияние', 'on ramp': 'выезд', 'off ramp': 'съезд', 'fork': 'развилка', 'roundabout': 'круговое', 'continue': 'продолжайте', 'arrive': 'прибытие', 'depart': 'начните движение' };
-  return dict[type] || type || 'движение';
-}
-
-function modifierToText(mod) {
-  const dict = { 'left': 'налево', 'right': 'направо', 'slight left': 'левее', 'slight right': 'правее', 'sharp left': 'резко налево', 'sharp right': 'резко направо', 'uturn': 'разворот', 'straight': 'прямо' };
-  return dict[mod] || '';
-}
-
-function maneuverSvg(type, modifier) {
-  const up = '<path d="M12 4l7 7h-4v9h-6v-9H5z"/>';
-  const right = '<path d="M12 4l7 7h-4v9h-6v-9H5z" transform="rotate(90 12 12)"/>';
-  const left = '<path d="M12 4l7 7h-4v9h-6v-9H5z" transform="rotate(-90 12 12)"/>';
-  const uTurn = '<path d="M8 4v6a4 4 0 0 0 8 0V6l3 3 1-1-5-5-5 5 1 1 3-3v4a2 2 0 0 1-4 0V4z"/>';
-  let path = up;
-  if (modifier && modifier.includes('right')) path = right;
-  else if (modifier && modifier.includes('left')) path = left;
-  else if (modifier === 'uturn') path = uTurn;
-  else if (type === 'arrive') path = '<circle cx="12" cy="12" r="6"/>';
-  return `<svg viewBox="0 0 24 24">${path}</svg>`;
-}
-
-function updateRemainingDistance(currentLat, currentLng) {
-  if (!routeData || !routeData.geometry || !routeData.geometry.coordinates) return;
-  
-  const coords = routeData.geometry.coordinates;
-  const dest = coords[coords.length - 1];
-  
-  const straightDist = haversine(currentLat, currentLng, dest[1], dest[0]);
-  const approxDist = straightDist * 1.3;
-  
-  document.getElementById('remainingDist').textContent = formatDistance(approxDist);
-  
-  const hours = approxDist / 40000;
-  document.getElementById('remainingTime').textContent = formatDuration(hours * 3600);
-}
-
-function formatDistance(m) {
-  if (m == null || isNaN(m)) return '—';
-  return m < 1000 ? Math.round(m) + ' м' : (m / 1000).toFixed(1) + ' км';
-}
-
-function formatDuration(s) {
-  if (s == null || isNaN(s)) return '—';
-  const min = Math.round(s / 60);
-  return min < 60 ? min + ' мин' : `${Math.floor(min / 60)} ч ${min % 60} мин`;
-}
-
-document.getElementById('testBtn').addEventListener('click', async () => {
-  alert('Проверяем связь с сервером OSRM через прокси...');
-  try {
-    const resp = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent('https://router.project-osrm.org/route/v1/driving/27.55,53.90;27.56,53.91?overview=false'));
-    if (resp.ok) {
-      const data = await resp.json();
-      alert('УСПЕХ! Сервер ответил: ' + data.code);
-    } else {
-      alert('СЕРВЕР ОТВЕТИЛ ОШИБКОЙ: ' + resp.status);
-    }
-  } catch (e) {
-    alert('ОШИБКА СЕТИ: ' + e.message);
-  }
+items.forEach(function(item, idx) {
+const div = document.createElement('div');
+div.className = 'suggestion-item';
+const parts = item.display_name.split(',');
+const main = parts.length > 0 ? parts.slice(0, 2).join(', ') : item.display_name;
+div.innerHTML = escapeHtml(main) + '' + escapeHtml(item.display_name) + '';
+div.addEventListener('click', function() { selectDestination(idx); });
+suggestionsBox.appendChild(div);
 });
-
+suggestionsBox.classList.add('visible');
+}
+function escapeHtml(str) {
+return String(str).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+}
+async function selectDestination(index) {
+const item = suggestionsData.at(index);
+if (!item) return;
+suggestionsBox.classList.remove('visible');
+const parts = item.display_name.split(',');
+searchInput.value = parts.length > 0 ? parts.slice(0, 2).join(', ') : item.display_name;
+searchInput.blur();
+const destLat = parseFloat(item.lat);
+const destLon = parseFloat(item.lon);
+const startLat = carState.lat;
+const startLon = carState.lng;
+if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
+if (destMarker) { map.removeLayer(destMarker); destMarker = null; }
+document.getElementById('routePanel').classList.add('visible');
+document.getElementById('maneuverText').innerHTML = 'Прокладываем путь...Запрос к серверу...';
+document.getElementById('remainingDist').textContent = '—';
+document.getElementById('remainingTime').textContent = '—';
+const osrmUrl = 'project-osrm.org' +
+startLon + ',' + startLat + ';' + destLon + ',' + destLat +
+'?overview=full&geometries=geojson&steps=true';
+try {
+const response = await fetch(osrmUrl);
+if (!response.ok) throw new Error('Сетевая ошибка ' + response.status);
+const data = await response.json();
+if (data.code !== 'Ok' || !data.routes || data.routes.length === 0) {
+throw new Error('Маршрут не найден: ' + (data.message || data.code));
+}
+const route = data.routes.at(0);
+routeData = route;
+const coords = route.geometry.coordinates.map(function(c) {
+return L.latLng(c.at(1), c.at(0));
+});
+routeLine = L.polyline(coords, { color: '#1e88e5', weight: 7, opacity: 0.9 }).addTo(map);
+destMarker = L.marker(L.latLng(destLat, destLon), { icon: destinationIcon }).addTo(map);
+map.fitBounds(routeLine.getBounds(), { padding: L.point(50, 50) });
+setFollowMode(false);
+document.getElementById('remainingDist').textContent = formatDistance(route.distance);
+document.getElementById('remainingTime').textContent = formatDuration(route.duration);
+if (route.legs && route.legs.length > 0 && route.legs.at(0).steps && route.legs.at(0).steps.length > 0) {
+updateManeuver(route.legs.at(0).steps.at(0));
+} else {
+document.getElementById('maneuverText').innerHTML = 'Следуйте по синему маршруту';
+}
+} catch (error) {
+console.error('Ошибка:', error);
+document.getElementById('maneuverText').innerHTML = 'Ошибка маршрута' + escapeHtml(error.message) + '';
+}
+}
+function updateManeuver(step) {
+const textEl = document.getElementById('maneuverText');
+const iconEl = document.getElementById('maneuverIcon');
+const type = step.maneuver ? step.maneuver.type : '';
+const modifier = step.maneuver ? step.maneuver.modifier : '';
+const dist = step.distance || 0;
+const name = step.name || 'дорога без названия';
+const directionText = modifierToText(modifier);
+const actionText = typeToAction(type);
+let mainText = dist > 0 ? 'Через ' + formatDistance(dist) : 'Сейчас';
+mainText += directionText ? ' ' + actionText + ' ' + directionText : ' ' + actionText;
+textEl.innerHTML = escapeHtml(mainText) + 'на ' + escapeHtml(name) + '';
+iconEl.innerHTML = maneuverSvg(type, modifier);
+}
+function typeToAction(type) {
+const dict = {
+'turn': 'поворот',
+'new name': 'продолжайте',
+'merge': 'слияние',
+'on ramp': 'выезд',
+'off ramp': 'съезд',
+'fork': 'развилка',
+'roundabout': 'круговое',
+'continue': 'продолжайте',
+'arrive': 'прибытие',
+'depart': 'начните движение'
+};
+return dict[type] || type || 'движение';
+}
+function modifierToText(mod) {
+const dict = {
+'left': 'налево',
+'right': 'направо',
+'slight left': 'левее',
+'slight right': 'правее',
+'sharp left': 'резко налево',
+'sharp right': 'резко направо',
+'uturn': 'разворот',
+'straight': 'прямо'
+};
+return dict[mod] || '';
+}
+function maneuverSvg(type, modifier) {
+const up = '';
+const right = '';
+const left = '';
+const uTurn = '';
+let path = up;
+if (modifier && modifier.indexOf('right') !== -1) path = right;
+else if (modifier && modifier.indexOf('left') !== -1) path = left;
+else if (modifier === 'uturn') path = uTurn;
+else if (type === 'arrive') path = '';
+return '' + path + '';
+}
+function updateRemainingDistance(currentLat, currentLng) {
+if (!routeData || !routeData.geometry || !routeData.geometry.coordinates) return;
+const coords = routeData.geometry.coordinates;
+const dest = coords.at(-1);
+const straightDist = haversine(currentLat, currentLng, dest.at(1), dest.at(0));
+const approxDist = straightDist * 1.3;
+document.getElementById('remainingDist').textContent = formatDistance(approxDist);
+const hours = approxDist / 40000;
+document.getElementById('remainingTime').textContent = formatDuration(hours * 3600);
+}
+function formatDistance(m) {
+if (m == null || isNaN(m)) return '—';
+return m < 1000 ? Math.round(m) + ' м' : (m / 1000).toFixed(1) + ' км';
+}
+function formatDuration(s) {
+if (s == null || isNaN(s)) return '—';
+const min = Math.round(s / 60);
+return min < 60 ? min + ' мин' : Math.floor(min / 60) + ' ч ' + (min % 60) + ' мин';
+}
+document.getElementById('testBtn').addEventListener('click', async function() {
+try {
+const resp = await fetch('project-osrm.org');
+if (resp.ok) {
+const data = await resp.json();
+alert('УСПЕХ! Прямая связь с OSRM работает: ' + data.code);
+} else {
+alert('СЕРВЕР ОТВЕТИЛ ОШИБКОЙ: ' + resp.status);
+}
+} catch (e) {
+alert('ОШИБКА СЕТИ: ' + e.message);
+}
+});
 const followBtn = document.getElementById('followBtn');
 function setFollowMode(enabled) {
-  followMode = enabled;
-  followBtn.classList.toggle('active', enabled);
-  if (enabled) map.setView([carState.lat, carState.lng], map.getZoom(), { animate: true });
+followMode = enabled;
+followBtn.classList.toggle('active', enabled);
+if (enabled) map.setView(L.latLng(carState.lat, carState.lng), map.getZoom(), { animate: true });
 }
-followBtn.addEventListener('click', () => setFollowMode(!followMode));
-map.on('dragstart', () => { if (followMode) setFollowMode(false); });
-
+followBtn.addEventListener('click', function() { setFollowMode(!followMode); });
+map.on('dragstart', function() { if (followMode) setFollowMode(false); });
 const themeBtn = document.getElementById('themeBtn');
-themeBtn.addEventListener('click', () => {
-  isNight = !isNight;
-  if (isNight) {
-    document.body.classList.add('night');
-    map.removeLayer(currentTileLayer); nightTiles.addTo(map); currentTileLayer = nightTiles;
-    themeBtn.classList.add('active');
-  } else {
-    document.body.classList.remove('night');
-    map.removeLayer(currentTileLayer); dayTiles.addTo(map); currentTileLayer = dayTiles;
-    themeBtn.classList.remove('active');
-  }
+themeBtn.addEventListener('click', function() {
+isNight = !isNight;
+if (isNight) {
+document.body.classList.add('night');
+map.removeLayer(currentTileLayer);
+nightTiles.addTo(map);
+currentTileLayer = nightTiles;
+themeBtn.classList.add('active');
+} else {
+document.body.classList.remove('night');
+map.removeLayer(currentTileLayer);
+dayTiles.addTo(map);
+currentTileLayer = dayTiles;
+themeBtn.classList.remove('active');
+}
 });
-
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('.search-wrap')) suggestionsBox.classList.remove('visible');
+document.addEventListener('click', function(e) {
+if (!e.target.closest('.search-wrap')) suggestionsBox.classList.remove('visible');
 });
-
 startGeolocation();
-setTimeout(() => { if (!window._initialCentered) console.info('Ожидание GPS...'); }, 5000);
-map.on('contextmenu', (e) => L.DomEvent.preventDefault(e));
+map.on('contextmenu', function(e) { L.DomEvent.preventDefault(e); });
 </script>
 </body>
 </html>
