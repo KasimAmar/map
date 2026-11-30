@@ -6,7 +6,6 @@
 <title>Автомобильный навигатор</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
 
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -110,7 +109,7 @@
 
 <script>
 /* =========================================================================
-   АВТОМОБИЛЬНЫЙ НАВИГАТОР (РУЧНАЯ ОБРАБОТКА OSRM БЕЗ ПЛАГИНА)
+   АВТОМОБИЛЬНЫЙ НАВИГАТОР (ЧЕРЕЗ CORS-ПРОКСИ)
    ========================================================================= */
 
 const map = L.map('map', { zoomControl: false, maxZoom: 19 }).setView([53.9006, 27.5590], 13);
@@ -185,8 +184,7 @@ function onPositionUpdate(pos) {
 
   if (followMode) map.setView(newLatLng, map.getZoom(), { animate: true, duration: 0.3 });
 
-  // Расчет оставшегося расстояния на ходу
-  if (routeData && routeData.coordinates) {
+  if (routeData && routeData.geometry && routeData.geometry.coordinates) {
     updateRemainingDistance(latitude, longitude);
   }
 
@@ -266,7 +264,7 @@ function escapeHtml(str) {
 }
 
 // ==========================================
-// НОВАЯ ЛОГИКА ПОСТРОЕНИЯ МАРШРУТА (БЕЗ ПЛАГИНА)
+// ПОСТРОЕНИЕ МАРШРУТА С ИСПОЛЬЗОВАНИЕМ CORS-ПРОКСИ
 // ==========================================
 async function selectDestination(index) {
   const item = suggestionsData[index];
@@ -281,47 +279,44 @@ async function selectDestination(index) {
   const startLat = carState.lat;
   const startLon = carState.lng;
 
-  // Очищаем старый маршрут
   if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
   if (destMarker) { map.removeLayer(destMarker); destMarker = null; }
 
   document.getElementById('routePanel').classList.add('visible');
   document.getElementById('maneuverText').innerHTML = 'Прокладываем путь...';
-  document.getElementById('maneuverSub').textContent = 'Запрос к серверу...';
+  document.getElementById('maneuverSub').textContent = 'Соединение с сервером...';
   document.getElementById('remainingDist').textContent = '—';
   document.getElementById('remainingTime').textContent = '—';
 
-  // Формируем URL к официальному OSRM (строго lon,lat;lon,lat)
-  const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${startLon},${startLat};${destLon},${destLat}?overview=full&geometries=geojson&steps=true`;
+  // Формируем оригинальный URL OSRM
+  const osrmTarget = `https://router.project-osrm.org/route/v1/driving/${startLon},${startLat};${destLon},${destLat}?overview=full&geometries=geojson&steps=true`;
+  
+  // Оборачиваем его в CORS-прокси
+  const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(osrmTarget)}`;
 
   try {
-    const response = await fetch(osrmUrl);
-    if (!response.ok) throw new Error('Сервер OSRM недоступен');
+    const response = await fetch(proxyUrl);
+    if (!response.ok) throw new Error('Сетевая ошибка ' + response.status);
     const data = await response.json();
 
     if (data.code !== 'Ok') {
-      throw new Error('Маршрут не найден: ' + data.code);
+      throw new Error('OSRM: ' + (data.message || data.code));
     }
 
     const route = data.routes[0];
-    routeData = route; // Сохраняем для расчета дистанции
+    routeData = route;
 
-    // 1. Рисуем синюю линию маршрута на карте
-    const coords = route.geometry.coordinates.map(c => [c[1], c[0]]); // OSRM дает [lon, lat], Leaflet нужен [lat, lon]
+    const coords = route.geometry.coordinates.map(c => [c[1], c[0]]);
     routeLine = L.polyline(coords, { color: '#1e88e5', weight: 7, opacity: 0.9 }).addTo(map);
 
-    // 2. Ставим маркер назначения
     destMarker = L.marker([destLat, destLon], { icon: destinationIcon }).addTo(map);
 
-    // 3. Подгоняем карту
     map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
     setFollowMode(false);
 
-    // 4. Обновляем нижнюю панель
     document.getElementById('remainingDist').textContent = formatDistance(route.distance);
     document.getElementById('remainingTime').textContent = formatDuration(route.duration);
     
-    // 5. Парсим первый маневр из первого шага
     if (route.legs && route.legs[0] && route.legs[0].steps && route.legs[0].steps.length > 0) {
       const step = route.legs[0].steps[0];
       updateManeuver(step);
@@ -331,7 +326,7 @@ async function selectDestination(index) {
     }
 
   } catch (error) {
-    console.error(error);
+    console.error('Ошибка:', error);
     document.getElementById('maneuverText').innerHTML = 'Ошибка маршрута';
     document.getElementById('maneuverSub').innerHTML = error.message;
   }
@@ -342,7 +337,6 @@ function updateManeuver(step) {
   const subEl = document.getElementById('maneuverSub');
   const iconEl = document.getElementById('maneuverIcon');
 
-  // OSRM возвращает maneuver.type и maneuver.modifier
   const type = step.maneuver ? step.maneuver.type : '';
   const modifier = step.maneuver ? step.maneuver.modifier : '';
   const dist = step.distance || 0;
@@ -388,13 +382,12 @@ function updateRemainingDistance(currentLat, currentLng) {
   const coords = routeData.geometry.coordinates;
   const dest = coords[coords.length - 1];
   
-  // Считаем расстояние по прямой до конечной точки маршрута
   const straightDist = haversine(currentLat, currentLng, dest[1], dest[0]);
-  const approxDist = straightDist * 1.3; // Поправка на кривизну дороги
+  const approxDist = straightDist * 1.3;
   
   document.getElementById('remainingDist').textContent = formatDistance(approxDist);
   
-  const hours = approxDist / 40000; // Время из расчета 40 км/ч
+  const hours = approxDist / 40000;
   document.getElementById('remainingTime').textContent = formatDuration(hours * 3600);
 }
 
