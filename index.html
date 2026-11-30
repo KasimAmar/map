@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Автомобильный навигатор</title>
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<!-- Leaflet Routing Machine CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+
+<style>
+  /* ===== Базовые стили ===== */
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    overflow: hidden;
+    background: #000;
+  }
+  #map {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #111;
+  }
+
+  /* ===== Верхняя панель поиска ===== */
+  .search-panel {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 1000;
+    display: flex;
+    gap: 10px;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+  }
+  .search-input {
+    width: 100%;
+    height: 64px;
+    padding: 0 20px;
+    font-size: 22px;
+    border-radius: 14px;
+    border: 3px solid #1e88e5;
+    background: #fff;
+    color: #111;
+    outline: none;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+  }
+  .search-input::placeholder {
+    color: #888;
+    font-size: 20px;
+  }
+  /* Выпадающие подсказки */
+  .suggestions {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    overflow: hidden;
+    max-height: 50vh;
+    overflow-y: auto;
+    display: none;
+    z-index: 1100;
+  }
+  .suggestions.visible {
+    display: block;
+  }
+  .suggestion-item {
+    padding: 18px 20px;
+    font-size: 19px;
+    color: #111;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  .suggestion-item:last-child {
+    border-bottom: none;
+  }
+  .suggestion-item:active,
+  .suggestion-item:hover {
+    background: #e3f2fd;
+  }
+  .suggestion-item small {
+    display: block;
+    color: #777;
+    font-size: 15px;
+    margin-top: 3px;
+  }
+
+  /* ===== Правая панель управления ===== */
+  .controls {
+    position: absolute;
+    right: 12px;
+    top: 90px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ctrl-btn {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    color: #1e88e5;
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+    user-select: none;
+  }
+  .ctrl-btn:active {
+    transform: scale(0.92);
+  }
+  .ctrl-btn.active {
+    background: #1e88e5;
+    color: #fff;
+  }
+  .ctrl-btn svg {
+    width: 34px;
+    height: 34px;
+    fill: currentColor;
+  }
+
+  /* ===== Спидометр ===== */
+  .speedometer {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 1000;
+    background: rgba(20,20,20,0.85);
+    color: #fff;
+    border-radius: 18px;
+    padding: 10px 22px;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+    border: 2px solid #1e88e5;
+    min-width: 130px;
+  }
+  .speedometer .value {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .speedometer .unit {
+    font-size: 18px;
+    color: #90caf9;
+    letter-spacing: 1px;
+  }
+
+  /* ===== Панель маршрута (снизу) ===== */
+  .route-panel {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 999;
+    background: rgba(20,20,20,0.92);
+    color: #fff;
+    border-radius: 18px;
+    padding: 16px 20px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+    border: 2px solid #1e88e5;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    margin-left: 160px; /* чтобы не перекрывать спидометр */
+  }
+  .route-panel.visible {
+    display: flex;
+  }
+  .route-maneuver {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .maneuver-icon {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1e88e5;
+    border-radius: 14px;
+  }
+  .maneuver-icon svg {
+    width: 44px;
+    height: 44px;
+    fill: #fff;
+  }
+  .maneuver-text {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .maneuver-text small {
+    display: block;
+    font-size: 16px;
+    color: #90caf9;
+    font-weight: 400;
+    margin-top: 4px;
+  }
+  .route-stats {
+    display: flex;
+    gap: 26px;
+    font-size: 18px;
+    color: #ccc;
+    border-top: 1px solid #333;
+    padding-top: 10px;
+  }
+  .route-stats b {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  /* ===== Ночной режим: фильтры для карты и интерфейса ===== */
+  body.night #map {
+    filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
+  }
+  /* Ночной режим: тёмные элементы интерфейса */
+  body.night .search-input {
+    background: #1c1c1e;
+    color: #fff;
+    border-color: #555;
+  }
+  body.night .search-input::placeholder {
+    color: #aaa;
+  }
+  body.night .suggestions {
+    background: #1c1c1e;
+  }
+  body.night .suggestion-item {
+    color: #eee;
+    border-bottom-color: #333;
+  }
+  body.night .suggestion-item small {
+    color: #999;
+  }
+  body.night .suggestion-item:hover,
+  body.night .suggestion-item:active {
+    background: #2a2a2e;
+  }
+  body.night .ctrl-btn {
+    background: #1c1c1e;
+    color: #90caf9;
+  }
+  body.night .ctrl-btn.active {
+    background: #1e88e5;
+    color: #fff;
+  }
+
+  /* ===== Кастомный маркер автомобиля ===== */
+  .car-marker {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .car-marker svg {
+    width: 56px;
+    height: 56px;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
+    transition: transform 0.25s linear;
+  }
+
+  /* ===== Адаптив для планшета ===== */
+  @media (max-width: 700px) {
+    .speedometer .value { font-size: 46px; }
+    .route-panel { margin-left: 12px; bottom: 190px; }
+    .maneuver-text { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Карта -->
+<div id="map"></div>
+
+<!-- Панель поиска -->
+<div class="search-panel">
+  <div class="search-wrap">
+    <input id="searchInput" class="search-input" type="text"
+           placeholder="Куда поедем? Введите адрес..." autocomplete="off" />
+    <div id="suggestions" class="suggestions"></div>
+  </div>
+</div>
+
+<!-- Кнопки управления -->
+<div class="controls">
+  <!-- Кнопка центрирования на автомобиле -->
+  <button id="followBtn" class="ctrl-btn active" title="Центрировать на мне" aria-label="Центрировать на мне">
+    <svg viewBox="0 0 24 24"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+  </button>
+  <!-- Кнопка день/ночь -->
+  <button id="themeBtn" class="ctrl-btn" title="День / Ночь" aria-label="День / Ночь">
+    <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+  </button>
+</div>
+
+<!-- Спидометр -->
+<div class="speedometer">
+  <div class="value" id="speedValue">0</div>
+  <div class="unit">км/ч</div>
+</div>
+
+<!-- Панель маршрута -->
+<div id="routePanel" class="route-panel">
+  <div class="route-maneuver">
+    <div class="maneuver-icon" id="maneuverIcon">
+      <svg viewBox="0 0 24 24"><path d="M14 6l-1-1.5V4h-2v.5L10 6H4v2h6v11h2V8h6V6h-4z"/></svg>
+    </div>
+    <div class="maneuver-text" id="maneuverText">
+      Подсказка появится здесь
+      <small id="maneuverSub"></small>
+    </div>
+  </div>
+  <div class="route-stats">
+    <div>Осталось: <b id="remainingDist">—</b></div>
+    <div>В пути: <b id="remainingTime">—</b></div>
+  </div>
+</div>
+
+<!-- ==== Библиотеки ==== -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+
+<script>
+/* =========================================================================
+   АВТОМОБИЛЬНЫЙ НАВИГАТОР
+   Карта: Leaflet + OpenStreetMap
+   Маршрут: Leaflet Routing Machine (OSRM)
+   Поиск: Nominatim (геокодинг)
+   GPS: Geolocation API (watchPosition)
+   ========================================================================= */
+
+/* ---------------------- 1. Инициализация карты ---------------------- */
+const map = L.map('map', {
+  zoomControl: false,           // стандартные кнопки не нужны — у нас крупный интерфейс
+  attributionControl: true,
+  zoomAnimation: true,
+  maxZoom: 19
+}).setView([55.751244, 37.618423], 15); // старт — Москва (пока нет GPS)
+
+// Слои тайлов: дневной (OSM) и ночной (CartoDB Dark Matter)
+const dayTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; OpenStreetMap contributors'
+});
+const nightTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  maxZoom: 19,
+  attribution: '&copy; OpenStreetMap &copy; CARTO'
+});
+
+// По умолчанию — дневной слой
+dayTiles.addTo(map);
+let currentTileLayer = dayTiles;
+let isNight = false;
+
+/* ---------------------- 2. Кастомный маркер автомобиля ---------------------- */
+// Маркер — стрелка-автомобиль. Поворачиваем SVG через CSS transform.
+const carIcon = L.divIcon({
+  className: 'car-marker',
+  html: `
+    <svg id="carSvg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <!-- Стрелка направления движения -->
+      <polygon points="24,4 40,40 24,32 8,40" fill="#1e88e5" stroke="#ffffff" stroke-width="2"/>
+    </svg>`,
+  iconSize: [56, 56],
+  iconAnchor: [28, 28]
+});
+
+// Начальная позиция маркера (пока нет GPS — Москва)
+let carMarker = L.marker([55.751244, 37.618423], {
+  icon: carIcon,
+  zIndexOffset: 1000,
+  interactive: false
+}).addTo(map);
+
+// Текущие координаты автомобиля
+const carState = {
+  lat: 55.751244,
+  lng: 37.618423,
+  heading: 0,        // направление в градусах (0 = север)
+  speedKmh: 0,
+  accuracy: 0
+};
+
+// Режим автоследования
+let followMode = true;
+
+/* ---------------------- 3. Маршрутизация (Leaflet Routing Machine) ---------------------- */
+// Экземпляр маршрутизатора создаётся при выборе точки назначения
+let routingControl = null;
+
+// Иконка точки назначения
+const destinationIcon = L.divIcon({
+  className: '',
+  html: `<div style="width:40px;height:40px;background:#e53935;border:4px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.5);">
+           <div style="width:14px;height:14px;background:#fff;border-radius:50%;"></div>
+         </div>`,
+  iconSize: [40, 40],
+  iconAnchor: [20, 20]
+});
+
+/* ---------------------- 4. GPS-отслеживание ---------------------- */
+let watchId = null;
+let lastPosition = null;
+
+/**
+ * Запуск слежения за геопозицией.
+ * watchPosition постоянно обновляет координаты.
+ */
+function startGeolocation() {
+  if (!('geolocation' in navigator)) {
+    console.warn('Geolocation API не поддерживается браузером.');
+    return;
+  }
+  watchId = navigator.geolocation.watchPosition(
+    onPositionUpdate,
+    (err) => {
+      console.warn('Ошибка GPS:', err.message);
+    },
+    {
+      enableHighAccuracy: true,
+      maximumAge: 1000,
+      timeout: 15000
+    }
+  );
+}
+
+/**
+ * Обработчик обновления позиции.
+ * Обновляет маркер, спидометр, направление, автоследование и пересчёт маршрута.
+ */
+function onPositionUpdate(pos) {
+  const { latitude, longitude, heading, speed, accuracy } = pos.coords;
+
+  // ---- Скорость ----
+  // speed в м/с, переводим в км/ч. Если speed == null — считаем по дистанции.
+  let kmh = 0;
+  if (speed !== null && speed !== undefined && !isNaN(speed)) {
+    kmh = speed * 3.6;
+  } else if (lastPosition) {
+    // Резервный расчёт по разнице координат и времени
+    const dt = (pos.timestamp - lastPosition.timestamp) / 1000; // сек
+    if (dt > 0) {
+      const dist = haversine(lastPosition.lat, lastPosition.lng, latitude, longitude); // м
+      kmh = (dist / dt) * 3.6;
+    }
+  }
+  // Ограничение и сглаживание
+  if (kmh < 1) kmh = 0;
+  carState.speedKmh = Math.round(kmh);
+  document.getElementById('speedValue').textContent = carState.speedKmh;
+
+  // ---- Направление (heading) ----
+  let newHeading = carState.heading;
+  if (heading !== null && heading !== undefined && !isNaN(heading)) {
+    newHeading = heading;
+  } else if (lastPosition) {
+    // Если GPS не даёт heading — вычисляем по азимуту между точками
+    newHeading = bearing(
+      lastPosition.lat, lastPosition.lng,
+      latitude, longitude
+    );
+  }
+  carState.heading = newHeading;
+
+  // ---- Обновление координат ----
+  carState.lat = latitude;
+  carState.lng = longitude;
+  carState.accuracy = accuracy;
+
+  // ---- Перемещение маркера ----
+  const newLatLng = L.latLng(latitude, longitude);
+  carMarker.setLatLng(newLatLng);
+
+  // Поворот SVG-стрелки. Стрелка в SVG направлена вверх (север = 0°).
+  const svg = document.getElementById('carSvg');
+  if (svg) {
+    svg.style.transform = `rotate(${newHeading}deg)`;
+    svg.style.transformOrigin = '50% 50%';
+    svg.style.transition = 'transform 0.25s linear';
+  }
+
+  // ---- Автоследование ----
+  if (followMode) {
+    map.setView(newLatLng, map.getZoom(), { animate: true, duration: 0.3 });
+  }
+
+  // ---- Пересчёт маршрута при движении ----
+  // Если маршрут активен и автомобиль существенно сместился — обновляем маршрут
+  if (routingControl && lastPosition) {
+    const moved = haversine(
+      lastPosition.lat, lastPosition.lng,
+      latitude, longitude
+    );
+    // Обновляем маршрут, если проехали больше 40 м
+    if (moved > 40) {
+      const dest = routingControl.getWaypoints()[1];
+      if (dest && dest.latLng) {
+        routingControl.setWaypoints([
+          L.latLng(latitude, longitude),
+          dest.latLng
+        ]);
+      }
+    }
+  }
+
+  lastPosition = {
+    lat: latitude,
+    lng: longitude,
+    timestamp: pos.timestamp
+  };
+
+  // Первичное центрирование
+  if (!window._initialCentered) {
+    map.setView(newLatLng, 16);
+    window._initialCentered = true;
+  }
+}
+
+/* ---------------------- 5. Вспомогательные функции геометрии ---------------------- */
+
+/** Расстояние между двумя точками по формуле гаверсинуса (метры). */
+function haversine(lat1, lon1, lat2, lon2) {
+  const R = 6371000; // радиус Земли, м
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+
+/** Азимут (курс) от точки 1 к точке 2 в градусах (0 = север). */
+function bearing(lat1, lon1, lat2, lon2) {
+  const toRad = (d) => (d * Math.PI) / 180;
+  const toDeg = (r) => (r * 180) / Math.PI;
+  const φ1 = toRad(lat1);
+  const φ2 = toRad(lat2);
+  const Δλ = toRad(lon2 - lon1);
+  const y = Math.sin(Δλ) * Math.cos(φ2);
+  const x =
+    Math.cos(φ1) * Math.sin(φ2) -
+    Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
+  let brng = toDeg(Math.atan2(y, x));
+  return (brng + 360) % 360;
+}
+
+/* ---------------------- 6. Поиск адресов (Nominatim) ---------------------- */
+
+const searchInput = document.getElementById('searchInput');
+const suggestionsBox = document.getElementById('suggestions');
+let debounceTimer = null;
+let suggestionsData = [];
+
+/**
+ * Запрос подсказок к Nominatim при вводе текста.
+ * Дебаунс 350 мс, чтобы не спамить API.
+ */
+searchInput.addEventListener('input', () => {
+  clearTimeout(debounceTimer);
+  const query = searchInput.value.trim();
+  if (query.length < 3) {
+    suggestionsBox.classList.remove('visible');
+    suggestionsBox.innerHTML = '';
+    suggestionsData = [];
+    return;
+  }
+  debounceTimer = setTimeout(() => fetchSuggestions(query), 350);
+});
+
+/**
+ * Получение подсказок с Nominatim.
+ * Ограничиваем поиск русским языком и 7 результатами.
+ */
+async function fetchSuggestions(query) {
+  try {
+    const url =
+      'https://nominatim.openstreetmap.org/search?format=json' +
+      '&addressdetails=1&limit=7&accept-language=ru' +
+      '&q=' + encodeURIComponent(query);
+    const resp = await fetch(url, {
+      headers: {
+        // Nominatim требует идентифицирующий User-Agent,
+        // но из браузера его задать нельзя — работает и так.
+        'Accept': 'application/json'
+      }
+    });
+    if (!resp.ok) throw new Error('Ошибка сети: ' + resp.status);
+    const data = await resp.json();
+    suggestionsData = data;
+    renderSuggestions(data);
+  } catch (e) {
+    console.warn('Ошибка геокодинга:', e);
+    suggestionsBox.innerHTML =
+      '<div class="suggestion-item">Не удалось получить подсказки</div>';
+    suggestionsBox.classList.add('visible');
+  }
+}
+
+/**
+ * Отрисовка списка подсказок.
+ */
+function renderSuggestions(items) {
+  suggestionsBox.innerHTML = '';
+  if (!items || items.length === 0) {
+    suggestionsBox.innerHTML =
+      '<div class="suggestion-item">Ничего не найдено</div>';
+    suggestionsBox.classList.add('visible');
+    return;
+  }
+  items.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'suggestion-item';
+    const main = item.display_name.split(',')[0] || item.display_name;
+    const sub = item.display_name;
+    div.innerHTML = `${escapeHtml(main)}<small>${escapeHtml(sub)}</small>`;
+    div.addEventListener('click', () => selectDestination(idx));
+    suggestionsBox.appendChild(div);
+  });
+  suggestionsBox.classList.add('visible');
+}
+
+/** Экранирование HTML для безопасности. */
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/**
+ * Выбор точки назначения: строим маршрут от текущего положения автомобиля.
+ */
+function selectDestination(index) {
+  const item = suggestionsData[index];
+  if (!item) return;
+
+  suggestionsBox.classList.remove('visible');
+  searchInput.value = item.display_name.split(',')[0] || item.display_name;
+  searchInput.blur();
+
+  const destLatLng = L.latLng(parseFloat(item.lat), parseFloat(item.lon));
+
+  // Текущая позиция автомобиля
+  const startLatLng = L.latLng(carState.lat, carState.lng);
+
+  // Удаляем старый маршрут
+  if (routingControl) {
+    map.removeControl(routingControl);
+    routingControl = null;
+  }
+
+  // Создаём маршрут через OSRM (профиль — автомобильный)
+  routingControl = L.Routing.control({
+    waypoints: [startLatLng, destLatLng],
+    router: L.Routing.osrmv1({
+      serviceUrl: 'https://router.project-osrm.org/route/v1',
+      profile: 'driving'
+    }),
+    lineOptions: {
+      styles: [{ color: '#1e88e5', weight: 7, opacity: 0.9 }],
+      addWaypoints: false,
+      extendToWaypoints: false,
+      missingRouteTolerance: 0
+    },
+    show: false,                 // скрываем стандартную панель инструкций
+    addWaypoints: false,         // запрещаем добавлять промежуточные точки
+    fitSelectedRoutes: true,
+    routeWhileDragging: false,
+    createMarker: function (i, wp, nWps) {
+      // Свой маркер только для точки назначения
+      if (i === nWps - 1) {
+        return L.marker(wp.latLng, { icon: destinationIcon, draggable: false });
+      }
+      return null;
+    }
+  }).addTo(map);
+
+  // Отключаем автоследование, чтобы водитель видел весь маршрут
+  setFollowMode(false);
+
+  // Обработка событий маршрута
+  routingControl.on('routesfound', (e) => {
+    const route = e.routes[0];
+    updateRoutePanel(route);
+    // Центрируем карту так, чтобы был виден весь маршрут
+    map.fitBounds(route.bounds, { padding: [80, 80] });
+  });
+
+  routingControl.on('routingerror', (e) => {
+    console.warn('Ошибка маршрутизации:', e);
+    document.getElementById('maneuverText').innerHTML =
+      'Не удалось построить маршрут';
+    document.getElementById('routePanel').classList.add('visible');
+  });
+}
+
+/* ---------------------- 7. Панель маршрута ---------------------- */
+
+/**
+ * Обновление панели: оставшееся расстояние, время и ближайший манёвр.
+ */
+function updateRoutePanel(route) {
+  const panel = document.getElementById('routePanel');
+  panel.classList.add('visible');
+
+  // Общее расстояние и время маршрута
+  const totalDist = route.summary.totalDistance; // метры
+  const totalTime = route.summary.totalTime;     // секунды
+
+  document.getElementById('remainingDist').textContent = formatDistance(totalDist);
+  document.getElementById('remainingTime').textContent = formatDuration(totalTime);
+
+  // Ближайший манёвр — первый в списке инструкций
+  // (Leaflet Routing Machine даёт массив instructions по сегментам)
+  let nextInstruction = null;
+  if (route.instructions && route.instructions.length > 0) {
+    nextInstruction = route.instructions[0];
+  } else if (route.legs && route.legs.length > 0 &&
+             route.legs[0].steps && route.legs[0].steps.length > 0) {
+    nextInstruction = route.legs[0].steps[0];
+  }
+
+  if (nextInstruction) {
+    updateManeuver(nextInstruction, totalDist);
+  }
+}
+
+/**
+ * Обновление подсказки следующего манёвра.
+ */
+function updateManeuver(instruction, totalDist) {
+  const textEl = document.getElementById('maneuverText');
+  const subEl = document.getElementById('maneuverSub');
+  const iconEl = document.getElementById('maneuverIcon');
+
+  // Дистанция до манёвра
+  const dist = instruction.distance || 0;
+  // Тип манёвра из OSRM: turn, new name, merge, roundabout, etc.
+  const type = instruction.type || '';
+  const modifier = instruction.modifier || '';
+
+  // Формируем текст
+  const directionText = modifierToText(modifier);
+  const actionText = typeToAction(type);
+
+  let mainText = '';
+  if (dist > 0) {
+    mainText = `Через ${formatDistance(dist)}`;
+  } else {
+    mainText = 'Сейчас';
+  }
+  if (directionText) {
+    mainText += ` ${actionText} ${directionText}`;
+  } else {
+    mainText += ` ${actionText}`;
+  }
+
+  textEl.innerHTML = escapeHtml(mainText);
+  subEl.textContent = instruction.name
+    ? 'на ' + instruction.name
+    : 'продолжайте движение';
+
+  // Иконка манёвра (стрелка)
+  iconEl.innerHTML = maneuverSvg(type, modifier);
+}
+
+/** Преобразование типа манёвра OSRM в текст. */
+function typeToAction(type) {
+  switch (type) {
+    case 'turn': return 'поворот';
+    case 'new name': return 'продолжайте';
+    case 'merge': return 'слияние';
+    case 'on ramp': return 'выезд';
+    case 'off ramp': return 'съезд';
+    case 'fork': return 'развилка';
+    case 'roundabout': return 'круговое движение';
+    case 'continue': return 'продолжайте';
+    case 'arrive': return 'прибытие';
+    default: return type || 'движение';
+  }
+}
+
+/** Преобразование модификатора направления в текст. */
+function modifierToText(mod) {
+  switch (mod) {
+    case 'left': return 'налево';
+    case 'right': return 'направо';
+    case 'slight left': return 'левее';
+    case 'slight right': return 'правее';
+    case 'sharp left': return 'резко налево';
+    case 'sharp right': return 'резко направо';
+    case 'uturn': return 'разворот';
+    case 'straight': return 'прямо';
+    default: return '';
+  }
+}
+
+/** SVG-иконка манёвра. */
+function maneuverSvg(type, modifier) {
+  // Базовые стрелки
+  const up = '<path d="M12 4l7 7h-4v9h-6v-9H5z"/>';
+  const right = '<path d="M12 4l7 7h-4v9h-6v-9H5z" transform="rotate(90 12 12)"/>';
+  const left = '<path d="M12 4l7 7h-4v9h-6v-9H5z" transform="rotate(-90 12 12)"/>';
+  const uTurn = '<path d="M8 4v6a4 4 0 0 0 8 0V6l3 3 1-1-5-5-5 5 1 1 3-3v4a2 2 0 0 1-4 0V4z"/>';
+
+  let path = up;
+  if (modifier && modifier.includes('right')) path = right;
+  else if (modifier && modifier.includes('left')) path = left;
+  else if (modifier === 'uturn') path = uTurn;
+  else if (type === 'arrive')
+    path = '<circle cx="12" cy="12" r="6"/>';
+
+  return `<svg viewBox="0 0 24 24">${path}</svg>`;
+}
+
+/** Форматирование расстояния: метры / километры. */
+function formatDistance(meters) {
+  if (meters == null || isNaN(meters)) return '—';
+  if (meters < 1000) {
+    return Math.round(meters) + ' м';
+  }
+  return (meters / 1000).toFixed(1) + ' км';
+}
+
+/** Форматирование времени: минуты / часы. */
+function formatDuration(seconds) {
+  if (seconds == null || isNaN(seconds)) return '—';
+  const min = Math.round(seconds / 60);
+  if (min < 60) {
+    return min + ' мин';
+  }
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return `${h} ч ${m} мин`;
+}
+
+/* ---------------------- 8. Кнопка «Центрировать на мне» ---------------------- */
+
+const followBtn = document.getElementById('followBtn');
+
+/**
+ * Управление режимом автоследования.
+ */
+function setFollowMode(enabled) {
+  followMode = enabled;
+  followBtn.classList.toggle('active', enabled);
+  if (enabled) {
+    map.setView([carState.lat, carState.lng], map.getZoom(), { animate: true });
+  }
+}
+
+followBtn.addEventListener('click', () => {
+  setFollowMode(!followMode);
+});
+
+// Если пользователь вручную сдвинул карту — отключаем автоследование
+map.on('dragstart', () => {
+  if (followMode) {
+    setFollowMode(false);
+  }
+});
+
+/* ---------------------- 9. Переключение день/ночь ---------------------- */
+
+const themeBtn = document.getElementById('themeBtn');
+
+themeBtn.addEventListener('click', () => {
+  isNight = !isNight;
+  if (isNight) {
+    document.body.classList.add('night');
+    map.removeLayer(currentTileLayer);
+    nightTiles.addTo(map);
+    currentTileLayer = nightTiles;
+    themeBtn.classList.add('active');
+  } else {
+    document.body.classList.remove('night');
+    map.removeLayer(currentTileLayer);
+    dayTiles.addTo(map);
+    currentTileLayer = dayTiles;
+    themeBtn.classList.remove('active');
+  }
+});
+
+/* ---------------------- 10. Скрытие подсказок при клике вне ---------------------- */
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.search-wrap')) {
+    suggestionsBox.classList.remove('visible');
+  }
+});
+
+/* ---------------------- 11. Запуск приложения ---------------------- */
+
+// Запускаем GPS-слежение
+startGeolocation();
+
+// Если GPS недоступен или долго не отвечает — показываем предупреждение
+setTimeout(() => {
+  if (!window._initialCentered) {
+    console.info('GPS пока не дал координат. Показана начальная позиция.');
+  }
+}, 5000);
+
+// Отключаем контекстное меню на карте (мешает на сенсорном экране)
+map.on('contextmenu', (e) => {
+  L.DomEvent.preventDefault(e);
+});
+
+// Предотвращаем скролл страницы при жестах на карте
+document.addEventListener('touchmove', (e) => {
+  if (e.target.closest('#map')) {
+    // Leaflet сам обрабатывает жесты — не мешаем
+  }
+}, { passive: true });
+
+/* ---------------------- 12. Обновление маршрута при движении ---------------------- */
+// Пересчёт маршрута при значительном смещении уже реализован в onPositionUpdate.
+// Дополнительно: обновление оставшегося расстояния и ближайшего манёвра
+// на основе текущей позиции.
+// Для простоты и стабильности используем данные, которые вернул OSRM
+// при построении маршрута. В реальном продукте можно использовать
+// локальный расчёт по геометрии маршрута, но здесь достаточно
+// перестраивать маршрут при смещении > 40 м (см. onPositionUpdate).
+
+</script>
+</body>
+</html>
