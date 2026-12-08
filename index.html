@@ -227,13 +227,14 @@
       filter: grayscale(100%) invert(100%) sepia(50%) hue-rotate(190deg) saturate(220%) brightness(88%) contrast(110%);
     }
     .car-marker-icon { display: flex; align-items: center; justify-content: center; transition: transform 0.25s linear; }
-    .search-box { position: absolute; top: 14px; left: 14px; width: calc(100% - 115px); max-width: 420px; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 18px; padding: 10px 14px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); z-index: 600; }
-    .search-input-row { display: flex; align-items: center; gap: 8px; }
-    .search-input { width: 100%; border: none; outline: none; font-size: 16px; background: transparent; color: var(--text-main); user-select: text; }
-    .clear-btn { border: none; background: rgba(156, 163, 175, 0.25); color: var(--text-main); width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 14px; display: none; flex-shrink: 0; }
-    .gps-status { font-size: 12px; color: var(--text-muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .suggestions { margin-top: 8px; border-top: 1px solid var(--border-card); max-height: 160px; overflow-y: auto; display: none; }
-    .suggestion-item { padding: 8px 4px; font-size: 14px; border-bottom: 1px solid var(--border-card); cursor: pointer; }
+        .search-box { position: absolute; top: 16px; left: 16px; width: calc(100% - 145px); max-width: 540px; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 22px; padding: 14px 18px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); z-index: 600; }
+    .search-input-row { display: flex; align-items: center; gap: 12px; }
+    .search-input-row svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .search-input { width: 100%; border: none; outline: none; font-size: 20px; font-weight: 500; background: transparent; color: var(--text-main); user-select: text; }
+    .clear-btn { border: none; background: rgba(156, 163, 175, 0.25); color: var(--text-main); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 18px; display: none; flex-shrink: 0; }
+    .gps-status { font-size: 14px; color: var(--text-muted); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .suggestions { margin-top: 10px; border-top: 1px solid var(--border-card); max-height: 210px; overflow-y: auto; display: none; }
+    .suggestion-item { padding: 12px 6px; font-size: 17px; border-bottom: 1px solid var(--border-card); cursor: pointer; }
 
     /* Кнопки быстрых маршрутов (Дом / Работа) в поиске */
     .quick-routes-row {
@@ -280,23 +281,24 @@
     }
 
     /* Плашка следующего манёвра на карте */
-    .maneuver-banner {
+        .maneuver-banner {
       position: absolute;
-      top: 84px;
-      left: 14px;
-      width: calc(100% - 115px);
-      max-width: 420px;
+      top: 106px;
+      left: 16px;
+      width: calc(100% - 145px);
+      max-width: 540px;
       background: #1e3a8a;
       color: #ffffff;
-      border-radius: 18px;
-      padding: 10px 14px;
+      border-radius: 20px;
+      padding: 12px 16px;
       display: none;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
       z-index: 600;
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
+
 
     .maneuver-banner.visible {
       display: flex;
@@ -334,16 +336,16 @@
       margin-top: 2px;
     }
 
-    /* Сдвигаем кнопки зума вниз, когда активна плашка манёвра */
+        /* Сдвигаем кнопки зума вниз, когда активна плашка манёвра */
     .maneuver-banner.visible ~ .left-map-controls {
-      top: 160px;
+      top: 188px;
     }
 
-    .left-map-controls { position: absolute; top: 86px; left: 14px; display: flex; flex-direction: column; gap: 8px; z-index: 600; }
-    .right-controls { position: absolute; top: 14px; right: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 600; }
-    .speed-badge { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 18px; padding: 8px 12px; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); min-width: 70px; }
-    .speed-val { font-size: 24px; font-weight: 700; line-height: 1; }
-    .speed-unit { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .left-map-controls { position: absolute; top: 108px; left: 16px; display: flex; flex-direction: column; gap: 10px; z-index: 600; }
+    .right-controls { position: absolute; top: 16px; right: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 600; }
+    .speed-badge { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 22px; padding: 12px 16px; text-align: center; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); min-width: 96px; }
+    .speed-val { font-size: 34px; font-weight: 700; line-height: 1; }
+    .speed-unit { font-size: 14px; font-weight: 600; color: var(--text-muted); margin-top: 4px; }
     .ctrl-btn { width: 52px; height: 52px; padding: 0; border-radius: 50%; border: 1px solid var(--border-card); background: var(--bg-card); color: var(--text-main); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .ctrl-btn svg { width: 26px; height: 26px; }
     .ctrl-btn.active { background: var(--accent-blue); color: #ffffff; border-color: var(--accent-blue); }
