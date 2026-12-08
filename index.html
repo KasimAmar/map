@@ -63,23 +63,23 @@
       transition: background 0.3s ease, color 0.3s ease;
     }
 
-    .dashboard {
+        .dashboard {
       display: grid;
-      grid-template-columns: minmax(52px, 4.5%) minmax(340px, 34%) 1fr;
+      grid-template-columns: minmax(68px, 5.8%) minmax(340px, 34%) 1fr;
       gap: 12px;
       height: 100svh;
       padding: 12px;
     }
 
-    .sidebar {
+   .sidebar {
       background: var(--bg-sidebar);
-      border-radius: 20px;
+      border-radius: 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
       gap: 14px;
-      padding: 10px 4px;
+      padding: 12px 8px;
       transition: background 0.3s ease;
     }
 
@@ -814,7 +814,7 @@
     }
     /* Ультраширокие экраны (8:3, например Geely Monjaro / Changan 1920x720) */
     @media (orientation: landscape) and (min-aspect-ratio: 21/10) {
-      .dashboard { grid-template-columns: 56px 38% 1fr; }
+      .dashboard { grid-template-columns: 70px 38% 1fr; }
       .middle-col { grid-template-rows: 22% 58% 1fr; }
       .radio-cover { --cover-size: 74px; }
       .station-btn { padding: 8px 6px; font-size: 13px; }
