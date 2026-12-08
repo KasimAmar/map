@@ -19,23 +19,25 @@
   </script>
 
   <style>
-    :root {
-      --bg-app: #f3f4f6;
-      --bg-sidebar: #e8f0fe;
-      --bg-card: #ffffff;
-      --border-card: #e5e7eb;
+       :root {
+      --bg-app: radial-gradient(circle at 22% 35%, rgba(191, 219, 254, 0.72) 0%, transparent 48%), radial-gradient(circle at 82% 72%, rgba(253, 230, 198, 0.72) 0%, transparent 50%), #ffffff;
+      --bg-sidebar: rgba(255, 255, 255, 0.55);
+      --bg-card: rgba(255, 255, 255, 0.62);
+      --bg-modal: #ffffff;
+      --border-card: rgba(255, 255, 255, 0.85);
       --text-main: #1f2937;
       --text-muted: #6b7280;
       --accent-blue: #2563eb;
       --accent-yellow: #facc15;
-      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.06);
-      --input-bg: #f9fafb;
+      --shadow-card: 0 8px 28px rgba(31, 41, 55, 0.06);
+      --input-bg: rgba(255, 255, 255, 0.55);
     }
 
     body.dark-theme {
       --bg-app: #0f131a;
       --bg-sidebar: #161d29;
       --bg-card: #1a212e;
+      --bg-modal: #1a212e;
       --border-card: #283244;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
@@ -44,6 +46,7 @@
       --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
       --input-bg: #232c3d;
     }
+
 
     * {
       box-sizing: border-box;
@@ -71,8 +74,11 @@
       padding: 12px;
     }
 
-       .sidebar {
+          .sidebar {
       background: var(--bg-sidebar);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-card);
       border-radius: 20px;
       display: flex;
       flex-direction: column;
@@ -82,6 +88,7 @@
       padding: 12px 8px;
       transition: background 0.3s ease;
     }
+
 
     .sidebar #btn-theme {
       margin-top: auto;
@@ -155,9 +162,11 @@
       min-height: 0;
     }
 
-    .widget-card {
+        .widget-card {
       container-type: size;
       background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-card);
       border-radius: 24px;
       padding: 12px;
@@ -170,6 +179,7 @@
       box-shadow: var(--shadow-card);
       transition: background 0.3s ease, border-color 0.3s ease;
     }
+
 
     .clock-time { font-size: min(29cqw, 44cqh); font-weight: 400; line-height: 1; letter-spacing: -1px; }
     .clock-date { font-size: min(7.2cqw, 13cqh); color: var(--text-muted); margin-top: 6cqh; }
@@ -344,9 +354,9 @@
 
     /* Единый широкий размер всех всплывающих окон (Погода, Контакты, Зарядки, Заметки) */
     .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); display: none; align-items: flex-start; justify-content: center; padding-top: 20px; z-index: 1000; overflow-y: auto; }
-    .modal-card,
+        .modal-card,
     .modal-card.wide {
-      background: var(--bg-card);
+      background: var(--bg-modal);
       border: 1px solid var(--border-card);
       border-radius: 22px;
       padding: 20px;
@@ -368,14 +378,14 @@
     .modal-input:focus { border-color: var(--accent-blue); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 
-    .keyboard {
+        .keyboard {
       position: fixed;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       width: 94%;
       max-width: 1080px;
-      background: var(--bg-card);
+      background: var(--bg-modal);
       border: 1px solid var(--border-card);
       border-radius: 24px;
       padding: 14px;
@@ -769,7 +779,7 @@
     .cal-month-title { font-size: 14px; font-weight: 700; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
     .cal-dow { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-muted); padding: 3px 0; }
-    .cal-cell { aspect-ratio: 1; border-radius: 9px; background: var(--bg-card); border: 1px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; cursor: pointer; position: relative; }
+    .cal-cell { aspect-ratio: 1; border-radius: 9px; background: var(--bg-modal); border: 1px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; cursor: pointer; position: relative; }
     .cal-cell.empty { background: transparent; cursor: default; }
     .cal-cell.today { border-color: var(--accent-blue); color: var(--accent-blue); }
     .cal-cell.active { background: var(--accent-blue); color: #ffffff; font-weight: 700; }
@@ -785,7 +795,7 @@
     .rem-mini-btn { flex: 1; padding: 6px; border-radius: 8px; border: 1px solid var(--border-card); background: var(--bg-card); color: var(--text-main); font-size: 12px; font-weight: 600; cursor: pointer; }
     .rem-mini-btn.del { color: #ef4444; }
     .rem-alert-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); z-index: 2500; display: none; align-items: center; justify-content: center; padding: 20px; }
-    .rem-alert-box { background: var(--bg-card); border: 2px solid var(--accent-blue); border-radius: 26px; max-width: 480px; width: 100%; padding: 28px 24px; text-align: center; box-shadow: 0 0 50px rgba(59, 130, 246, 0.4); }
+    .rem-alert-box { background: var(--bg-modal); border: 2px solid var(--accent-blue); border-radius: 26px; max-width: 480px; width: 100%; padding: 28px 24px; text-align: center; box-shadow: 0 0 50px rgba(59, 130, 246, 0.4); }
     .rem-bell-anim { font-size: 54px; display: inline-block; margin-bottom: 10px; animation: bellRing 1s infinite ease-in-out; transform-origin: top center; }
     @keyframes bellRing { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(16deg); } 40%, 80% { transform: rotate(-16deg); } }
 
