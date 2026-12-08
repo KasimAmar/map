@@ -874,6 +874,93 @@
       .action-btns { gap: 4px; }
       .btn { padding: 8px 10px; font-size: 12px; border-radius: 10px; }
     }
+        /* --- РЕГУЛИРОВКА ЯРКОСТИ / ЗАТЕМНЕНИЯ ЭКРАНА --- */
+    .clock-card-clickable { cursor: pointer; }
+    .clock-dim-badge {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      opacity: 0.75;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .screen-dimmer-overlay {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: opacity 0.15s ease;
+    }
+
+    .dim-presets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .dim-preset-btn {
+      padding: 16px 8px;
+      border-radius: 16px;
+      border: 1px solid var(--border-card);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dim-preset-btn:active {
+      transform: scale(0.96);
+    }
+
+    .dim-preset-btn.active {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .dim-slider-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dim-slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .dim-slider-header strong {
+      font-size: 18px;
+      color: var(--accent-blue);
+    }
+
+    .dim-range-input {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
@@ -963,7 +1050,8 @@
 
   <section class="middle-col">
     <div class="top-widgets">
-      <div class="widget-card">
+            <div class="widget-card clock-card-clickable" id="clock-widget-card" title="Яркость и затемнение экрана">
+        <div class="clock-dim-badge" id="clock-dim-badge">☀ 100%</div>
         <div class="clock-time" id="clock-time">12:43</div>
         <div class="clock-date" id="clock-date">Четверг, 3 декабря</div>
       </div>
@@ -1240,6 +1328,32 @@
 </div>
 
 <div class="keyboard" id="virtual-kb"></div>
+<div class="modal-overlay" id="dimmer-modal">
+  <div class="modal-card">
+    <div class="modal-title">
+      <span>☀ Яркость экрана (ночной фильтр)</span>
+      <span id="dim-title-val" style="color: var(--accent-blue); font-weight: 800;">100%</span>
+    </div>
+    <div class="dim-presets-grid">
+      <button type="button" class="dim-preset-btn" data-val="100">100%</button>
+      <button type="button" class="dim-preset-btn" data-val="75">75%</button>
+      <button type="button" class="dim-preset-btn" data-val="50">50%</button>
+      <button type="button" class="dim-preset-btn" data-val="30">30%</button>
+    </div>
+    <div class="dim-slider-box">
+      <div class="dim-slider-header">
+        <span>Плавная регулировка</span>
+        <strong id="dim-slider-val">100%</strong>
+      </div>
+      <input type="range" id="dim-range-slider" class="dim-range-input" min="20" max="100" step="1" value="100">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-reset" id="btn-close-dimmer">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen-dimmer-overlay" id="screen-dimmer"></div>
 
 <script>
   (function() {
@@ -1280,6 +1394,59 @@
       applyTheme();
     };
     applyTheme();
+        // --- РЕГУЛИРОВКА ЯРКОСТИ / ЗАТЕМНЕНИЯ ЭКРАНА ---
+    const dimmerOverlay = document.getElementById('screen-dimmer');
+    const dimmerModal = document.getElementById('dimmer-modal');
+    const dimSlider = document.getElementById('dim-range-slider');
+    const dimSliderVal = document.getElementById('dim-slider-val');
+    const dimTitleVal = document.getElementById('dim-title-val');
+    const clockDimBadge = document.getElementById('clock-dim-badge');
+    const dimPresetBtns = document.querySelectorAll('.dim-preset-btn');
+
+    let screenBrightness = parseInt(localStorage.getItem('pwa_screen_brightness') || '100', 10);
+    if (isNaN(screenBrightness) || screenBrightness < 20 || screenBrightness > 100) {
+      screenBrightness = 100;
+    }
+
+    function applyScreenBrightness(val) {
+      screenBrightness = Math.max(20, Math.min(100, parseInt(val, 10) || 100));
+      localStorage.setItem('pwa_screen_brightness', screenBrightness);
+
+      // Затемнение: при 100% яркости opacity = 0, при 20% яркости opacity = 0.80
+      const dimOpacity = ((100 - screenBrightness) / 100).toFixed(2);
+      if (dimmerOverlay) dimmerOverlay.style.opacity = dimOpacity;
+
+      if (dimSlider) dimSlider.value = screenBrightness;
+      if (dimSliderVal) dimSliderVal.textContent = screenBrightness + '%';
+      if (dimTitleVal) dimTitleVal.textContent = screenBrightness + '%';
+      if (clockDimBadge) clockDimBadge.textContent = '☀ ' + screenBrightness + '%';
+
+      dimPresetBtns.forEach(function(btn) {
+        btn.classList.toggle('active', parseInt(btn.dataset.val, 10) === screenBrightness);
+      });
+    }
+
+    document.getElementById('clock-widget-card').onclick = function() {
+      dimmerModal.style.display = 'flex';
+    };
+    document.getElementById('btn-close-dimmer').onclick = function() {
+      dimmerModal.style.display = 'none';
+    };
+    dimmerModal.onclick = function(e) {
+      if (e.target === dimmerModal) dimmerModal.style.display = 'none';
+    };
+
+    dimPresetBtns.forEach(function(btn) {
+      btn.onclick = function() {
+        applyScreenBrightness(btn.dataset.val);
+      };
+    });
+
+    dimSlider.oninput = function() {
+      applyScreenBrightness(this.value);
+    };
+
+    applyScreenBrightness(screenBrightness);
 
     // --- 2. ЧАСЫ И ПОГОДА ---
     let userLat = 53.9006, userLon = 27.5590;
