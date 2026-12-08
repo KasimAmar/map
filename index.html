@@ -201,7 +201,7 @@
     .nav-container { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 24px; position: relative; overflow: hidden; height: 100%; box-shadow: var(--shadow-card); transition: all 0.25s ease; }
     html.map-fullscreen-open, body.map-fullscreen-open { overflow: hidden !important; overscroll-behavior: none; }
     .nav-container.fullscreen { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; border: none; z-index: 950; overflow: hidden; }
-    #map-wrapper { position: absolute; top: 50%; left: 50%; width: 150vmax; height: 150vmax; transform: translate(-50%, -50%) rotate(0deg); transition: transform 0.35s linear; z-index: 1; }
+   #map-wrapper { position: absolute; top: 50%; left: 50%; width: 220vmax; height: 220vmax; transform: translate(-50%, -50%) rotate(0deg); transition: transform 0.35s linear; z-index: 1; }
     #map { width: 100%; height: 100%; }
     body.dark-theme .leaflet-tile-pane {
       filter: grayscale(100%) invert(100%) sepia(50%) hue-rotate(190deg) saturate(220%) brightness(88%) contrast(110%);
@@ -1086,6 +1086,18 @@
     </div>
 
     <div class="left-map-controls" id="left-map-controls">
+          <div class="left-map-controls" id="left-map-controls">
+      <button class="ctrl-btn" id="btn-zoom-in" title="Приблизить">
+        <svg width="24" height="24" viewBox="0 0 46 46" fill="none"><path d="M23.1818 5V41.3636M5 23.1818H41.3636" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="ctrl-btn" id="btn-zoom-out" title="Отдалить">
+        <svg width="24" height="24" viewBox="0 0 46 46" fill="none"><path d="M5 23H41.3636" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="ctrl-btn" id="btn-fullscreen" title="На весь экран">
+        <svg width="24" height="24" viewBox="0 0 46 46" fill="none"><path d="M5 16.25V5H16.25M41 16.25V5H29.75M5 29.75V41H16.25M41 29.75V41H29.75" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
       <button class="ctrl-btn" id="btn-fullscreen" title="На весь экран">
         <svg width="24" height="24" viewBox="0 0 46 46" fill="none"><path d="M5 16.25V5H16.25M41 16.25V5H29.75M5 29.75V41H16.25M41 29.75V41H29.75" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
@@ -1531,13 +1543,15 @@
       markerZoomAnimation: false
     }).setView([userLat, userLon], 16);
 
-    const osmTileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-    L.tileLayer(osmTileUrl, { maxZoom: 19, updateWhenIdle: true, keepBuffer: 2, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
-    const zoomControl = L.control.zoom({ position: 'topleft' }).addTo(map);
-    // Переносим стандартный Leaflet Zoom в неподвижную панель поверх карты.
-    const leftMapControls = document.getElementById('left-map-controls');
-    const zoomControlElement = zoomControl.getContainer();
-    if (leftMapControls && zoomControlElement) leftMapControls.appendChild(zoomControlElement);
+        function zoomAroundFocus(delta) {
+      const targetZoom = Math.max(4, Math.min(19, map.getZoom() + delta));
+      const focusLatLng = followMode ? carMarker.getLatLng() : map.getCenter();
+      map.setView(focusLatLng, targetZoom, { animate: false });
+      syncRouteLayer();
+    }
+    document.getElementById('btn-zoom-in').onclick = function() { zoomAroundFocus(1); };
+    document.getElementById('btn-zoom-out').onclick = function() { zoomAroundFocus(-1); };
+
    
     const carIcon = L.divIcon({
       className: 'car-marker-wrapper',
@@ -1962,6 +1976,13 @@
         maximumAge: 1000,
         timeout: 10000
       });
+       setInterval(function() {
+        navigator.geolocation.getCurrentPosition(handleGpsPosition, function() {}, {
+          enableHighAccuracy: true,
+          maximumAge: 1500,
+          timeout: 5000
+        });
+      }, 2500);
 
     } else {
       document.getElementById('nav-status').textContent = '● Браузер не поддерживает GPS';
