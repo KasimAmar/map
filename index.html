@@ -876,18 +876,36 @@
     }
         /* --- РЕГУЛИРОВКА ЯРКОСТИ / ЗАТЕМНЕНИЯ ЭКРАНА --- */
     .clock-card-clickable { cursor: pointer; }
-    .clock-dim-badge {
+       .clock-dim-badge {
       position: absolute;
       top: 10px;
-      right: 14px;
-      font-size: 12px;
-      font-weight: 600;
+      right: 12px;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 99px;
+      background: rgba(156, 163, 175, 0.14);
+      border: 1px solid var(--border-card);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
       color: var(--text-muted);
-      opacity: 0.75;
       display: flex;
       align-items: center;
       gap: 4px;
       pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .clock-dim-badge.dimmed {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #f59e0b;
+    }
+
+    .clock-dim-badge svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
     }
 
     .screen-dimmer-overlay {
@@ -906,6 +924,7 @@
       gap: 10px;
       margin-bottom: 16px;
     }
+
 
     .dim-preset-btn {
       padding: 16px 8px;
@@ -1051,7 +1070,14 @@
   <section class="middle-col">
     <div class="top-widgets">
             <div class="widget-card clock-card-clickable" id="clock-widget-card" title="Яркость и затемнение экрана">
-        <div class="clock-dim-badge" id="clock-dim-badge">☀ 100%</div>
+                <div class="clock-dim-badge" id="clock-dim-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <span id="clock-dim-text">100%</span>
+        </div>
+
         <div class="clock-time" id="clock-time">12:43</div>
         <div class="clock-date" id="clock-date">Четверг, 3 декабря</div>
       </div>
@@ -1419,7 +1445,9 @@
       if (dimSlider) dimSlider.value = screenBrightness;
       if (dimSliderVal) dimSliderVal.textContent = screenBrightness + '%';
       if (dimTitleVal) dimTitleVal.textContent = screenBrightness + '%';
-      if (clockDimBadge) clockDimBadge.textContent = '☀ ' + screenBrightness + '%';
+            const clockDimText = document.getElementById('clock-dim-text');
+      if (clockDimText) clockDimText.textContent = screenBrightness + '%';
+      if (clockDimBadge) clockDimBadge.classList.toggle('dimmed', screenBrightness < 100);
 
       dimPresetBtns.forEach(function(btn) {
         btn.classList.toggle('active', parseInt(btn.dataset.val, 10) === screenBrightness);
