@@ -2248,20 +2248,21 @@
     document.getElementById('btn-voice').onclick = function() { voiceEnabled = !voiceEnabled; this.classList.toggle('active', voiceEnabled); };
     document.getElementById('btn-center').onclick = function() { followMode = true; this.classList.add('active'); map.setView(carMarker.getLatLng(), 17, { animate: false }); };
 
-    const btnAppFs = document.getElementById('btn-app-fullscreen');
+        const btnAppFs = document.getElementById('btn-app-fullscreen');
     if (btnAppFs) {
       btnAppFs.onclick = function() {
         const doc = document;
         const el = doc.documentElement;
         const isFs = doc.fullscreenElement || doc.webkitFullscreenElement;
         if (!isFs) {
-          if (el.requestFullscreen) el.requestFullscreen().catch(function() {});
+          if (el.requestFullscreen) el.requestFullscreen({ navigationUI: 'show' }).catch(function() {});
           else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
         } else {
           if (doc.exitFullscreen) doc.exitFullscreen().catch(function() {});
           else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
         }
       };
+
 
       const syncFsBtn = function() {
         const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
