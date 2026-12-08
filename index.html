@@ -71,14 +71,14 @@
       padding: 12px;
     }
 
-   .sidebar {
+       .sidebar {
       background: var(--bg-sidebar);
-      border-radius: 22px;
+      border-radius: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 14px;
+      gap: 22px;
       padding: 12px 8px;
       transition: background 0.3s ease;
     }
@@ -792,7 +792,7 @@
     /* --- АДАПТАЦИЯ ПОД ЭКРАНЫ С НИЗКОЙ ВЫСОТОЙ (1280x720 со шторкой климата и 8:3) --- */
     @media (orientation: landscape) and (max-height: 740px) {
       .dashboard { gap: 8px; padding: 8px; }
-      .sidebar { gap: 8px; padding: 8px 3px; border-radius: 16px; }
+      .sidebar { gap: 14px; padding: 10px 6px; border-radius: 16px; }
       .nav-btn svg { width: 22px; height: 22px; }
       .middle-col { grid-template-rows: 23% 57% 1fr; gap: 8px; }
       .widget-card { border-radius: 18px; padding: 8px 12px; }
