@@ -383,13 +383,13 @@
     .modal-input:focus { border-color: var(--accent-blue); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 
-         .keyboard {
+    .keyboard {
       position: fixed;
-      bottom: clamp(12px, 1.5vh, 24px);
+      bottom: clamp(14px, 1.8vh, 28px);
       left: 50%;
       transform: translateX(-50%);
-      width: 96vw;
-      max-width: none;
+      width: 84vw;
+      max-width: 1650px;
       background: var(--bg-modal);
       border: 1px solid var(--border-card);
       border-radius: clamp(20px, 1.8vw, 30px);
@@ -400,6 +400,7 @@
       flex-direction: column;
       gap: clamp(8px, 0.8vw, 14px);
     }
+
 
     .kb-row {
       display: flex;
