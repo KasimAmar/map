@@ -471,76 +471,88 @@
       color: #6b7280;
     }
 
+        /* Единые размеры для верхних карточек заставки */
+    .screensaver-overlay {
+      --ss-card-w: clamp(230px, 34vw, 390px);
+      --ss-card-h: clamp(84px, 12vh, 114px);
+    }
+
     /* Скорость — правый верхний угол */
     .ss-speed-box {
       position: absolute;
       top: 24px;
       right: 28px;
+      width: var(--ss-card-w);
+      height: var(--ss-card-h);
       display: flex;
       align-items: baseline;
-      gap: 8px;
-      padding: 14px 24px;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
       border-radius: 22px;
       background: #0a0d12;
       border: 1px solid #1f2937;
     }
     .ss-speed-val {
-      font-size: clamp(38px, 6vw, 68px);
+      font-size: clamp(40px, 5.5vw, 66px);
       font-weight: 700;
       color: #3b82f6;
       line-height: 1;
     }
     .ss-speed-unit {
-      font-size: 18px;
+      font-size: clamp(16px, 2vw, 22px);
       color: #6b7280;
     }
 
-    /* Манёвр — левый верхний угол */
+    /* Манёвр — левый верхний угол (точно такого же размера) */
     .ss-maneuver-box {
       position: absolute;
       top: 24px;
       left: 28px;
+      width: var(--ss-card-w);
+      height: var(--ss-card-h);
       display: none;
       align-items: center;
       gap: 14px;
-      padding: 12px 20px;
+      padding: 0 18px;
       border-radius: 22px;
       background: #0a0d12;
       border: 1px solid #1f2937;
-      max-width: min(46vw, 460px);
     }
     .ss-maneuver-box.visible { display: flex; }
     .ss-maneuver-icon {
-      width: 50px;
-      height: 50px;
+      width: clamp(48px, 6.5vh, 64px);
+      height: clamp(48px, 6.5vh, 64px);
       border-radius: 14px;
       background: rgba(59, 130, 246, 0.16);
       color: #3b82f6;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: clamp(26px, 3.5vw, 34px);
       font-weight: 800;
       flex-shrink: 0;
     }
     .ss-maneuver-info {
       text-align: left;
       min-width: 0;
+      flex: 1;
     }
     .ss-maneuver-dist {
-      font-size: clamp(22px, 3.5vw, 32px);
+      font-size: clamp(22px, 3.2vw, 32px);
       font-weight: 700;
       color: #f3f4f6;
       line-height: 1.1;
     }
     .ss-maneuver-street {
-      font-size: clamp(13px, 1.8vw, 17px);
+      font-size: clamp(13px, 1.7vw, 17px);
       color: #9ca3af;
-      margin-top: 3px;
+      margin-top: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
 
     .ss-hint {
       position: absolute;
