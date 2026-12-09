@@ -473,7 +473,7 @@
       color: #6b7280;
     }
 
-    /* Скорость — правый верхний угол */
+       /* Скорость — правый верхний угол (цифра строго по центру карточки) */
     .ss-speed-box {
       position: absolute;
       top: 24px;
@@ -483,7 +483,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       padding: 0 16px;
       border-radius: 22px;
       background: #0a0d12;
@@ -494,12 +493,15 @@
       font-weight: 700;
       color: #3b82f6;
       line-height: 1;
+      font-variant-numeric: tabular-nums;
     }
     .ss-speed-unit {
-      font-size: clamp(16px, 1.8vw, 20px);
+      position: absolute;
+      right: 18px;
+      bottom: 14px;
+      font-size: clamp(14px, 1.5vw, 18px);
       color: #6b7280;
-      align-self: flex-end;
-      margin-bottom: clamp(18px, 2.4vh, 24px);
+      line-height: 1;
     }
 
     /* Манёвр — левый верхний угол (строго той же ширины и высоты) */
