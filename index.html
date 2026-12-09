@@ -444,7 +444,7 @@
     
     .leaflet-control-attribution { display: none !important; }
 
-          .screensaver-overlay {
+             .screensaver-overlay {
       position: fixed;
       inset: 0;
       background: #000000;
@@ -456,8 +456,7 @@
       justify-content: center;
       gap: 12px;
       cursor: pointer;
-      --ss-card-w: clamp(190px, 26vw, 310px);
-      --ss-card-h: clamp(82px, 11vh, 106px);
+      --ss-card-h: clamp(86px, 12vh, 112px);
     }
     .screensaver-overlay.active { display: flex; }
 
@@ -473,12 +472,12 @@
       color: #6b7280;
     }
 
-       /* Скорость — правый верхний угол (цифра строго по центру карточки) */
+    /* Скорость — правый верхний угол (компактная) */
     .ss-speed-box {
       position: absolute;
       top: 24px;
       right: 28px;
-      width: var(--ss-card-w);
+      width: clamp(190px, 23vw, 270px);
       height: var(--ss-card-h);
       display: flex;
       align-items: center;
@@ -489,7 +488,7 @@
       border: 1px solid #1f2937;
     }
     .ss-speed-val {
-      font-size: clamp(40px, 5vw, 62px);
+      font-size: clamp(42px, 5.2vw, 64px);
       font-weight: 700;
       color: #3b82f6;
       line-height: 1;
@@ -504,33 +503,32 @@
       line-height: 1;
     }
 
-    /* Манёвр — левый верхний угол (строго той же ширины и высоты) */
+    /* Манёвр — левый верхний угол (широкая карточка той же высоты) */
     .ss-maneuver-box {
       position: absolute;
       top: 24px;
       left: 28px;
-      width: var(--ss-card-w);
+      width: clamp(290px, 44vw, 520px);
       height: var(--ss-card-h);
       display: none;
       align-items: center;
-      gap: 12px;
-      padding: 0 16px;
+      gap: 16px;
+      padding: 0 20px;
       border-radius: 22px;
       background: #0a0d12;
       border: 1px solid #1f2937;
     }
     .ss-maneuver-box.visible { display: flex; }
-
     .ss-maneuver-icon {
-      width: clamp(48px, 6.5vh, 64px);
-      height: clamp(48px, 6.5vh, 64px);
-      border-radius: 14px;
+      width: clamp(54px, 7.5vh, 72px);
+      height: clamp(54px, 7.5vh, 72px);
+      border-radius: 16px;
       background: rgba(59, 130, 246, 0.16);
       color: #3b82f6;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(26px, 3.5vw, 34px);
+      font-size: clamp(30px, 4vw, 40px);
       font-weight: 800;
       flex-shrink: 0;
     }
@@ -540,20 +538,19 @@
       flex: 1;
     }
     .ss-maneuver-dist {
-      font-size: clamp(22px, 3.2vw, 32px);
+      font-size: clamp(24px, 3.6vw, 36px);
       font-weight: 700;
       color: #f3f4f6;
       line-height: 1.1;
     }
     .ss-maneuver-street {
-      font-size: clamp(13px, 1.7vw, 17px);
+      font-size: clamp(15px, 1.9vw, 19px);
       color: #9ca3af;
       margin-top: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
 
     .ss-hint {
       position: absolute;
