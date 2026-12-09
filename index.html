@@ -472,7 +472,7 @@
       color: #6b7280;
     }
 
-    /* Скорость — правый верхний угол (компактная) */
+       /* Скорость — правый верхний угол (цифра по центру, км/ч на одной линии) */
     .ss-speed-box {
       position: absolute;
       top: 24px;
@@ -487,6 +487,12 @@
       background: #0a0d12;
       border: 1px solid #1f2937;
     }
+    .ss-speed-inner {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      transform: translateX(14px);
+    }
     .ss-speed-val {
       font-size: clamp(42px, 5.2vw, 64px);
       font-weight: 700;
@@ -495,13 +501,11 @@
       font-variant-numeric: tabular-nums;
     }
     .ss-speed-unit {
-      position: absolute;
-      right: 18px;
-      bottom: 14px;
-      font-size: clamp(14px, 1.5vw, 18px);
+      font-size: clamp(15px, 1.6vw, 19px);
       color: #6b7280;
       line-height: 1;
     }
+
 
     /* Манёвр — левый верхний угол (широкая карточка той же высоты) */
     .ss-maneuver-box {
@@ -1521,9 +1525,11 @@
     </div>
   </div>
 
-  <div class="ss-speed-box">
-    <span class="ss-speed-val" id="ss-speed">0</span>
-    <span class="ss-speed-unit">км/ч</span>
+   <div class="ss-speed-box">
+    <div class="ss-speed-inner">
+      <span class="ss-speed-val" id="ss-speed">0</span>
+      <span class="ss-speed-unit">км/ч</span>
+    </div>
   </div>
 
   <div class="ss-time" id="ss-time">21:49</div>
