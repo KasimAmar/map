@@ -444,7 +444,7 @@
     
     .leaflet-control-attribution { display: none !important; }
 
-        .screensaver-overlay {
+          .screensaver-overlay {
       position: fixed;
       inset: 0;
       background: #000000;
@@ -456,6 +456,8 @@
       justify-content: center;
       gap: 12px;
       cursor: pointer;
+      --ss-card-w: clamp(190px, 26vw, 310px);
+      --ss-card-h: clamp(82px, 11vh, 106px);
     }
     .screensaver-overlay.active { display: flex; }
 
@@ -471,12 +473,6 @@
       color: #6b7280;
     }
 
-        /* Единые размеры для верхних карточек заставки */
-    .screensaver-overlay {
-      --ss-card-w: clamp(230px, 34vw, 390px);
-      --ss-card-h: clamp(84px, 12vh, 114px);
-    }
-
     /* Скорость — правый верхний угол */
     .ss-speed-box {
       position: absolute;
@@ -485,26 +481,28 @@
       width: var(--ss-card-w);
       height: var(--ss-card-h);
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 0 20px;
+      gap: 8px;
+      padding: 0 16px;
       border-radius: 22px;
       background: #0a0d12;
       border: 1px solid #1f2937;
     }
     .ss-speed-val {
-      font-size: clamp(40px, 5.5vw, 66px);
+      font-size: clamp(40px, 5vw, 62px);
       font-weight: 700;
       color: #3b82f6;
       line-height: 1;
     }
     .ss-speed-unit {
-      font-size: clamp(16px, 2vw, 22px);
+      font-size: clamp(16px, 1.8vw, 20px);
       color: #6b7280;
+      align-self: flex-end;
+      margin-bottom: clamp(18px, 2.4vh, 24px);
     }
 
-    /* Манёвр — левый верхний угол (точно такого же размера) */
+    /* Манёвр — левый верхний угол (строго той же ширины и высоты) */
     .ss-maneuver-box {
       position: absolute;
       top: 24px;
@@ -513,13 +511,14 @@
       height: var(--ss-card-h);
       display: none;
       align-items: center;
-      gap: 14px;
-      padding: 0 18px;
+      gap: 12px;
+      padding: 0 16px;
       border-radius: 22px;
       background: #0a0d12;
       border: 1px solid #1f2937;
     }
     .ss-maneuver-box.visible { display: flex; }
+
     .ss-maneuver-icon {
       width: clamp(48px, 6.5vh, 64px);
       height: clamp(48px, 6.5vh, 64px);
