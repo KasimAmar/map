@@ -1152,16 +1152,7 @@
       background: var(--accent-blue);
       color: #ffffff;
     }
-    html.hide-browser-bar, body.hide-browser-bar {
-      height: calc(100vh + 60px) !important;
-      overflow-y: auto !important;
-    }
-    body.hide-browser-bar .dashboard {
-      position: sticky;
-      top: 0;
-      height: 100dvh;
-    }
-
+  
   </style>
 </head>
 <body>
@@ -2411,25 +2402,29 @@
     document.getElementById('btn-voice').onclick = function() { voiceEnabled = !voiceEnabled; this.classList.toggle('active', voiceEnabled); };
     document.getElementById('btn-center').onclick = function() { followMode = true; this.classList.add('active'); map.setView(carMarker.getLatLng(), 17, { animate: false }); };
 
-         const btnAppFs = document.getElementById('btn-app-fullscreen');
+            const btnAppFs = document.getElementById('btn-app-fullscreen');
     if (btnAppFs) {
-      let barHidden = false;
       btnAppFs.onclick = function() {
-        barHidden = !barHidden;
-        document.documentElement.classList.toggle('hide-browser-bar', barHidden);
-        document.body.classList.toggle('hide-browser-bar', barHidden);
-        btnAppFs.classList.toggle('active', barHidden);
-
-        if (barHidden) {
-          setTimeout(function() {
-            window.scrollTo({ top: 60, behavior: 'smooth' });
-            setTimeout(function() { map.invalidateSize({ animate: false }); syncRouteLayer(); }, 300);
-          }, 50);
+        const doc = document;
+        const el = doc.documentElement;
+        const isFs = doc.fullscreenElement || doc.webkitFullscreenElement;
+        if (!isFs) {
+          if (el.requestFullscreen) el.requestFullscreen({ navigationUI: 'show' }).catch(function() {});
+          else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
         } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          setTimeout(function() { map.invalidateSize({ animate: false }); syncRouteLayer(); }, 300);
+          if (doc.exitFullscreen) doc.exitFullscreen().catch(function() {});
+          else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
         }
       };
+
+
+      const syncFsBtn = function() {
+        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        btnAppFs.classList.toggle('active', isFs);
+        setTimeout(function() { map.invalidateSize({ animate: false }); syncRouteLayer(); }, 200);
+      };
+      document.addEventListener('fullscreenchange', syncFsBtn);
+      document.addEventListener('webkitfullscreenchange', syncFsBtn);
     }
 
     const screensaver = document.getElementById('screensaver');
