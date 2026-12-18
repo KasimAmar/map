@@ -13,33 +13,37 @@
 
   <style>
     :root {
-      --bg-app: radial-gradient(circle at 22% 35%, rgba(191, 219, 254, 0.72) 0%, transparent 48%), radial-gradient(circle at 82% 72%, rgba(253, 230, 198, 0.72) 0%, transparent 50%), #ffffff;
-      --bg-sidebar: rgba(255, 255, 255, 0.58);
-      --bg-card: rgba(255, 255, 255, 0.66);
+      --bg-app: #eef2f6;
+      --bg-sidebar: #f8fafc;
+      --bg-card: #ffffff;
       --bg-modal: #ffffff;
-      --border-card: rgba(15, 23, 42, 0.12);
-      --text-main: #1f2937;
-      --text-muted: #6b7280;
+      --border-card: rgba(15, 23, 42, 0.14);
+      --text-main: #0f172a;
+      --text-muted: #475569;
       --accent-blue: #2563eb;
+      --accent-blue-dark: #1d4ed8;
       --accent-yellow: #facc15;
       --accent-green: #10b981;
-      --accent-red: #ef4444;
-      --shadow-card: 0 8px 28px rgba(31, 41, 55, 0.06);
-      --input-bg: rgba(241, 245, 249, 0.88);
+      --accent-red: #dc2626;
+      --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --input-bg: #f1f5f9;
     }
 
     body.dark-theme {
-      --bg-app: radial-gradient(circle at 22% 35%, rgba(30, 58, 138, 0.36) 0%, transparent 50%), radial-gradient(circle at 82% 72%, rgba(88, 28, 135, 0.24) 0%, transparent 52%), #0b0f17;
-      --bg-sidebar: rgba(22, 29, 41, 0.62);
-      --bg-card: rgba(26, 33, 46, 0.66);
-      --bg-modal: rgba(24, 31, 44, 0.96);
+      --bg-app: #070a0f;
+      --bg-sidebar: #0e131b;
+      --bg-card: #131924;
+      --bg-modal: #141b27;
       --border-card: rgba(255, 255, 255, 0.11);
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
       --accent-blue: #3b82f6;
+      --accent-blue-dark: #2563eb;
       --accent-yellow: #eab308;
-      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.42);
-      --input-bg: rgba(35, 44, 61, 0.82);
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --input-bg: #1d2636;
     }
 
     * {
@@ -1020,6 +1024,114 @@
       font-weight: 600;
       outline: none;
     }
+
+    /* === OEM AUTOMOTIVE POLISH === */
+    .sidebar,
+    .widget-card,
+    #nav-box .search-box,
+    #nav-box .ctrl-btn,
+    #nav-box .speed-badge,
+    #nav-box .bottom-bar {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .sidebar {
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .nav-btn {
+      background: var(--input-bg);
+      border-color: transparent;
+      border-radius: 16px;
+    }
+    body.dark-theme .nav-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.05);
+    }
+    .nav-btn.active {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .radio-play-btn {
+      background: var(--accent-blue) !important;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38) !important;
+    }
+    .station-btn.active {
+      background: rgba(37, 99, 235, 0.14) !important;
+      color: var(--accent-blue) !important;
+      border-color: var(--accent-blue) !important;
+    }
+    .maneuver-banner {
+      background: var(--accent-blue-dark) !important;
+      border: none !important;
+    }
+
+    .radio-status { font-size: 13px; letter-spacing: 0.4px; }
+    .ym-subtitle { font-size: 12px; }
+    .gps-status { font-size: 13.5px; }
+    .clock-dim-badge { height: 26px; padding: 0 10px; font-size: 12px; }
+    .net-dot { width: 10px; height: 10px; top: 14px; left: 14px; }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      font-size: 15px;
+      border-radius: 13px;
+    }
+    .modal-input, .sys-select {
+      min-height: 44px;
+      font-size: 15px;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+    .rem-mini-btn {
+      min-height: 40px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+    .cal-cell {
+      font-size: 14px;
+      border-radius: 10px;
+    }
+    .w-tag {
+      font-size: 12.5px;
+      padding: 6px 11px;
+    }
+    .notes-field-label {
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .left-map-controls, .right-controls { gap: 8px; }
+    .ctrl-btn { width: 48px; height: 48px; border-radius: 16px; }
+    .ctrl-btn svg { width: 23px; height: 23px; }
+    #nav-box .bottom-bar {
+      padding: 9px 12px;
+      border-radius: 16px;
+    }
+    #nav-box .action-btns { gap: 8px; }
+    #btn-reset {
+      margin-left: 6px;
+      background: rgba(148, 163, 184, 0.22);
+    }
+
+    .ss-hint { display: none !important; }
+    .ss-speed-box, .ss-maneuver-box, .ss-radio-bar {
+      background: #0c1017;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    #nav-box .search-box,
+    #nav-box .ctrl-btn,
+    #nav-box .speed-badge,
+    #nav-box .bottom-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    }
   </style>
 </head>
 <body>
@@ -1167,7 +1279,7 @@
             </div>
             <div class="radio-title" id="radio-current-name">Новое Радио</div>
             <div class="radio-vol-row">
-              <span class="radio-vol-icon" id="radio-vol-icon" title="Без звука">🔊</span>
+              <span class="radio-vol-icon" id="radio-vol-icon" title="Без звука"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
               <input type="range" class="radio-vol-slider" id="radio-vol-slider" min="0" max="100" value="100">
             </div>
           </div>
@@ -1201,7 +1313,7 @@
       <div class="search-input-row">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" id="address-input" class="search-input" placeholder="Куда поедем?" inputmode="none" autocomplete="off">
-        <button class="mic-btn" id="btn-voice-search" title="Голосовой поиск">🎤</button>
+        <button class="mic-btn" id="btn-voice-search" title="Голосовой поиск"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
         <button class="clear-btn" id="clear-search">×</button>
       </div>
       <div class="gps-status" id="nav-status">● Поиск GPS... Удерживайте точку на карте или введите адрес</div>
@@ -2912,12 +3024,12 @@
 
     if (volSlider) {
       volSlider.value = baseRadioVolume;
-      volIcon.textContent = baseRadioVolume === 0 ? '🔇' : (baseRadioVolume < 50 ? '🔉' : '🔊');
+      volIcon.innerHTML = baseRadioVolume === 0 ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>' : (baseRadioVolume < 50 ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>');
       volSlider.oninput = function() {
         baseRadioVolume = parseInt(this.value, 10) || 0;
         localStorage.setItem('pwa_radio_vol', baseRadioVolume);
         radioAudio.volume = Math.max(0, Math.min(1, baseRadioVolume / 100));
-        volIcon.textContent = baseRadioVolume === 0 ? '🔇' : (baseRadioVolume < 50 ? '🔉' : '🔊');
+        volIcon.innerHTML = baseRadioVolume === 0 ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>' : (baseRadioVolume < 50 ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>');
       };
       volIcon.onclick = function() {
         if (baseRadioVolume > 0) {
