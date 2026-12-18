@@ -1629,6 +1629,211 @@
       .radio-vol-row { display: none !important; }
       .station-btn { height: 38px !important; min-height: 38px !important; font-size: 12px !important; }
     }
+
+    /* === АДАПТАЦИЯ ПОД 2.5K / 2560px (DEEPAL S05 и аналоги) === */
+    @media (min-width: 2200px) {
+      .dashboard {
+        grid-template-columns: minmax(116px, 5.4%) minmax(560px, 35%) 1fr;
+        gap: 20px;
+        padding: 20px;
+      }
+      .sidebar {
+        gap: 22px;
+        padding: 20px 14px;
+        border-radius: 30px;
+      }
+      .nav-btn {
+        max-width: 104px;
+        border-radius: 24px;
+      }
+      .nav-badge {
+        min-width: 26px;
+        height: 26px;
+        font-size: 15px;
+      }
+      .theme-mode-dot { font-size: 12px; bottom: 7px; }
+
+      .middle-col { gap: 18px; }
+      .top-widgets { gap: 18px; }
+      .widget-card {
+        border-radius: 30px;
+        padding: 20px;
+      }
+      .clock-dim-badge {
+        height: 36px;
+        padding: 0 14px;
+        font-size: 16px;
+        top: 16px;
+        right: 18px;
+        gap: 6px;
+      }
+      .clock-dim-badge svg { width: 17px; height: 17px; }
+      .net-dot { width: 14px; height: 14px; top: 20px; left: 20px; }
+
+      /* Карточка радио и ярлыки */
+      .slot-b-card {
+        padding: 24px !important;
+        gap: 20px !important;
+      }
+      .media-top-row { gap: 12px !important; }
+      .ym-launch-btn {
+        min-height: 68px !important;
+        height: 68px !important;
+        padding: 10px 18px !important;
+        border-radius: 20px !important;
+        font-size: 20px !important;
+        gap: 12px !important;
+      }
+      .ym-launch-btn.compact-shortcut { font-size: 19px !important; }
+      .ym-star-icon { width: 40px !important; height: 40px !important; }
+      .ym-subtitle { font-size: 15px !important; }
+
+      .radio-hero { gap: 28px !important; }
+      .radio-cover {
+        --cover-size: clamp(180px, 34cqh, 230px) !important;
+        border-radius: 28px !important;
+      }
+      .radio-right-col { gap: 18px !important; }
+      .live-badge-icon { width: 20px !important; height: 20px !important; gap: 3px !important; }
+      .live-badge-icon span { width: 3.5px !important; }
+      .radio-status { font-size: 16px !important; }
+      .radio-title { font-size: clamp(32px, 5.4cqh, 42px) !important; }
+      .radio-controls { gap: 20px !important; }
+      .radio-step-btn, body.dark-theme .radio-step-btn {
+        width: 68px !important;
+        height: 68px !important;
+      }
+      .radio-play-btn {
+        width: 84px !important;
+        height: 84px !important;
+      }
+      .radio-vol-row {
+        max-width: 340px !important;
+        gap: 12px !important;
+      }
+      .radio-vol-slider { height: 6px !important; }
+      .radio-vol-slider::-webkit-slider-thumb { width: 24px; height: 24px; }
+      .radio-vol-icon svg { width: 24px; height: 24px; }
+
+      .radio-stations-grid { gap: 12px !important; }
+      .station-btn {
+        height: 64px !important;
+        min-height: 64px !important;
+        border-radius: 18px !important;
+        font-size: 20px !important;
+        padding: 0 14px !important;
+      }
+
+      /* Навигатор */
+      .nav-container { border-radius: 30px; }
+      .search-box {
+        top: 22px;
+        left: 22px;
+        width: calc(100% - 200px);
+        max-width: 720px;
+        padding: 18px 22px;
+        border-radius: 26px;
+      }
+      .search-input-row { gap: 14px; }
+      .search-input-row svg { width: 28px; height: 28px; }
+      .search-input { font-size: 26px; }
+      .mic-btn, .clear-btn { width: 46px; height: 46px; font-size: 24px; }
+      .mic-btn svg { width: 24px; height: 24px; }
+      .gps-status { font-size: 18px; margin-top: 8px; }
+      .suggestions { max-height: 300px; }
+      .suggestion-item { padding: 16px 10px; font-size: 22px; }
+      .qr-btn { padding: 14px 18px; font-size: 19px; border-radius: 16px; }
+      .qr-edit-icon { font-size: 17px; padding: 4px 8px; }
+      .recent-route-item { padding: 12px 14px; font-size: 19px; }
+
+      .maneuver-banner {
+        top: 142px;
+        left: 22px;
+        width: calc(100% - 200px);
+        max-width: 720px;
+        padding: 16px 22px;
+        border-radius: 24px;
+        gap: 18px;
+      }
+      .maneuver-icon-box { width: 62px; height: 62px; font-size: 36px; border-radius: 16px; }
+      .maneuver-dist { font-size: 28px; }
+      .maneuver-street { font-size: 19px; }
+      .maneuver-banner.visible ~ .left-map-controls { top: 254px; }
+
+      .left-map-controls { top: 142px; left: 22px; gap: 14px; }
+      .right-controls { top: 22px; right: 22px; gap: 14px; }
+      .ctrl-btn { width: 68px; height: 68px; border-radius: 22px; }
+      .ctrl-btn svg { width: 32px; height: 32px; }
+      .speed-badge {
+        min-width: 136px;
+        padding: 16px 22px;
+        border-radius: 26px;
+      }
+      .speed-val { font-size: 48px; }
+      .speed-unit { font-size: 18px; }
+      .speed-trip-mini { font-size: 15px; margin-top: 5px; }
+
+      #nav-box .bottom-bar {
+        bottom: 20px;
+        left: 20px;
+        right: 20px;
+        padding: 16px 22px;
+        border-radius: 24px;
+        gap: 16px;
+      }
+      .route-stats { gap: 22px; font-size: 20px; }
+      .action-btns { gap: 12px; }
+      .btn {
+        min-height: 58px;
+        padding: 14px 22px;
+        font-size: 20px;
+        border-radius: 16px;
+      }
+
+      /* Модалки, погода, календарь, зарядки */
+      .modal-card, .modal-card.wide {
+        max-width: 1080px;
+        padding: 28px;
+        border-radius: 28px;
+      }
+      .modal-title { font-size: 24px; margin-bottom: 18px; }
+      .m-tab-btn, .w-tab-btn { font-size: 18px; padding: 14px 10px; border-radius: 14px; }
+      .modal-input, .sys-select { min-height: 56px; font-size: 20px; padding: 12px 16px; border-radius: 14px; }
+      .sys-box { padding: 18px; border-radius: 18px; }
+      .sys-box-title { font-size: 17px; }
+      .sys-box-val { font-size: 18px; }
+      .sys-check-row { font-size: 17px; }
+      .sys-check-row input { width: 24px; height: 24px; }
+      .notes-field-label { font-size: 16px; }
+      .cal-month-title { font-size: 19px; }
+      .cal-dow { font-size: 15px; }
+      .cal-cell { font-size: 18px; border-radius: 12px; }
+      .rem-card-head { font-size: 16px; }
+      .rem-card-text { font-size: 19px; }
+      .rem-mini-btn { min-height: 48px; font-size: 17px; }
+      .w-summary-title { font-size: 21px; }
+      .w-summary-desc { font-size: 17px; }
+      .w-summary-temp { font-size: 38px; }
+      .w-summary-range { font-size: 16px; }
+      .w-tag { font-size: 16px; padding: 8px 14px; }
+      .w-hour-item { font-size: 17px; flex: 1 0 92px; padding: 12px 8px; }
+      .charger-logo { width: 68px; height: 68px; border-radius: 18px; }
+      .charger-name { font-size: 18px; }
+      .ev-res-val { font-size: 24px; }
+      .ev-res-label { font-size: 15px; }
+      .ev-log-row, .ev-log-summary { font-size: 17px; }
+      .trip-stat-label { font-size: 16px; }
+      .trip-stat-val { font-size: 40px; }
+      .toast-msg { font-size: 20px; padding: 14px 28px; }
+
+      /* Заставка */
+      .ss-speed-box { width: 310px; height: 136px; border-radius: 28px; }
+      .ss-speed-val { font-size: 74px; }
+      .ss-speed-unit { font-size: 24px; }
+      .ss-radio-bar { padding: 12px 24px; gap: 20px; bottom: 48px; }
+      .ss-radio-name { font-size: 22px; max-width: 340px; }
+      .ss-radio-btn { width: 54px; height: 54px; font-size: 22px; }
+    }
   </style>
 </head>
 <body>
@@ -1962,7 +2167,7 @@
         <div class="sys-box">
           <div class="sys-box-title">Масштаб интерфейса</div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <input type="range" id="sys-ui-scale" min="85" max="115" step="5" value="100" style="flex:1; accent-color:var(--accent-blue);">
+            <input type="range" id="sys-ui-scale" min="85" max="160" step="5" value="100" style="flex:1; accent-color:var(--accent-blue);">
             <strong id="sys-ui-scale-val" style="min-width:42px; text-align:right; color:var(--accent-blue);">100%</strong>
           </div>
         </div>
@@ -4265,7 +4470,7 @@
     const uiScaleSlider = document.getElementById('sys-ui-scale');
     const uiScaleVal = document.getElementById('sys-ui-scale-val');
     function applyUiScale(pct) {
-      const clamped = Math.max(85, Math.min(115, parseInt(pct, 10) || 100));
+      const clamped = Math.max(85, Math.min(160, parseInt(pct, 10) || 100));
       localStorage.setItem('pwa_ui_scale', String(clamped));
       document.documentElement.style.zoom = (clamped / 100).toFixed(2);
       if (uiScaleSlider) uiScaleSlider.value = String(clamped);
