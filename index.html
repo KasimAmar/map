@@ -1210,6 +1210,188 @@
       .ev-log-form { grid-template-columns: 1fr 1fr; }
       .radio-edit-row { grid-template-columns: 1fr 1.2fr auto; }
     }
+
+    /* === MODERN RADIO PLAYER REDESIGN === */
+    .slot-b-card {
+      padding: 14px;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .media-top-row {
+      gap: 8px;
+    }
+    .ym-launch-btn {
+      border-radius: 16px;
+      border: 1px solid var(--border-card);
+      background: var(--input-bg);
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .ym-launch-btn:active {
+      transform: scale(0.97);
+      border-color: var(--accent-blue);
+    }
+
+    .radio-hero {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(15, 23, 42, 0.03) 100%);
+      border: 1px solid var(--border-card);
+      border-radius: 22px;
+      padding: 14px 16px;
+      gap: 16px;
+      align-items: center;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+    body.dark-theme .radio-hero {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.14) 0%, rgba(15, 23, 42, 0.55) 100%);
+      border-color: rgba(255, 255, 255, 0.10);
+    }
+    .radio-hero.is-playing {
+      border-color: rgba(37, 99, 235, 0.42);
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.16);
+    }
+    body.dark-theme .radio-hero.is-playing {
+      border-color: rgba(59, 130, 246, 0.48);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.26);
+    }
+
+    .radio-cover {
+      border-radius: 20px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.20);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .radio-hero.is-playing .radio-cover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.34);
+    }
+
+    .radio-live-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px 4px 6px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.16);
+      width: fit-content;
+      transition: background 0.25s ease;
+    }
+    .radio-hero.is-playing .radio-live-row {
+      background: rgba(239, 68, 68, 0.14);
+    }
+    .live-badge-icon {
+      width: 18px;
+      height: 18px;
+      background: #64748b;
+      transition: background 0.25s ease;
+    }
+    .radio-hero.is-playing .live-badge-icon {
+      background: #ef4444;
+    }
+    .radio-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+    .radio-hero.is-playing .radio-status {
+      color: #ef4444;
+    }
+
+    .radio-title {
+      font-size: clamp(22px, 5.2cqh, 32px);
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-top: 2px;
+    }
+
+    .radio-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .radio-step-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    body.dark-theme .radio-step-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.10);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+    }
+    .radio-step-btn:active {
+      transform: scale(0.91);
+      border-color: var(--accent-blue);
+    }
+    .radio-play-btn {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+    }
+    .radio-play-btn:active {
+      transform: scale(0.92);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
+    }
+
+    .radio-vol-row {
+      margin-top: 4px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.14);
+      max-width: 220px;
+    }
+    .radio-vol-icon {
+      display: flex;
+      align-items: center;
+      color: var(--text-muted);
+    }
+    .radio-vol-slider {
+      height: 18px;
+    }
+
+    .radio-stations-grid {
+      gap: 8px;
+    }
+    .station-btn {
+      border-radius: 14px;
+      border: 1px solid var(--border-card);
+      background: var(--input-bg);
+      font-weight: 600;
+      position: relative;
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .station-btn:active {
+      transform: scale(0.96);
+    }
+    .station-btn.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(59, 130, 246, 0.10)) !important;
+      color: var(--accent-blue) !important;
+      border-color: var(--accent-blue) !important;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.25);
+    }
+    .station-btn.active::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      margin-right: 7px;
+      flex-shrink: 0;
+    }
+
+    @media (orientation: landscape) and (max-height: 740px) {
+      .radio-hero { padding: 10px 12px; gap: 12px; border-radius: 18px; }
+      .radio-cover { border-radius: 16px; }
+    }
+    @media (orientation: portrait) {
+      .radio-hero { padding: 10px 12px; gap: 10px; border-radius: 18px; }
+      .radio-cover { border-radius: 14px; }
+      .radio-title { font-size: 18px; }
+    }
   </style>
 </head>
 <body>
@@ -1351,7 +1533,7 @@
         <button class="ym-launch-btn compact-shortcut" id="btn-media-slot3" title="Настраиваемый сайт 2"></button>
       </div>
 
-      <div class="radio-hero">
+      <div class="radio-hero" id="radio-hero-card">
         <div class="radio-cover" id="radio-cover">
           <span id="radio-cover-text">НР</span>
           <span class="radio-cover-sub">FM</span>
@@ -3172,6 +3354,8 @@
       radioToggleBtn.innerHTML = isRadioPlaying ? ICON_PAUSE : ICON_PLAY;
       if (ssRadioToggleBtn) ssRadioToggleBtn.textContent = isRadioPlaying ? '❚❚' : '▶';
       eqBarsEl.classList.toggle('playing', isRadioPlaying);
+      const heroCard = document.getElementById('radio-hero-card');
+      if (heroCard) heroCard.classList.toggle('is-playing', isRadioPlaying);
     }
 
     function renderRadioStations() {
