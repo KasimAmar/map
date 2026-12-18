@@ -906,6 +906,120 @@
       background: var(--accent-blue);
       color: #ffffff;
     }
+
+    /* Превышение скорости */
+    @keyframes overspeedPulse {
+      0%, 100% { border-color: #ef4444; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50% { border-color: #f87171; box-shadow: 0 0 22px 4px rgba(239, 68, 68, 0.65); }
+    }
+    .speed-badge.overspeed,
+    .ss-speed-box.overspeed {
+      animation: overspeedPulse 1s infinite ease-in-out;
+      border-width: 2px;
+    }
+    .speed-badge.overspeed .speed-val,
+    .ss-speed-box.overspeed .ss-speed-val {
+      color: #ef4444 !important;
+    }
+
+    /* Кнопка микрофона в поиске */
+    .mic-btn {
+      border: none;
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--accent-blue);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mic-btn.visible { display: flex; }
+    .mic-btn.listening { background: #ef4444; color: #ffffff; animation: overspeedPulse 1s infinite; }
+
+    /* История и парковка в быстром поиске */
+    .recent-routes-list {
+      margin-top: 8px;
+      border-top: 1px solid var(--border-card);
+      padding-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .recent-route-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+    .recent-route-item:active { background: rgba(59, 130, 246, 0.14); }
+    .recent-route-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Калькулятор зарядки */
+    .ev-calc-box {
+      display: none;
+      background: var(--input-bg);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .ev-calc-box.open { display: block; }
+    .ev-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ev-calc-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .ev-calc-results {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .ev-res-card {
+      background: var(--bg-modal);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 10px 6px;
+    }
+    .ev-res-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+    .ev-res-val { font-size: 17px; font-weight: 800; color: var(--accent-blue); font-variant-numeric: tabular-nums; }
+
+    /* Быстрые профили в окне яркости */
+    .dim-profiles-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .sys-select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-card);
+      background: var(--bg-modal);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
   </style>
 </head>
 <body>
@@ -1087,6 +1201,7 @@
       <div class="search-input-row">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" id="address-input" class="search-input" placeholder="Куда поедем?" inputmode="none" autocomplete="off">
+        <button class="mic-btn" id="btn-voice-search" title="Голосовой поиск">🎤</button>
         <button class="clear-btn" id="clear-search">×</button>
       </div>
       <div class="gps-status" id="nav-status">● Поиск GPS... Удерживайте точку на карте или введите адрес</div>
@@ -1190,9 +1305,38 @@
           <button type="button" class="btn btn-reset" id="btn-refresh-weather">↻ Обновить погоду</button>
         </div>
         <div class="sys-box">
-          <div class="sys-box-title">Сброс маршрутных точек</div>
-          <div style="font-size:12px; color: var(--text-muted);">Очистить сохранённые адреса «Дом» и «Работа».</div>
-          <button type="button" class="btn btn-danger" id="btn-clear-qr">Очистить Дом / Работа</button>
+          <div class="sys-box-title">Порог скорости (визуальное предупреждение)</div>
+          <select id="sys-speed-limit" class="sys-select">
+            <option value="0">Выключено</option>
+            <option value="60">60 км/ч</option>
+            <option value="70">70 км/ч</option>
+            <option value="80">80 км/ч</option>
+            <option value="90">90 км/ч</option>
+            <option value="100">100 км/ч</option>
+            <option value="110">110 км/ч</option>
+            <option value="120">120 км/ч</option>
+          </select>
+        </div>
+        <div class="sys-box">
+          <div class="sys-box-title">Автозаставка при бездействии</div>
+          <select id="sys-auto-ss" class="sys-select">
+            <option value="0">Выключено</option>
+            <option value="120">Через 2 минуты</option>
+            <option value="300">Через 5 минут</option>
+            <option value="600">Через 10 минут</option>
+          </select>
+        </div>
+        <div class="sys-box">
+          <div class="sys-box-title">Масштаб интерфейса</div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <input type="range" id="sys-ui-scale" min="85" max="115" step="5" value="100" style="flex:1; accent-color:var(--accent-blue);">
+            <strong id="sys-ui-scale-val" style="min-width:42px; text-align:right; color:var(--accent-blue);">100%</strong>
+          </div>
+        </div>
+        <div class="sys-box">
+          <div class="sys-box-title">Диагностика GPS и данные</div>
+          <div class="sys-box-val" id="sys-gps-diag" style="font-size:12px; color:var(--text-muted);">Ожидание координат...</div>
+          <button type="button" class="btn btn-danger" id="btn-clear-qr">Очистить Дом / Работа / Историю</button>
         </div>
       </div>
     </div>
@@ -1229,7 +1373,10 @@
         <div class="trip-stat-val"><span id="trip-max-speed">0</span><span class="trip-stat-unit">км/ч</span></div>
       </div>
     </div>
+    <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;" id="trip-parked-info">Парковка не сохранена</div>
     <div class="modal-actions">
+      <button class="btn btn-go" id="btn-save-parked">🅿️ Я припарковался</button>
+      <button class="btn btn-reset" id="btn-go-parked" style="display:none;">К машине</button>
       <button class="btn btn-danger" id="btn-reset-trip">Сбросить поездку</button>
       <button class="btn btn-reset" id="btn-close-trip">Закрыть</button>
     </div>
@@ -1268,7 +1415,46 @@
         <span class="charger-name">Рядом на карте</span>
       </div>
     </div>
+    <div class="ev-calc-box" id="ev-calc-box">
+      <div class="ev-calc-grid">
+        <div class="ev-calc-field">
+          <label>Сейчас (%)</label>
+          <input type="number" id="ev-soc-now" class="modal-input" min="0" max="99" value="25">
+        </div>
+        <div class="ev-calc-field">
+          <label>Цель (%)</label>
+          <input type="number" id="ev-soc-target" class="modal-input" min="1" max="100" value="80">
+        </div>
+        <div class="ev-calc-field">
+          <label>Батарея (кВт·ч)</label>
+          <input type="number" id="ev-bat-kwh" class="modal-input" min="10" max="150" step="1" value="60">
+        </div>
+        <div class="ev-calc-field">
+          <label>Мощность (кВт)</label>
+          <input type="number" id="ev-power-kw" class="modal-input" min="3" max="350" step="1" value="50">
+        </div>
+        <div class="ev-calc-field" style="grid-column: 1 / -1;">
+          <label>Тариф (BYN / кВт·ч)</label>
+          <input type="number" id="ev-tariff" class="modal-input" min="0" max="10" step="0.01" value="0.49">
+        </div>
+      </div>
+      <div class="ev-calc-results">
+        <div class="ev-res-card">
+          <div class="ev-res-label">Энергия</div>
+          <div class="ev-res-val" id="ev-res-kwh">—</div>
+        </div>
+        <div class="ev-res-card">
+          <div class="ev-res-label">Время</div>
+          <div class="ev-res-val" id="ev-res-time">—</div>
+        </div>
+        <div class="ev-res-card">
+          <div class="ev-res-label">Стоимость</div>
+          <div class="ev-res-val" id="ev-res-cost">—</div>
+        </div>
+      </div>
+    </div>
     <div class="modal-actions">
+      <button class="btn btn-go" id="btn-toggle-ev-calc">⚡ Калькулятор зарядки</button>
       <button class="btn btn-reset" id="btn-close-chargers">Закрыть</button>
     </div>
   </div>
@@ -1414,6 +1600,10 @@
         <strong id="dim-slider-val">100%</strong>
       </div>
       <input type="range" id="dim-range-slider" class="dim-range-input" min="20" max="100" step="1" value="100">
+    </div>
+    <div class="dim-profiles-row">
+      <button type="button" class="btn btn-reset" id="btn-profile-day">☀️ День (100% + светлая)</button>
+      <button type="button" class="btn btn-go" id="btn-profile-night">🌙 Ночь (35% + тёмная)</button>
     </div>
     <div class="modal-actions">
       <button type="button" class="btn btn-reset" id="btn-close-dimmer">Закрыть</button>
@@ -1950,7 +2140,8 @@
 
     document.getElementById('btn-clear-qr').onclick = function() {
       localStorage.removeItem('pwa_quick_routes');
-      showToast('Адреса «Дом» и «Работа» очищены');
+      localStorage.removeItem('pwa_recent_dests');
+      showToast('Адреса и история поездок очищены');
     };
 
     document.getElementById('btn-test-voice').onclick = function() {
@@ -1968,6 +2159,12 @@
       'pwa_radio_idx',
       'pwa_radio_vol',
       'pwa_quick_routes',
+      'pwa_recent_dests',
+      'pwa_parked_spot',
+      'pwa_speed_limit',
+      'pwa_auto_ss_sec',
+      'pwa_ui_scale',
+      'pwa_ev_calc',
       'pwa_reminders'
     ];
 
@@ -2494,6 +2691,18 @@
       accuracyCircle.setLatLng([userLat, userLon]).setRadius(currentAccuracy);
       document.getElementById('speed-val').textContent = kmh;
       document.getElementById('ss-speed').textContent = kmh;
+
+      const over = speedLimitKmh > 0 && kmh > speedLimitKmh;
+      const sbEl = document.getElementById('speed-badge');
+      const ssSbEl = document.querySelector('.ss-speed-box');
+      if (sbEl) sbEl.classList.toggle('overspeed', over);
+      if (ssSbEl) ssSbEl.classList.toggle('overspeed', over);
+
+      const diagEl = document.getElementById('sys-gps-diag');
+      if (diagEl) {
+        const crs = (effectiveHeading !== null && !isNaN(effectiveHeading)) ? Math.round(effectiveHeading) + '°' : '—';
+        diagEl.textContent = 'Точность ±' + Math.round(currentAccuracy) + ' м · Курс ' + crs + ' · ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: userTz });
+      }
 
       if (isNavigating && routeCoords.length >= 2) {
         checkRouteVoiceGuidance(userLat, userLon);
@@ -3067,6 +3276,28 @@
       });
 
       sugBox.appendChild(row);
+
+      const recents = getRecentDests();
+      if (recents.length) {
+        const rWrap = document.createElement('div');
+        rWrap.className = 'recent-routes-list';
+        recents.forEach(function(rec) {
+          const rItem = document.createElement('div');
+          rItem.className = 'recent-route-item';
+          rItem.innerHTML = '<span class="recent-route-label">🕘 ' + escapeHtml(rec.name) + '</span><span style="opacity:0.55;">→</span>';
+          rItem.onclick = function() {
+            addrInput.value = rec.name;
+            clearBtn.style.display = 'block';
+            sugBox.style.display = 'none';
+            leftCtrls.style.display = 'flex';
+            hideKeyboard();
+            buildRoute(rec.lat, rec.lon, false);
+          };
+          rWrap.appendChild(rItem);
+        });
+        sugBox.appendChild(rWrap);
+      }
+
       sugBox.style.display = 'block';
       leftCtrls.style.display = 'none';
     }
@@ -3094,12 +3325,15 @@
           div.className = 'suggestion-item';
           div.textContent = item.display_name;
           div.onclick = function() {
-            addrInput.value = item.display_name.split(',')[0];
+            const shortName = item.display_name.split(',')[0];
+            addrInput.value = shortName;
             clearBtn.style.display = 'block';
             sugBox.style.display = 'none';
             leftCtrls.style.display = 'flex';
             hideKeyboard();
-            buildRoute(parseFloat(item.lat), parseFloat(item.lon), false);
+            const dLat = parseFloat(item.lat), dLon = parseFloat(item.lon);
+            saveRecentDest(shortName, dLat, dLon);
+            buildRoute(dLat, dLon, false);
           };
           sugBox.appendChild(div);
         });
@@ -3356,6 +3590,222 @@
       if (!wakeLock) requestWakeLock();
     }, { once: true });
     requestWakeLock();
+
+    // --- 9.5. ДОП. ФУНКЦИИ (ПОРОГ СКОРОСТИ, ПАРКОВКА, ИСТОРИЯ, EV-КАЛЬКУЛЯТОР, МАСШТАБ, АВТОЗАСТАВКА, ГОЛОС ПОИСКА) ---
+    let speedLimitKmh = parseInt(localStorage.getItem('pwa_speed_limit') || '0', 10) || 0;
+    const speedLimitSel = document.getElementById('sys-speed-limit');
+    if (speedLimitSel) {
+      speedLimitSel.value = String(speedLimitKmh);
+      speedLimitSel.onchange = function() {
+        speedLimitKmh = parseInt(this.value, 10) || 0;
+        localStorage.setItem('pwa_speed_limit', String(speedLimitKmh));
+        showToast(speedLimitKmh ? ('Порог скорости: ' + speedLimitKmh + ' км/ч') : 'Порог скорости выключен');
+      };
+    }
+
+    // Масштаб интерфейса
+    const uiScaleSlider = document.getElementById('sys-ui-scale');
+    const uiScaleVal = document.getElementById('sys-ui-scale-val');
+    function applyUiScale(pct) {
+      const clamped = Math.max(85, Math.min(115, parseInt(pct, 10) || 100));
+      localStorage.setItem('pwa_ui_scale', String(clamped));
+      document.documentElement.style.zoom = (clamped / 100).toFixed(2);
+      if (uiScaleSlider) uiScaleSlider.value = String(clamped);
+      if (uiScaleVal) uiScaleVal.textContent = clamped + '%';
+      if (map) setTimeout(function() { map.invalidateSize({ animate: false }); syncRouteLayer(); }, 120);
+    }
+    if (uiScaleSlider) {
+      applyUiScale(localStorage.getItem('pwa_ui_scale') || '100');
+      uiScaleSlider.oninput = function() { applyUiScale(this.value); };
+    }
+
+    // Автозаставка по бездействию
+    let autoSsSec = parseInt(localStorage.getItem('pwa_auto_ss_sec') || '0', 10) || 0;
+    let idleTimer = null;
+    const autoSsSel = document.getElementById('sys-auto-ss');
+    function isAnyModalOpen() {
+      return [modal, notesModal, tripModal, weatherModal, chargersModal, dimmerModal].some(function(m) {
+        return m && m.style.display === 'flex';
+      }) || (kb && kb.style.display === 'flex');
+    }
+    function resetIdleTimer() {
+      clearTimeout(idleTimer);
+      if (autoSsSec <= 0) return;
+      idleTimer = setTimeout(function() {
+        if (!isAnyModalOpen() && !screensaver.classList.contains('active')) {
+          screensaver.classList.add('active');
+        }
+      }, autoSsSec * 1000);
+    }
+    if (autoSsSel) {
+      autoSsSel.value = String(autoSsSec);
+      autoSsSel.onchange = function() {
+        autoSsSec = parseInt(this.value, 10) || 0;
+        localStorage.setItem('pwa_auto_ss_sec', String(autoSsSec));
+        resetIdleTimer();
+        showToast(autoSsSec ? ('Автозаставка: ' + (autoSsSec / 60) + ' мин') : 'Автозаставка выключена');
+      };
+    }
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function(evt) {
+      document.addEventListener(evt, resetIdleTimer, { passive: true });
+    });
+    resetIdleTimer();
+
+    // Профили День / Ночь в окне яркости
+    const profDayBtn = document.getElementById('btn-profile-day');
+    const profNightBtn = document.getElementById('btn-profile-night');
+    if (profDayBtn) {
+      profDayBtn.onclick = function() {
+        themeMode = 'day';
+        localStorage.setItem('pwa_theme_mode', themeMode);
+        applyTheme();
+        applyScreenBrightness(100);
+        dimmerModal.style.display = 'none';
+        showToast('Профиль: День');
+      };
+    }
+    if (profNightBtn) {
+      profNightBtn.onclick = function() {
+        themeMode = 'night';
+        localStorage.setItem('pwa_theme_mode', themeMode);
+        applyTheme();
+        applyScreenBrightness(35);
+        dimmerModal.style.display = 'none';
+        showToast('Профиль: Ночь (35%)');
+      };
+    }
+
+    // История последних адресов
+    function getRecentDests() {
+      try {
+        const arr = JSON.parse(localStorage.getItem('pwa_recent_dests'));
+        if (Array.isArray(arr)) return arr.slice(0, 5);
+      } catch (e) {}
+      return [];
+    }
+    function saveRecentDest(name, lat, lon) {
+      if (!name || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
+      const list = getRecentDests().filter(function(x) { return x.name !== name; });
+      list.unshift({ name: name, lat: lat, lon: lon });
+      localStorage.setItem('pwa_recent_dests', JSON.stringify(list.slice(0, 5)));
+    }
+
+    // Сохранение парковки
+    function updateParkedUI() {
+      const infoEl = document.getElementById('trip-parked-info');
+      const goBtn = document.getElementById('btn-go-parked');
+      if (!infoEl || !goBtn) return;
+      try {
+        const p = JSON.parse(localStorage.getItem('pwa_parked_spot'));
+        if (p && Number.isFinite(p.lat) && Number.isFinite(p.lon)) {
+          infoEl.textContent = '🅿️ Припарковано: ' + (p.time || '') + ' (' + p.lat.toFixed(5) + ', ' + p.lon.toFixed(5) + ')';
+          goBtn.style.display = 'inline-block';
+          return;
+        }
+      } catch (e) {}
+      infoEl.textContent = 'Парковка не сохранена';
+      goBtn.style.display = 'none';
+    }
+    const saveParkedBtn = document.getElementById('btn-save-parked');
+    const goParkedBtn = document.getElementById('btn-go-parked');
+    if (saveParkedBtn) {
+      saveParkedBtn.onclick = function() {
+        if (!hasAccurateFix) {
+          showToast('Дождитесь сигнала GPS');
+          return;
+        }
+        const tStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: userTz });
+        localStorage.setItem('pwa_parked_spot', JSON.stringify({ lat: userLat, lon: userLon, time: tStr }));
+        updateParkedUI();
+        showToast('Место парковки сохранено');
+      };
+    }
+    if (goParkedBtn) {
+      goParkedBtn.onclick = function() {
+        try {
+          const p = JSON.parse(localStorage.getItem('pwa_parked_spot'));
+          if (p && Number.isFinite(p.lat) && Number.isFinite(p.lon)) {
+            tripModal.style.display = 'none';
+            buildRoute(p.lat, p.lon, false);
+            showToast('Маршрут к машине');
+          }
+        } catch (e) {}
+      };
+    }
+    updateParkedUI();
+
+    // Калькулятор зарядки электромобиля
+    const evCalcBox = document.getElementById('ev-calc-box');
+    const btnToggleEv = document.getElementById('btn-toggle-ev-calc');
+    const evInputs = ['ev-soc-now', 'ev-soc-target', 'ev-bat-kwh', 'ev-power-kw', 'ev-tariff'];
+    try {
+      const savedEv = JSON.parse(localStorage.getItem('pwa_ev_calc'));
+      if (savedEv) {
+        if (savedEv.bat) document.getElementById('ev-bat-kwh').value = savedEv.bat;
+        if (savedEv.power) document.getElementById('ev-power-kw').value = savedEv.power;
+        if (savedEv.tariff !== undefined) document.getElementById('ev-tariff').value = savedEv.tariff;
+      }
+    } catch (e) {}
+    function calcEvCharging() {
+      const now = Math.max(0, Math.min(100, parseFloat(document.getElementById('ev-soc-now').value) || 0));
+      const target = Math.max(0, Math.min(100, parseFloat(document.getElementById('ev-soc-target').value) || 0));
+      const bat = Math.max(1, parseFloat(document.getElementById('ev-bat-kwh').value) || 60);
+      const power = Math.max(1, parseFloat(document.getElementById('ev-power-kw').value) || 50);
+      const tariff = Math.max(0, parseFloat(document.getElementById('ev-tariff').value) || 0);
+      localStorage.setItem('pwa_ev_calc', JSON.stringify({ bat: bat, power: power, tariff: tariff }));
+      if (target <= now) {
+        document.getElementById('ev-res-kwh').textContent = '0 кВт·ч';
+        document.getElementById('ev-res-time').textContent = '0 мин';
+        document.getElementById('ev-res-cost').textContent = '0 BYN';
+        return;
+      }
+      const needKwh = bat * ((target - now) / 100);
+      const effPower = power * 0.9; // учёт потерь/кривой зарядки
+      const totalMin = Math.round((needKwh / effPower) * 60);
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      document.getElementById('ev-res-kwh').textContent = needKwh.toFixed(1) + ' кВт·ч';
+      document.getElementById('ev-res-time').textContent = h > 0 ? (h + ' ч ' + m + ' мин') : (m + ' мин');
+      document.getElementById('ev-res-cost').textContent = (needKwh * tariff).toFixed(2) + ' BYN';
+    }
+    if (btnToggleEv && evCalcBox) {
+      btnToggleEv.onclick = function() {
+        const isOpen = evCalcBox.classList.toggle('open');
+        btnToggleEv.textContent = isOpen ? 'Скрыть калькулятор' : '⚡ Калькулятор зарядки';
+        if (isOpen) calcEvCharging();
+      };
+      evInputs.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', calcEvCharging);
+      });
+    }
+
+    // Голосовой ввод адреса (если браузер ГУ поддерживает Web Speech API)
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const micBtn = document.getElementById('btn-voice-search');
+    if (SpeechRec && micBtn) {
+      micBtn.classList.add('visible');
+      let recog = null;
+      micBtn.onclick = function() {
+        if (recog) { recog.stop(); return; }
+        recog = new SpeechRec();
+        recog.lang = 'ru-RU';
+        recog.interimResults = false;
+        recog.maxAlternatives = 1;
+        micBtn.classList.add('listening');
+        recog.onresult = function(e) {
+          const text = e.results && e.results[0] && e.results[0][0] ? e.results[0][0].transcript : '';
+          if (text) {
+            addrInput.value = text;
+            clearBtn.style.display = 'block';
+            searchAddress(text);
+          }
+        };
+        recog.onerror = function() { showToast('Голосовой ввод недоступен'); };
+        recog.onend = function() { micBtn.classList.remove('listening'); recog = null; };
+        try { recog.start(); } catch (e) { micBtn.classList.remove('listening'); recog = null; }
+      };
+    }
 
     // --- 10. SERVICE WORKER ДЛЯ PWA ---
     if ('serviceWorker' in navigator) {
