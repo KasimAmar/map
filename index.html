@@ -1392,6 +1392,243 @@
       .radio-cover { border-radius: 14px; }
       .radio-title { font-size: 18px; }
     }
+
+    /* === MINIMAL CARPLAY-STYLE RADIO CARD === */
+    .slot-b-card {
+      padding: 16px;
+      gap: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Компактные верхние ярлыки (Яндекс Музыка + 2 сайта) */
+    .media-top-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .ym-launch-btn {
+      min-height: 46px !important;
+      height: 46px;
+      padding: 6px 12px !important;
+      border-radius: 14px !important;
+      border: none !important;
+      background: var(--input-bg) !important;
+      gap: 8px !important;
+      box-shadow: none !important;
+    }
+    .ym-star-icon {
+      width: 26px !important;
+      height: 26px !important;
+    }
+    .ym-launch-btn.compact-shortcut {
+      flex-direction: row !important;
+      font-size: 13px !important;
+      padding: 6px 8px !important;
+    }
+    .ym-launch-btn.compact-shortcut .ym-subtitle {
+      display: none;
+    }
+    .ym-subtitle {
+      font-size: 11px !important;
+      opacity: 0.7;
+    }
+
+    /* Центральный плеер — БЕЗ вложенной рамки и лишних коробок */
+    .radio-hero,
+    body.dark-theme .radio-hero,
+    .radio-hero.is-playing,
+    body.dark-theme .radio-hero.is-playing {
+      flex: 1;
+      display: flex !important;
+      align-items: center;
+      gap: 18px !important;
+      padding: 4px 2px !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      min-height: 0;
+    }
+
+    .radio-cover {
+      --cover-size: clamp(92px, 32cqh, 152px);
+      width: var(--cover-size) !important;
+      height: var(--cover-size) !important;
+      min-width: var(--cover-size) !important;
+      min-height: var(--cover-size) !important;
+      border-radius: 22px !important;
+      border: none !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22) !important;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .radio-hero.is-playing .radio-cover {
+      transform: scale(1.03);
+      box-shadow: 0 14px 34px rgba(37, 99, 235, 0.35) !important;
+    }
+
+    .radio-right-col {
+      flex: 1;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: flex-start !important;
+      gap: 12px !important;
+      min-width: 0;
+      height: auto !important;
+    }
+
+    .radio-hero-info {
+      width: 100%;
+      gap: 4px !important;
+    }
+
+    /* Чистый минимальный статус без красной пилюли */
+    .radio-live-row,
+    .radio-hero.is-playing .radio-live-row {
+      padding: 0 !important;
+      background: transparent !important;
+      gap: 8px !important;
+      width: auto;
+    }
+    .live-badge-icon {
+      width: 14px !important;
+      height: 14px !important;
+      background: transparent !important;
+      padding: 0 !important;
+      align-items: center !important;
+      gap: 2px !important;
+    }
+    .live-badge-icon span {
+      width: 2.5px !important;
+      background: var(--text-muted) !important;
+      border-radius: 99px !important;
+    }
+    .radio-hero.is-playing .live-badge-icon span {
+      background: var(--accent-blue) !important;
+    }
+    .radio-status,
+    .radio-hero.is-playing .radio-status {
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-muted) !important;
+    }
+    .radio-hero.is-playing .radio-status {
+      color: var(--accent-blue) !important;
+    }
+
+    .radio-title {
+      font-size: clamp(22px, 5.6cqh, 30px) !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      color: var(--text-main);
+    }
+
+    /* Крупные лаконичные кнопки управления */
+    .radio-controls {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 14px !important;
+      width: 100% !important;
+    }
+    .radio-step-btn,
+    body.dark-theme .radio-step-btn {
+      width: clamp(44px, 11cqh, 52px) !important;
+      height: clamp(44px, 11cqh, 52px) !important;
+      border-radius: 50% !important;
+      border: none !important;
+      background: var(--input-bg) !important;
+      color: var(--text-main) !important;
+      box-shadow: none !important;
+    }
+    .radio-play-btn {
+      width: clamp(56px, 14cqh, 66px) !important;
+      height: clamp(56px, 14cqh, 66px) !important;
+      border-radius: 50% !important;
+      border: none !important;
+      background: var(--accent-blue) !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.36) !important;
+    }
+
+    /* Тонкий чистый слайдер громкости без капсулы */
+    .radio-vol-row {
+      display: flex !important;
+      align-items: center;
+      gap: 8px;
+      padding: 0 !important;
+      background: transparent !important;
+      width: 100%;
+      max-width: 240px !important;
+      margin-top: 2px !important;
+    }
+    .radio-vol-slider {
+      height: 4px !important;
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(148, 163, 184, 0.32);
+      border-radius: 99px;
+      outline: none;
+    }
+    .radio-vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      cursor: pointer;
+    }
+
+    /* Сетка станций: чистые кнопки без тяжёлых рамок, активная заливается синим */
+    .radio-stations-grid {
+      flex: 0 0 auto !important;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px !important;
+    }
+    .station-btn {
+      height: 42px !important;
+      min-height: 42px !important;
+      border-radius: 12px !important;
+      border: none !important;
+      background: var(--input-bg) !important;
+      color: var(--text-main) !important;
+      font-size: 13.5px !important;
+      font-weight: 600 !important;
+      padding: 0 8px !important;
+      box-shadow: none !important;
+    }
+    .station-btn.active {
+      background: var(--accent-blue) !important;
+      color: #ffffff !important;
+      border: none !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32) !important;
+    }
+    .station-btn.active::before {
+      display: none !important;
+    }
+
+    @media (orientation: landscape) and (max-height: 740px) {
+      .slot-b-card { padding: 12px; gap: 10px; }
+      .ym-launch-btn { min-height: 40px !important; height: 40px; }
+      .radio-cover { --cover-size: clamp(78px, 28cqh, 118px); border-radius: 18px !important; }
+      .station-btn { height: 38px !important; min-height: 38px !important; font-size: 12.5px !important; }
+      .radio-right-col { gap: 8px !important; }
+    }
+    @media (orientation: portrait) {
+      .slot-b-card { padding: 12px; gap: 10px; }
+      .radio-hero { gap: 12px !important; }
+      .radio-cover { --cover-size: 74px; border-radius: 16px !important; }
+      .radio-title { font-size: 19px !important; }
+      .radio-vol-row { display: none !important; }
+      .station-btn { height: 38px !important; min-height: 38px !important; font-size: 12px !important; }
+    }
   </style>
 </head>
 <body>
