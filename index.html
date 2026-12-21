@@ -1665,7 +1665,7 @@
     .dialer-overlay.open { display: flex; }
 
     .dialer-drawer {
-      width: min(440px, 94vw);
+      width: min(580px, 94vw);
       height: 100%;
       background: var(--bg-modal);
       border-left: 1px solid var(--border-card);
@@ -1847,7 +1847,7 @@
     }
 
     @media (min-width: 2200px) {
-      .dialer-drawer { width: 540px; padding: 28px; gap: 18px; }
+      .dialer-drawer { width: 760px; padding: 28px; gap: 18px; }
       .dialer-header { font-size: 25px; }
       .d-tab-btn { font-size: 18px; min-height: 56px; }
       .dialer-display-row { min-height: 82px; border-radius: 20px; }
@@ -1875,7 +1875,7 @@
 
     .modal-card,
     .modal-card.wide {
-      width: min(440px, 94vw) !important;
+      width: min(580px, 94vw) !important;
       max-width: none !important;
       height: 100% !important;
       margin: 0 !important;
@@ -1936,7 +1936,7 @@
     @media (min-width: 2200px) {
       .modal-card,
       .modal-card.wide {
-        width: 540px !important;
+        width: 760px !important;
         padding: 28px !important;
       }
       .modal-title {
@@ -1964,6 +1964,220 @@
     @keyframes drawerSlideInLeft {
       from { transform: translateX(-100%); }
       to { transform: translateX(0); }
+    }
+
+    /* === ANDROID AUTO (COOLWALK / MATERIAL YOU) === */
+    :root {
+      --bg-app: #e7ecf3;
+      --bg-sidebar: #f3f6fb;
+      --bg-card: #ffffff;
+      --bg-modal: #ffffff;
+      --border-card: rgba(15, 23, 42, 0.08);
+      --text-main: #1b1f24;
+      --text-muted: #57606a;
+      --accent-blue: #1a73e8;
+      --accent-blue-dark: #1557b0;
+      --aa-nav-green: #0b6b53;
+      --aa-pill-bg: #e8f0fe;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.07);
+      --input-bg: #f1f4f9;
+    }
+
+    body.dark-theme {
+      --bg-app: #000000;
+      --bg-sidebar: #111318;
+      --bg-card: #1b1e24;
+      --bg-modal: #1b1e24;
+      --border-card: rgba(255, 255, 255, 0.07);
+      --text-main: #f1f3f4;
+      --text-muted: #9aa0a6;
+      --accent-blue: #8ab4f8;
+      --accent-blue-dark: #1a73e8;
+      --aa-nav-green: #0c5d49;
+      --aa-pill-bg: rgba(138, 180, 248, 0.18);
+      --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.55);
+      --input-bg: #262a33;
+    }
+
+    /* Coolwalk каркас: глубокие скругления 28px и ровный ритм */
+    .dashboard {
+      gap: 12px;
+      padding: 12px;
+    }
+    .sidebar {
+      border-radius: 28px !important;
+      border: 1px solid var(--border-card) !important;
+      box-shadow: var(--shadow-card) !important;
+    }
+    .nav-btn {
+      border-radius: 99px !important;
+      background: transparent !important;
+      border: none !important;
+      color: var(--text-muted);
+    }
+    body.dark-theme .nav-btn {
+      background: transparent !important;
+      border: none !important;
+    }
+    .nav-btn.active {
+      background: var(--aa-pill-bg) !important;
+      color: var(--accent-blue) !important;
+      box-shadow: none !important;
+    }
+    .nav-btn:active {
+      background: var(--input-bg) !important;
+    }
+
+    .widget-card,
+    .nav-container {
+      border-radius: 28px !important;
+      border: 1px solid var(--border-card) !important;
+      box-shadow: var(--shadow-card) !important;
+    }
+
+    /* Фирменный зелёный баннер манёвра Android Auto */
+    .maneuver-banner {
+      background: var(--aa-nav-green) !important;
+      color: #ffffff !important;
+      border-radius: 24px !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+    }
+    .maneuver-icon-box {
+      background: rgba(255, 255, 255, 0.14) !important;
+      border-radius: 16px !important;
+    }
+
+    /* Material You капсулы для элементов поверх карты */
+    #nav-box .search-box {
+      border-radius: 99px !important;
+      padding: 10px 18px !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+    }
+    #nav-box .search-box:focus-within {
+      border-radius: 24px !important;
+    }
+    #nav-box .ctrl-btn {
+      border-radius: 50% !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24) !important;
+    }
+    #nav-box .ctrl-btn.active {
+      background: var(--aa-pill-bg) !important;
+      color: var(--accent-blue) !important;
+      border-color: transparent !important;
+    }
+    #nav-box .speed-badge {
+      border-radius: 24px !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+    }
+    #nav-box .bottom-bar {
+      border-radius: 24px !important;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28) !important;
+    }
+    .btn {
+      border-radius: 99px !important;
+    }
+    .btn-go {
+      background: var(--accent-blue) !important;
+      color: #0b192e !important;
+      font-weight: 700 !important;
+    }
+    :root:not(.dark) body:not(.dark-theme) .btn-go {
+      color: #ffffff !important;
+    }
+
+    /* Android Auto стиль медиа-карточки и станций */
+    .ym-launch-btn {
+      border-radius: 99px !important;
+      background: var(--input-bg) !important;
+    }
+    .radio-play-btn {
+      background: var(--accent-blue) !important;
+      color: #0b192e !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+    }
+    body:not(.dark-theme) .radio-play-btn {
+      color: #ffffff !important;
+    }
+    .station-btn {
+      border-radius: 99px !important;
+    }
+    .station-btn.active {
+      background: var(--aa-pill-bg) !important;
+      color: var(--accent-blue) !important;
+      box-shadow: none !important;
+    }
+
+    /* Левые шторки в стиле Material You (мягкий правый край 28px) */
+    .dialer-drawer,
+    .modal-card,
+    .modal-card.wide {
+      border-top-right-radius: 28px !important;
+      border-bottom-right-radius: 28px !important;
+    }
+    .dialer-tabs,
+    .modal-tabs,
+    .weather-tabs {
+      border-radius: 99px !important;
+      padding: 4px !important;
+    }
+    .d-tab-btn,
+    .m-tab-btn,
+    .w-tab-btn {
+      border-radius: 99px !important;
+    }
+    .d-tab-btn.active,
+    .m-tab-btn.active,
+    .w-tab-btn.active {
+      background: var(--aa-pill-bg) !important;
+      color: var(--accent-blue) !important;
+    }
+    .dial-key {
+      border-radius: 99px !important;
+      border: none !important;
+    }
+    .dialer-call-btn {
+      border-radius: 99px !important;
+    }
+    .dialer-call-btn:active { transform: scale(0.96); }
+    .modal-input, .sys-select {
+      border-radius: 16px !important;
+      border-color: transparent !important;
+    }
+
+    /* Заставка: чистый OLED чёрный Android Auto */
+    .ss-speed-box,
+    .ss-maneuver-box,
+    .ss-radio-bar {
+      background: #14171c !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 28px !important;
+    }
+    .ss-radio-bar { border-radius: 99px !important; }
+    .ss-maneuver-icon {
+      background: var(--aa-nav-green) !important;
+      color: #ffffff !important;
+      border-radius: 18px !important;
+    }
+    .ss-speed-val { color: var(--accent-blue) !important; }
+
+    /* Клавиатура в стиле Material You */
+    .keyboard {
+      border-radius: 28px !important;
+      background: var(--bg-modal) !important;
+    }
+    .kb-key {
+      border-radius: 16px !important;
+      border: none !important;
+    }
+    .kb-key:active, .kb-key.pressed {
+      background: var(--aa-pill-bg) !important;
+      color: var(--accent-blue) !important;
+      box-shadow: none !important;
+    }
+
+    @media (min-width: 2200px) {
+      .dashboard { gap: 18px; padding: 18px; }
+      #nav-box .search-box { padding: 14px 24px !important; }
     }
   </style>
 </head>
