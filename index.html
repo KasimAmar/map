@@ -1860,6 +1860,111 @@
       .dialer-c-phone { font-size: 17px; }
       .dialer-c-call { width: 58px; height: 58px; }
     }
+
+    /* === ЕДИНЫЙ СТИЛЬ БОКОВЫХ ВЫЕЗЖАЮЩИХ ПАНЕЛЕЙ ДЛЯ ВСЕХ ОКОН (КАК НОМЕРОНАБИРАТЕЛЬ) === */
+    .modal-overlay {
+      justify-content: flex-end !important;
+      align-items: stretch !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      background: rgba(0, 0, 0, 0.55) !important;
+      backdrop-filter: blur(4px) !important;
+      -webkit-backdrop-filter: blur(4px) !important;
+      z-index: 1100 !important;
+    }
+
+    .modal-card,
+    .modal-card.wide {
+      width: min(440px, 94vw) !important;
+      max-width: none !important;
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 20px !important;
+      border-radius: 0 !important;
+      border: none !important;
+      border-left: 1px solid var(--border-card) !important;
+      background: var(--bg-modal) !important;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.42) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow-y: auto !important;
+      transform: none !important;
+      animation: dialerSlideIn 0.2s ease-out !important;
+    }
+
+    .modal-card.shifted {
+      transform: none !important;
+      margin-bottom: 0 !important;
+      padding-bottom: 360px !important;
+    }
+
+    .modal-title {
+      font-size: 19px !important;
+      font-weight: 800 !important;
+      margin-bottom: 14px !important;
+      flex-shrink: 0;
+    }
+
+    .modal-actions {
+      margin-top: auto !important;
+      padding-top: 14px !important;
+      flex-shrink: 0;
+    }
+
+    /* Внутренние сетки под ширину боковой панели (440px / 540px) */
+    #contacts-form,
+    .notes-layout,
+    .sys-grid {
+      grid-template-columns: 1fr !important;
+      gap: 10px !important;
+    }
+    .chargers-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 10px !important;
+    }
+    .radio-edit-row {
+      grid-template-columns: 1fr 1.25fr auto !important;
+    }
+    .ev-log-form {
+      grid-template-columns: 1fr 1fr !important;
+    }
+    .notes-list-col {
+      max-height: none !important;
+      overflow-y: visible !important;
+    }
+
+    @media (min-width: 2200px) {
+      .modal-card,
+      .modal-card.wide {
+        width: 540px !important;
+        padding: 28px !important;
+      }
+      .modal-title {
+        font-size: 25px !important;
+        margin-bottom: 18px !important;
+      }
+      .modal-card.shifted {
+        padding-bottom: 430px !important;
+      }
+    }
+
+    /* === ЛЕВОСТОРОННЕЕ ОТКРЫТИЕ ПАНЕЛЕЙ (ПОД ЛЕВЫЙ РУЛЬ) === */
+    .dialer-overlay,
+    .modal-overlay {
+      justify-content: flex-start !important;
+    }
+    .dialer-drawer,
+    .modal-card,
+    .modal-card.wide {
+      border-left: none !important;
+      border-right: 1px solid var(--border-card) !important;
+      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.42) !important;
+      animation: drawerSlideInLeft 0.2s ease-out !important;
+    }
+    @keyframes drawerSlideInLeft {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0); }
+    }
   </style>
 </head>
 <body>
