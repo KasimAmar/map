@@ -2350,7 +2350,7 @@
       margin-top: var(--aa-gap) !important;
       margin-bottom: var(--aa-gap) !important;
       height: calc(100svh - var(--aa-gap) * 2) !important;
-      width: min(580px, calc(100vw - var(--aa-rail-w) - var(--aa-gap) * 3)) !important;
+      width: min(680px, calc(100vw - var(--aa-rail-w) - var(--aa-gap) * 3)) !important;
       padding: 20px 18px 20px 58px !important;
       background: var(--bg-modal) !important;
       border-radius: 36px 30px 30px 36px !important;
@@ -2595,7 +2595,7 @@
       .dialer-drawer,
       .modal-card,
       .modal-card.wide {
-        width: min(820px, calc(100vw - var(--aa-rail-w) - var(--aa-gap) * 3)) !important;
+        width: min(980px, calc(100vw - var(--aa-rail-w) - var(--aa-gap) * 3)) !important;
         padding: 28px 22px 28px 68px !important;
         border-radius: 44px 36px 36px 44px !important;
       }
@@ -3001,7 +3001,10 @@
 <!-- Зарядные станции -->
 <div class="modal-overlay" id="chargers-modal">
   <div class="modal-card">
-    <div class="modal-title">Зарядные станции Беларуси</div>
+    <div class="modal-title">
+      <span>⚡ Зарядные станции Беларуси</span>
+      <button class="btn btn-reset" id="btn-close-chargers" style="padding: 6px 12px;">✕</button>
+    </div>
     <div class="chargers-grid">
       <a class="charger-item" id="chg-malanka" href="https://customer.malankabn.by/map" target="_blank" rel="noopener">
         <div class="charger-logo" style="background: #ffffff; padding: 6px; overflow: hidden;"><img src="./malanka.png" alt="Malanka" style="width: 100%; height: 100%; object-fit: contain;"></div>
@@ -3081,7 +3084,7 @@
     <div class="modal-actions">
       <button class="btn btn-go" id="btn-toggle-ev-calc">Калькулятор</button>
       <button class="btn btn-reset" id="btn-toggle-ev-log">Журнал зарядок</button>
-      <button class="btn btn-reset" id="btn-close-chargers">Закрыть</button>
+
     </div>
   </div>
 </div>
