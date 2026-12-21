@@ -2462,7 +2462,44 @@
       border: 1px solid rgba(255, 255, 255, 0.08) !important;
       border-radius: 28px !important;
     }
-    .ss-radio-bar { border-radius: 99px !important; }
+    .ss-radio-bar {
+      border-radius: 99px !important;
+      padding: 16px 32px !important;
+      gap: 28px !important;
+      bottom: 56px !important;
+    }
+    .ss-radio-name {
+      font-size: 30px !important;
+      max-width: 440px !important;
+      color: #f3f4f6 !important;
+    }
+    .ss-radio-btn {
+      width: 76px !important;
+      height: 76px !important;
+      font-size: 30px !important;
+      background: rgba(255, 255, 255, 0.12) !important;
+    }
+    .ss-radio-btn.play {
+      background: var(--aa-cyan) !important;
+      color: var(--aa-cyan-ink) !important;
+      box-shadow: 0 8px 24px rgba(34, 229, 245, 0.30) !important;
+    }
+    @media (min-width: 2200px) {
+      .ss-radio-bar {
+        padding: 24px 44px !important;
+        gap: 38px !important;
+        bottom: 64px !important;
+      }
+      .ss-radio-name {
+        font-size: 42px !important;
+        max-width: 640px !important;
+      }
+      .ss-radio-btn {
+        width: 104px !important;
+        height: 104px !important;
+        font-size: 40px !important;
+      }
+    }
     .ss-maneuver-icon {
       background: var(--aa-nav-green) !important;
       color: #ffffff !important;
