@@ -2067,18 +2067,22 @@
       height: 56px !important;
       min-height: 56px !important;
       border-radius: 99px !important;
-      background: transparent !important;
-      border: none !important;
-      color: var(--text-muted) !important;
+      background: rgba(15, 23, 42, 0.055) !important;
+      border: 1px solid rgba(15, 23, 42, 0.11) !important;
+      color: var(--text-main) !important;
       flex-shrink: 0 !important;
-      transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease !important;
     }
     body.dark-theme .nav-btn {
-      background: rgba(255, 255, 255, 0.06) !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
       color: #e5e7eb !important;
+      box-shadow: none !important;
     }
     .nav-btn.active {
       background: var(--aa-pill-bg) !important;
+      border: 1.5px solid var(--aa-cyan) !important;
       color: var(--aa-cyan) !important;
       box-shadow: none !important;
     }
