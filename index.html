@@ -2048,7 +2048,7 @@
       top: var(--aa-gap) !important;
       bottom: var(--aa-gap) !important;
       width: var(--aa-rail-w) !important;
-      z-index: 700 !important;
+      z-index: 1200 !important;
       background: var(--bg-sidebar) !important;
       border: 1px solid var(--border-card) !important;
       border-radius: 36px !important;
@@ -2206,21 +2206,44 @@
     #nav-box .search-box {
       left: calc(var(--aa-rail-w) + var(--aa-gap) * 2) !important;
       top: var(--aa-gap) !important;
-      width: min(500px, calc(100vw - var(--aa-rail-w) - var(--aa-right-w) - var(--aa-gap) * 5)) !important;
+      width: min(520px, calc(100vw - var(--aa-rail-w) - var(--aa-right-w) - var(--aa-gap) * 5)) !important;
       max-width: none !important;
       background: var(--aa-float-bg) !important;
       border: 1px solid var(--border-card) !important;
-      border-radius: 99px !important;
-      padding: 10px 18px !important;
+      border-radius: 28px !important;
+      padding: 12px 16px !important;
       box-shadow: var(--shadow-card) !important;
-      backdrop-filter: blur(16px) !important;
-      -webkit-backdrop-filter: blur(16px) !important;
+      backdrop-filter: blur(18px) !important;
+      -webkit-backdrop-filter: blur(18px) !important;
+    }
+    #nav-box .search-input-row {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
     }
     .suggestions {
-      border-radius: 24px !important;
-      border: 1px solid var(--border-card) !important;
-      overflow: hidden !important;
-      margin-top: 8px !important;
+      margin-top: 10px !important;
+      padding: 6px 0 2px !important;
+      border: none !important;
+      border-top: 1px solid var(--border-card) !important;
+      border-radius: 0 !important;
+      max-height: 270px !important;
+      overflow-y: auto !important;
+    }
+    .suggestion-item {
+      padding: 12px 12px !important;
+      border-radius: 14px !important;
+      border-bottom: 1px solid var(--border-card) !important;
+      line-height: 1.35 !important;
+      font-size: 15px !important;
+      transition: background 0.14s ease !important;
+    }
+    .suggestion-item:last-child {
+      border-bottom: none !important;
+    }
+    .suggestion-item:active {
+      background: var(--aa-pill-bg) !important;
+      color: var(--aa-cyan) !important;
     }
 
     .maneuver-banner {
@@ -2309,15 +2332,38 @@
       background: rgba(15, 23, 42, 0.08) !important;
     }
 
-    /* Широкие левые шторки под левый руль (580px / 760px на 2560px) */
+    /* Выезжающие панели прямо ИЗ-ПОД левого главного меню (как на эскизе) */
+    .dialer-overlay,
+    .modal-overlay {
+      background: rgba(0, 0, 0, 0.28) !important;
+      backdrop-filter: blur(2px) !important;
+      -webkit-backdrop-filter: blur(2px) !important;
+      z-index: 1100 !important;
+    }
+    #rem-alert-overlay {
+      z-index: 1500 !important;
+    }
     .dialer-drawer,
     .modal-card,
     .modal-card.wide {
+      margin-left: calc(var(--aa-rail-w) + var(--aa-gap) - 18px) !important;
+      margin-top: var(--aa-gap) !important;
+      margin-bottom: var(--aa-gap) !important;
+      height: calc(100svh - var(--aa-gap) * 2) !important;
+      width: min(500px, calc(100vw - var(--aa-rail-w) - var(--aa-gap) * 3)) !important;
+      padding-left: 38px !important;
       background: var(--bg-modal) !important;
-      border-top-right-radius: 30px !important;
-      border-bottom-right-radius: 30px !important;
+      border-radius: 0 30px 30px 0 !important;
+      border-left: none !important;
       border-right: 1px solid var(--border-card) !important;
-      box-shadow: 16px 0 48px rgba(0, 0, 0, 0.55) !important;
+      border-top: 1px solid var(--border-card) !important;
+      border-bottom: 1px solid var(--border-card) !important;
+      box-shadow: 18px 0 44px rgba(0, 0, 0, 0.34) !important;
+      animation: drawerSlideOutUnderDock 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    @keyframes drawerSlideOutUnderDock {
+      from { transform: translateX(-100%); opacity: 0.7; }
+      to { transform: translateX(0); opacity: 1; }
     }
     .dialer-tabs,
     .modal-tabs,
@@ -2367,19 +2413,60 @@
     }
     .ss-speed-val { color: var(--aa-cyan) !important; }
 
-    /* Экранная клавиатура Material You */
+    /* Экранная клавиатура Android Auto Coolwalk (стекло + циановый акцент) */
     .keyboard {
-      border-radius: 28px !important;
-      background: var(--bg-modal) !important;
+      background: var(--aa-float-bg) !important;
+      backdrop-filter: blur(22px) !important;
+      -webkit-backdrop-filter: blur(22px) !important;
+      border: 1px solid var(--border-card) !important;
+      border-radius: 30px !important;
+      padding: 14px !important;
+      gap: 9px !important;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.28) !important;
+    }
+    .kb-row {
+      gap: 8px !important;
     }
     .kb-key {
       border-radius: 16px !important;
+      border: 1px solid var(--border-card) !important;
+      background: var(--bg-card) !important;
+      color: var(--text-main) !important;
+      font-weight: 600 !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+      transition: background 0.12s ease, transform 0.08s ease, color 0.12s ease !important;
+    }
+    body.dark-theme .kb-key {
+      background: rgba(255, 255, 255, 0.09) !important;
+      border-color: rgba(255, 255, 255, 0.06) !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+    }
+    .kb-key.kb-func {
+      background: rgba(15, 23, 42, 0.08) !important;
+      color: var(--text-main) !important;
+    }
+    body.dark-theme .kb-key.kb-func {
+      background: rgba(255, 255, 255, 0.04) !important;
+      color: #d1d5db !important;
+    }
+    .kb-key.kb-done {
+      background: var(--aa-cyan) !important;
+      color: var(--aa-cyan-ink) !important;
       border: none !important;
+      border-radius: 99px !important;
+      font-weight: 700 !important;
+      box-shadow: 0 6px 18px rgba(8, 145, 178, 0.28) !important;
+    }
+    .kb-key.caps-active {
+      background: var(--aa-pill-bg) !important;
+      color: var(--aa-cyan) !important;
+      border-color: var(--aa-cyan) !important;
     }
     .kb-key:active, .kb-key.pressed {
       background: var(--aa-pill-bg) !important;
       color: var(--aa-cyan) !important;
       box-shadow: none !important;
+      transform: scale(0.95) !important;
     }
 
     /* Портретная ориентация (fallback) */
@@ -2407,6 +2494,13 @@
       #nav-box .search-box, .maneuver-banner, .left-map-controls { left: 12px !important; width: calc(100% - 92px) !important; }
       .right-controls { right: 12px !important; }
       .bottom-bar { left: 12px !important; right: 12px !important; max-width: none !important; }
+      .dialer-drawer, .modal-card, .modal-card.wide {
+        margin: 0 !important;
+        height: 100svh !important;
+        width: min(520px, 94vw) !important;
+        padding-left: 20px !important;
+        border-radius: 0 28px 28px 0 !important;
+      }
     }
 
     /* Адаптация Coolwalk Full-Screen Map под 2.5K (2560px) Deepal S05 */
@@ -2441,9 +2535,11 @@
         height: 64px !important;
       }
       #nav-box .search-box {
-        padding: 14px 24px !important;
+        padding: 16px 22px !important;
         width: min(680px, calc(100vw - var(--aa-rail-w) - var(--aa-right-w) - var(--aa-gap) * 5)) !important;
       }
+      .suggestions { max-height: 360px !important; }
+      .suggestion-item { padding: 16px 14px !important; font-size: 19px !important; }
       .maneuver-banner {
         top: 124px !important;
         padding: 18px 24px !important;
@@ -2460,6 +2556,13 @@
       .bottom-bar .btn {
         padding: 14px 24px !important;
         font-size: 19px !important;
+      }
+      .dialer-drawer,
+      .modal-card,
+      .modal-card.wide {
+        width: min(740px, calc(100vw - var(--aa-rail-w) - var(--aa-gap) * 3)) !important;
+        padding-left: 46px !important;
+        border-radius: 0 36px 36px 0 !important;
       }
     }
   </style>
@@ -4731,7 +4834,9 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           const isSpecial = key.length > 1 || key === '⇧';
-          btn.className = 'kb-key' + (isSpecial ? ' wide' : '') + (key === '⇧' && isUpper ? ' caps-active' : '');
+          const isDone = key === 'Готово';
+          const isFunc = !isDone && (key === '⇧' || key === '⌫' || key === 'RU' || key === 'EN' || key === '123' || key === '←' || key === '→' || key === '▼');
+          btn.className = 'kb-key' + (isSpecial ? ' wide' : '') + (isDone ? ' kb-done' : '') + (isFunc ? ' kb-func' : '') + (key === '⇧' && isUpper ? ' caps-active' : '');
           const displayKey = (key.length === 1 && key !== '⇧' && isUpper) ? key.toUpperCase() : key;
           btn.textContent = displayKey;
           const prevent = function(e) {
