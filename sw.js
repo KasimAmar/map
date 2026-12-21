@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'car-dash-shell-v2';
+const SHELL_CACHE = 'car-dash-shell-v3';
 const TILE_CACHE = 'car-dash-tiles-v1';
 const MAX_TILES = 350;
 
