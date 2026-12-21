@@ -1966,159 +1966,365 @@
       to { transform: translateX(0); }
     }
 
-    /* === ANDROID AUTO (COOLWALK / MATERIAL YOU) === */
+    /* === ANDROID AUTO COOLWALK FULL-SCREEN MAP BACKGROUND === */
     :root {
-      --bg-app: #e7ecf3;
-      --bg-sidebar: #f3f6fb;
-      --bg-card: #ffffff;
+      --bg-app: #e4e9f2;
+      --bg-sidebar: rgba(255, 255, 255, 0.90);
+      --bg-card: rgba(255, 255, 255, 0.92);
       --bg-modal: #ffffff;
-      --border-card: rgba(15, 23, 42, 0.08);
-      --text-main: #1b1f24;
-      --text-muted: #57606a;
+      --border-card: rgba(15, 23, 42, 0.10);
+      --text-main: #111827;
+      --text-muted: #526071;
       --accent-blue: #1a73e8;
       --accent-blue-dark: #1557b0;
-      --aa-nav-green: #0b6b53;
-      --aa-pill-bg: #e8f0fe;
-      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.07);
-      --input-bg: #f1f4f9;
+      --aa-cyan: #0891b2;
+      --aa-cyan-ink: #ffffff;
+      --aa-nav-green: #007a4d;
+      --aa-eta-green: #059669;
+      --aa-pill-bg: #e0f2fe;
+      --aa-media-bg: linear-gradient(155deg, rgba(224, 242, 254, 0.95) 0%, rgba(240, 249, 255, 0.95) 60%, rgba(255, 255, 255, 0.95) 100%);
+      --aa-float-bg: rgba(255, 255, 255, 0.93);
+      --shadow-card: 0 8px 28px rgba(15, 23, 42, 0.16);
+      --input-bg: #eef2f7;
+      --aa-rail-w: 76px;
+      --aa-right-w: clamp(340px, 30vw, 440px);
+      --aa-gap: 12px;
     }
 
     body.dark-theme {
       --bg-app: #000000;
-      --bg-sidebar: #111318;
-      --bg-card: #1b1e24;
-      --bg-modal: #1b1e24;
-      --border-card: rgba(255, 255, 255, 0.07);
-      --text-main: #f1f3f4;
-      --text-muted: #9aa0a6;
+      --bg-sidebar: rgba(8, 10, 14, 0.88);
+      --bg-card: rgba(14, 17, 22, 0.88);
+      --bg-modal: #0e1015;
+      --border-card: rgba(255, 255, 255, 0.10);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
       --accent-blue: #8ab4f8;
       --accent-blue-dark: #1a73e8;
-      --aa-nav-green: #0c5d49;
-      --aa-pill-bg: rgba(138, 180, 248, 0.18);
-      --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.55);
-      --input-bg: #262a33;
+      --aa-cyan: #22e5f5;
+      --aa-cyan-ink: #041317;
+      --aa-nav-green: #007a4d;
+      --aa-eta-green: #4ade80;
+      --aa-pill-bg: rgba(34, 229, 245, 0.18);
+      --aa-media-bg: linear-gradient(155deg, rgba(22, 58, 73, 0.92) 0%, rgba(13, 34, 44, 0.92) 58%, rgba(9, 18, 23, 0.94) 100%);
+      --aa-float-bg: rgba(10, 12, 16, 0.90);
+      --shadow-card: 0 12px 34px rgba(0, 0, 0, 0.62);
+      --input-bg: #1c1f26;
     }
 
-    /* Coolwalk каркас: глубокие скругления 28px и ровный ритм */
+    body {
+      background: var(--bg-app) !important;
+      overflow: hidden !important;
+    }
+
+    /* Каркас: карта на ВЕСЬ ЭКРАН как живой фон, а все панели парят поверх неё */
     .dashboard {
-      gap: 12px;
-      padding: 12px;
+      display: block !important;
+      position: relative !important;
+      width: 100vw !important;
+      height: 100svh !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: var(--bg-app) !important;
+      overflow: hidden !important;
     }
-    .sidebar {
-      border-radius: 28px !important;
+
+    /* Полноэкранная карта-фон */
+    .dashboard > .nav-container {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100svh !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      z-index: 1 !important;
+    }
+
+    /* Левый плавающий OLED-док */
+    .dashboard > .sidebar {
+      position: fixed !important;
+      left: var(--aa-gap) !important;
+      top: var(--aa-gap) !important;
+      bottom: var(--aa-gap) !important;
+      width: var(--aa-rail-w) !important;
+      z-index: 700 !important;
+      background: var(--bg-sidebar) !important;
       border: 1px solid var(--border-card) !important;
+      border-radius: 36px !important;
       box-shadow: var(--shadow-card) !important;
+      backdrop-filter: blur(18px) !important;
+      -webkit-backdrop-filter: blur(18px) !important;
+      padding: 12px 6px !important;
+      gap: 8px !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      overflow-y: auto !important;
     }
+
     .nav-btn {
+      width: 56px !important;
+      height: 56px !important;
+      min-height: 56px !important;
       border-radius: 99px !important;
       background: transparent !important;
       border: none !important;
-      color: var(--text-muted);
+      color: var(--text-muted) !important;
+      flex-shrink: 0 !important;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease !important;
     }
     body.dark-theme .nav-btn {
-      background: transparent !important;
-      border: none !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+      color: #e5e7eb !important;
     }
     .nav-btn.active {
       background: var(--aa-pill-bg) !important;
-      color: var(--accent-blue) !important;
+      color: var(--aa-cyan) !important;
       box-shadow: none !important;
     }
     .nav-btn:active {
-      background: var(--input-bg) !important;
+      transform: scale(0.92) !important;
     }
 
-    .widget-card,
-    .nav-container {
-      border-radius: 28px !important;
+    /* Правая стопка парящих карточек поверх карты */
+    .dashboard > .middle-col {
+      position: fixed !important;
+      right: var(--aa-gap) !important;
+      top: var(--aa-gap) !important;
+      bottom: var(--aa-gap) !important;
+      width: var(--aa-right-w) !important;
+      height: auto !important;
+      display: grid !important;
+      grid-template-rows: 21% minmax(0, 1fr) 17% !important;
+      gap: var(--aa-gap) !important;
+      z-index: 650 !important;
+      pointer-events: none !important;
+    }
+    .dashboard > .middle-col .widget-card {
+      pointer-events: auto !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+    }
+
+    /* Режим без карты */
+    .dashboard.no-map > .middle-col {
+      left: calc(var(--aa-rail-w) + var(--aa-gap) * 2) !important;
+      right: var(--aa-gap) !important;
+      width: auto !important;
+    }
+
+    .widget-card {
+      background: var(--bg-card) !important;
       border: 1px solid var(--border-card) !important;
+      border-radius: 28px !important;
       box-shadow: var(--shadow-card) !important;
     }
 
-    /* Фирменный зелёный баннер манёвра Android Auto */
+    .top-widgets {
+      display: grid !important;
+      grid-template-columns: 1fr 1.15fr !important;
+      gap: 10px !important;
+      height: 100% !important;
+      min-height: 0 !important;
+    }
+
+    /* Медиа / Радио карточка (Spotify Coolwalk) */
+    .slot-b-card {
+      background: var(--aa-media-bg) !important;
+      border: 1px solid rgba(34, 229, 245, 0.22) !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      padding: 16px !important;
+      gap: 12px !important;
+      overflow: hidden !important;
+    }
+    body:not(.dark-theme) .slot-b-card {
+      border-color: rgba(8, 145, 178, 0.20) !important;
+    }
+    .radio-hero {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    .radio-cover {
+      border-radius: 20px !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
+    }
+    .radio-play-btn {
+      background: var(--aa-cyan) !important;
+      color: var(--aa-cyan-ink) !important;
+      border: none !important;
+      border-radius: 99px !important;
+      min-width: 72px !important;
+      height: 48px !important;
+      box-shadow: 0 6px 18px rgba(34, 229, 245, 0.30) !important;
+    }
+    .radio-play-btn svg {
+      fill: var(--aa-cyan-ink) !important;
+      stroke: var(--aa-cyan-ink) !important;
+    }
+    .radio-step-btn {
+      background: rgba(255, 255, 255, 0.12) !important;
+      border: none !important;
+      border-radius: 99px !important;
+      color: var(--text-main) !important;
+    }
+    body:not(.dark-theme) .radio-step-btn {
+      background: rgba(15, 23, 42, 0.08) !important;
+    }
+    .radio-vol-slider {
+      accent-color: var(--aa-cyan) !important;
+    }
+    .radio-station-btn,
+    .station-btn {
+      border-radius: 99px !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    }
+    .radio-station-btn.active,
+    .station-btn.active {
+      background: var(--aa-cyan) !important;
+      color: var(--aa-cyan-ink) !important;
+      border-color: transparent !important;
+    }
+    .ym-launch-btn {
+      border-radius: 99px !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    }
+
+    /* Компактная карточка быстрых контактов */
+    .speed-dial-card {
+      height: 100% !important;
+      min-height: 0 !important;
+      padding: 10px 14px !important;
+    }
+
+    /* Элементы управления картой — строго внутри видимой левой зоны */
+    #nav-box .search-box {
+      left: calc(var(--aa-rail-w) + var(--aa-gap) * 2) !important;
+      top: var(--aa-gap) !important;
+      width: min(500px, calc(100vw - var(--aa-rail-w) - var(--aa-right-w) - var(--aa-gap) * 5)) !important;
+      max-width: none !important;
+      background: var(--aa-float-bg) !important;
+      border: 1px solid var(--border-card) !important;
+      border-radius: 99px !important;
+      padding: 10px 18px !important;
+      box-shadow: var(--shadow-card) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+    }
+    .suggestions {
+      border-radius: 24px !important;
+      border: 1px solid var(--border-card) !important;
+      overflow: hidden !important;
+      margin-top: 8px !important;
+    }
+
     .maneuver-banner {
+      left: calc(var(--aa-rail-w) + var(--aa-gap) * 2) !important;
+      top: 96px !important;
+      width: min(500px, calc(100vw - var(--aa-rail-w) - var(--aa-right-w) - var(--aa-gap) * 5)) !important;
+      max-width: none !important;
       background: var(--aa-nav-green) !important;
       color: #ffffff !important;
-      border-radius: 24px !important;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+      border-radius: 26px !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+      border: none !important;
+      padding: 14px 18px !important;
     }
     .maneuver-icon-box {
-      background: rgba(255, 255, 255, 0.14) !important;
+      background: rgba(255, 255, 255, 0.16) !important;
       border-radius: 16px !important;
     }
 
-    /* Material You капсулы для элементов поверх карты */
-    #nav-box .search-box {
+    .left-map-controls {
+      left: calc(var(--aa-rail-w) + var(--aa-gap) * 2) !important;
+      top: 196px !important;
+    }
+
+    .right-controls {
+      right: calc(var(--aa-right-w) + var(--aa-gap) * 2) !important;
+      top: var(--aa-gap) !important;
+    }
+
+    .ctrl-btn {
+      background: var(--aa-float-bg) !important;
+      border: 1px solid var(--border-card) !important;
       border-radius: 99px !important;
-      padding: 10px 18px !important;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+      box-shadow: var(--shadow-card) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
     }
-    #nav-box .search-box:focus-within {
-      border-radius: 24px !important;
-    }
-    #nav-box .ctrl-btn {
-      border-radius: 50% !important;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24) !important;
-    }
-    #nav-box .ctrl-btn.active {
-      background: var(--aa-pill-bg) !important;
-      color: var(--accent-blue) !important;
+    .ctrl-btn.active {
+      background: var(--aa-cyan) !important;
+      color: var(--aa-cyan-ink) !important;
       border-color: transparent !important;
     }
-    #nav-box .speed-badge {
+    .speed-badge {
+      background: var(--aa-float-bg) !important;
+      border: 1px solid var(--border-card) !important;
       border-radius: 24px !important;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+      box-shadow: var(--shadow-card) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
     }
-    #nav-box .bottom-bar {
-      border-radius: 24px !important;
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28) !important;
+
+    /* Плавающая тёмная карточка маршрута / ETA внизу слева */
+    .bottom-bar {
+      left: calc(var(--aa-rail-w) + var(--aa-gap) * 2) !important;
+      bottom: var(--aa-gap) !important;
+      right: auto !important;
+      width: auto !important;
+      max-width: calc(100vw - var(--aa-rail-w) - var(--aa-right-w) - var(--aa-gap) * 4) !important;
+      background: var(--aa-float-bg) !important;
+      border: 1px solid var(--border-card) !important;
+      border-radius: 26px !important;
+      padding: 12px 16px !important;
+      gap: 14px !important;
+      box-shadow: var(--shadow-card) !important;
+      backdrop-filter: blur(18px) !important;
+      -webkit-backdrop-filter: blur(18px) !important;
+      flex-wrap: wrap !important;
     }
-    .btn {
+    #stat-eta, #stat-time {
+      color: var(--aa-eta-green) !important;
+    }
+    .bottom-bar .btn {
       border-radius: 99px !important;
-    }
-    .btn-go {
-      background: var(--accent-blue) !important;
-      color: #0b192e !important;
+      padding: 10px 18px !important;
       font-weight: 700 !important;
     }
-    :root:not(.dark) body:not(.dark-theme) .btn-go {
-      color: #ffffff !important;
+    .btn-go {
+      background: var(--aa-cyan) !important;
+      color: var(--aa-cyan-ink) !important;
+    }
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.12) !important;
+      color: var(--text-main) !important;
+    }
+    body:not(.dark-theme) .btn-reset {
+      background: rgba(15, 23, 42, 0.08) !important;
     }
 
-    /* Android Auto стиль медиа-карточки и станций */
-    .ym-launch-btn {
-      border-radius: 99px !important;
-      background: var(--input-bg) !important;
-    }
-    .radio-play-btn {
-      background: var(--accent-blue) !important;
-      color: #0b192e !important;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
-    }
-    body:not(.dark-theme) .radio-play-btn {
-      color: #ffffff !important;
-    }
-    .station-btn {
-      border-radius: 99px !important;
-    }
-    .station-btn.active {
-      background: var(--aa-pill-bg) !important;
-      color: var(--accent-blue) !important;
-      box-shadow: none !important;
-    }
-
-    /* Левые шторки в стиле Material You (мягкий правый край 28px) */
+    /* Широкие левые шторки под левый руль (580px / 760px на 2560px) */
     .dialer-drawer,
     .modal-card,
     .modal-card.wide {
-      border-top-right-radius: 28px !important;
-      border-bottom-right-radius: 28px !important;
+      background: var(--bg-modal) !important;
+      border-top-right-radius: 30px !important;
+      border-bottom-right-radius: 30px !important;
+      border-right: 1px solid var(--border-card) !important;
+      box-shadow: 16px 0 48px rgba(0, 0, 0, 0.55) !important;
     }
     .dialer-tabs,
     .modal-tabs,
     .weather-tabs {
       border-radius: 99px !important;
       padding: 4px !important;
+      background: var(--input-bg) !important;
     }
     .d-tab-btn,
     .m-tab-btn,
@@ -2129,7 +2335,7 @@
     .m-tab-btn.active,
     .w-tab-btn.active {
       background: var(--aa-pill-bg) !important;
-      color: var(--accent-blue) !important;
+      color: var(--aa-cyan) !important;
     }
     .dial-key {
       border-radius: 99px !important;
@@ -2137,6 +2343,7 @@
     }
     .dialer-call-btn {
       border-radius: 99px !important;
+      background: #16a34a !important;
     }
     .dialer-call-btn:active { transform: scale(0.96); }
     .modal-input, .sys-select {
@@ -2144,11 +2351,11 @@
       border-color: transparent !important;
     }
 
-    /* Заставка: чистый OLED чёрный Android Auto */
+    /* Заставка OLED чёрный */
     .ss-speed-box,
     .ss-maneuver-box,
     .ss-radio-bar {
-      background: #14171c !important;
+      background: #0d1015 !important;
       border: 1px solid rgba(255, 255, 255, 0.08) !important;
       border-radius: 28px !important;
     }
@@ -2158,9 +2365,9 @@
       color: #ffffff !important;
       border-radius: 18px !important;
     }
-    .ss-speed-val { color: var(--accent-blue) !important; }
+    .ss-speed-val { color: var(--aa-cyan) !important; }
 
-    /* Клавиатура в стиле Material You */
+    /* Экранная клавиатура Material You */
     .keyboard {
       border-radius: 28px !important;
       background: var(--bg-modal) !important;
@@ -2171,13 +2378,89 @@
     }
     .kb-key:active, .kb-key.pressed {
       background: var(--aa-pill-bg) !important;
-      color: var(--accent-blue) !important;
+      color: var(--aa-cyan) !important;
       box-shadow: none !important;
     }
 
+    /* Портретная ориентация (fallback) */
+    @media (orientation: portrait) {
+      body { overflow: auto !important; }
+      .dashboard {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto minmax(380px, 52vh) auto !important;
+        height: auto !important;
+        min-height: 100svh !important;
+        padding: 10px !important;
+        gap: 10px !important;
+      }
+      .dashboard > .sidebar,
+      .dashboard > .nav-container,
+      .dashboard > .middle-col {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: auto !important;
+      }
+      .dashboard > .sidebar { flex-direction: row !important; border-radius: 28px !important; overflow-x: auto !important; }
+      .dashboard > .nav-container { border-radius: 24px !important; }
+      #nav-box .search-box, .maneuver-banner, .left-map-controls { left: 12px !important; width: calc(100% - 92px) !important; }
+      .right-controls { right: 12px !important; }
+      .bottom-bar { left: 12px !important; right: 12px !important; max-width: none !important; }
+    }
+
+    /* Адаптация Coolwalk Full-Screen Map под 2.5K (2560px) Deepal S05 */
     @media (min-width: 2200px) {
-      .dashboard { gap: 18px; padding: 18px; }
-      #nav-box .search-box { padding: 14px 24px !important; }
+      :root {
+        --aa-rail-w: 98px;
+        --aa-right-w: clamp(540px, 27vw, 680px);
+        --aa-gap: 18px;
+      }
+      .dashboard > .sidebar {
+        border-radius: 44px !important;
+        padding: 18px 8px !important;
+        gap: 12px !important;
+      }
+      .nav-btn {
+        width: 72px !important;
+        height: 72px !important;
+        min-height: 72px !important;
+      }
+      .dashboard > .middle-col {
+        grid-template-rows: 20% minmax(0, 1fr) 16% !important;
+      }
+      .top-widgets {
+        gap: 14px !important;
+      }
+      .slot-b-card {
+        padding: 24px !important;
+        gap: 16px !important;
+      }
+      .radio-play-btn {
+        min-width: 98px !important;
+        height: 64px !important;
+      }
+      #nav-box .search-box {
+        padding: 14px 24px !important;
+        width: min(680px, calc(100vw - var(--aa-rail-w) - var(--aa-right-w) - var(--aa-gap) * 5)) !important;
+      }
+      .maneuver-banner {
+        top: 124px !important;
+        padding: 18px 24px !important;
+        border-radius: 30px !important;
+        width: min(680px, calc(100vw - var(--aa-rail-w) - var(--aa-right-w) - var(--aa-gap) * 5)) !important;
+      }
+      .left-map-controls {
+        top: 242px !important;
+      }
+      .bottom-bar {
+        padding: 16px 22px !important;
+        border-radius: 30px !important;
+      }
+      .bottom-bar .btn {
+        padding: 14px 24px !important;
+        font-size: 19px !important;
+      }
     }
   </style>
 </head>
@@ -3467,11 +3750,31 @@
     }).setView([userLat, userLon], 16);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, updateWhenIdle: true, keepBuffer: 2 }).addTo(map);
+    setTimeout(function() { if (map) { map.invalidateSize({ animate: false }); if (followMode) setCarMapView([userLat, userLon], map.getZoom()); } }, 180);
+
+    function setCarMapView(latlng, zoom) {
+      const z = (typeof zoom === 'number') ? zoom : map.getZoom();
+      const dash = document.getElementById('dashboard');
+      if (window.matchMedia && window.matchMedia('(orientation: landscape)').matches && dash && !dash.classList.contains('no-map')) {
+        const rightCol = document.querySelector('.middle-col');
+        const sidebarEl = document.querySelector('.sidebar');
+        const rightW = rightCol ? rightCol.getBoundingClientRect().width : 0;
+        const leftW = sidebarEl ? sidebarEl.getBoundingClientRect().width : 0;
+        const offsetX = Math.max(0, (rightW - leftW) * 0.5);
+        if (offsetX > 0) {
+          const carPt = map.project(latlng, z);
+          const targetCenter = map.unproject(carPt.add([offsetX, 0]), z);
+          map.setView(targetCenter, z, { animate: false });
+          return;
+        }
+      }
+      map.setView(latlng, z, { animate: false });
+    }
 
     function zoomAroundFocus(delta) {
       const targetZoom = Math.max(4, Math.min(19, map.getZoom() + delta));
       const focusLatLng = followMode ? carMarker.getLatLng() : map.getCenter();
-      map.setView(focusLatLng, targetZoom, { animate: false });
+      if (followMode) { setCarMapView(focusLatLng, targetZoom); } else { map.setView(focusLatLng, targetZoom, { animate: false }); }
       syncRouteLayer();
     }
     document.getElementById('btn-zoom-in').onclick = function() { zoomAroundFocus(1); };
@@ -3834,7 +4137,7 @@
           const p0 = routeCoords[0], p1 = routeCoords[1];
           const b = calcBearing(p0[0], p0[1], p1[0], p1[1]);
           carMarker.setLatLng(p0);
-          if (followMode) map.setView(p0, 17, { animate: false });
+          if (followMode) setCarMapView(p0, 17);
           updateOrientation(b);
         }
         offRouteStrikes = 0;
@@ -3962,12 +4265,12 @@
           const remaining = [snapped.point].concat(routeCoords.slice(snapped.index + 1));
           routePolyline.setLatLngs(remaining);
           carMarker.setLatLng(snapped.point);
-          if (followMode) map.setView(snapped.point, map.getZoom(), { animate: false });
+          if (followMode) setCarMapView(snapped.point, map.getZoom());
           updateOrientation(snapped.bearing);
           document.getElementById('nav-status').textContent = '● В пути · ' + kmh + ' км/ч (±' + Math.round(currentAccuracy) + ' м)';
         } else if (snapped && snapped.dist > threshold && destLatLng) {
           carMarker.setLatLng([userLat, userLon]);
-          if (followMode) map.setView([userLat, userLon], map.getZoom(), { animate: false });
+          if (followMode) setCarMapView([userLat, userLon], map.getZoom());
           offRouteStrikes++;
           if (offRouteStrikes >= 2 && !isRecalculating && Date.now() - lastRecalcTime > 15000) {
             document.getElementById('nav-status').textContent = 'Перестроение маршрута...';
@@ -3977,7 +4280,7 @@
         }
       } else {
         carMarker.setLatLng([userLat, userLon]);
-        if (followMode) map.setView([userLat, userLon], map.getZoom(), { animate: false });
+        if (followMode) setCarMapView([userLat, userLon], map.getZoom());
         if (effectiveHeading !== null && !isNaN(effectiveHeading) && kmh > 3) {
           updateOrientation(effectiveHeading);
         }
@@ -4025,7 +4328,7 @@
       const p0 = routeCoords[0], p1 = routeCoords[1];
       const b = calcBearing(p0[0], p0[1], p1[0], p1[1]);
       carMarker.setLatLng(p0);
-      map.setView(p0, 17, { animate: false });
+      setCarMapView(p0, 17);
       updateOrientation(b);
       document.getElementById('nav-status').textContent = '● Ведение по маршруту запущено';
       checkRouteVoiceGuidance(userLat, userLon);
@@ -4069,7 +4372,7 @@
       this.classList.toggle('active', voiceEnabled);
       showToast(voiceEnabled ? 'Голосовые подсказки включены' : 'Голосовые подсказки выключены');
     };
-    document.getElementById('btn-center').onclick = function() { followMode = true; this.classList.add('active'); map.setView(carMarker.getLatLng(), 17, { animate: false }); };
+    document.getElementById('btn-center').onclick = function() { followMode = true; this.classList.add('active'); setCarMapView(carMarker.getLatLng(), 17); };
 
     const btnAppFs = document.getElementById('btn-app-fullscreen');
     if (btnAppFs) {
