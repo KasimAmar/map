@@ -1055,15 +1055,6 @@
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
     }
 
-    .radio-play-btn {
-      background: var(--accent-blue) !important;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38) !important;
-    }
-    .station-btn.active {
-      background: rgba(37, 99, 235, 0.14) !important;
-      color: var(--accent-blue) !important;
-      border-color: var(--accent-blue) !important;
-    }
     .maneuver-banner {
       background: var(--accent-blue-dark) !important;
       border: none !important;
@@ -1211,187 +1202,12 @@
       .radio-edit-row { grid-template-columns: 1fr 1.2fr auto; }
     }
 
-    /* === MODERN RADIO PLAYER REDESIGN === */
-    .slot-b-card {
-      padding: 14px;
-      gap: 12px;
-      justify-content: space-between;
-    }
-
-    .media-top-row {
-      gap: 8px;
-    }
-    .ym-launch-btn {
-      border-radius: 16px;
-      border: 1px solid var(--border-card);
-      background: var(--input-bg);
-      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-    .ym-launch-btn:active {
-      transform: scale(0.97);
-      border-color: var(--accent-blue);
-    }
-
-    .radio-hero {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(15, 23, 42, 0.03) 100%);
-      border: 1px solid var(--border-card);
-      border-radius: 22px;
-      padding: 14px 16px;
-      gap: 16px;
-      align-items: center;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-    }
-    body.dark-theme .radio-hero {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.14) 0%, rgba(15, 23, 42, 0.55) 100%);
-      border-color: rgba(255, 255, 255, 0.10);
-    }
-    .radio-hero.is-playing {
-      border-color: rgba(37, 99, 235, 0.42);
-      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.16);
-    }
-    body.dark-theme .radio-hero.is-playing {
-      border-color: rgba(59, 130, 246, 0.48);
-      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.26);
-    }
-
-    .radio-cover {
-      border-radius: 20px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.20);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-    }
-    .radio-hero.is-playing .radio-cover {
-      transform: scale(1.03);
-      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.34);
-    }
-
-    .radio-live-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 10px 4px 6px;
-      border-radius: 99px;
-      background: rgba(148, 163, 184, 0.16);
-      width: fit-content;
-      transition: background 0.25s ease;
-    }
-    .radio-hero.is-playing .radio-live-row {
-      background: rgba(239, 68, 68, 0.14);
-    }
-    .live-badge-icon {
-      width: 18px;
-      height: 18px;
-      background: #64748b;
-      transition: background 0.25s ease;
-    }
-    .radio-hero.is-playing .live-badge-icon {
-      background: #ef4444;
-    }
-    .radio-status {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
-    }
-    .radio-hero.is-playing .radio-status {
-      color: #ef4444;
-    }
-
-    .radio-title {
-      font-size: clamp(22px, 5.2cqh, 32px);
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      margin-top: 2px;
-    }
-
-    .radio-controls {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .radio-step-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      color: var(--text-main);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-    body.dark-theme .radio-step-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.10);
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
-    }
-    .radio-step-btn:active {
-      transform: scale(0.91);
-      border-color: var(--accent-blue);
-    }
-    .radio-play-btn {
-      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
-      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45) !important;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      transition: transform 0.12s ease, box-shadow 0.2s ease;
-    }
-    .radio-play-btn:active {
-      transform: scale(0.92);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
-    }
-
-    .radio-vol-row {
-      margin-top: 4px;
-      padding: 4px 10px;
-      border-radius: 99px;
-      background: rgba(148, 163, 184, 0.14);
-      max-width: 220px;
-    }
-    .radio-vol-icon {
-      display: flex;
-      align-items: center;
-      color: var(--text-muted);
-    }
-    .radio-vol-slider {
-      height: 18px;
-    }
-
-    .radio-stations-grid {
-      gap: 8px;
-    }
-    .station-btn {
-      border-radius: 14px;
-      border: 1px solid var(--border-card);
-      background: var(--input-bg);
-      font-weight: 600;
-      position: relative;
-      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-    }
-    .station-btn:active {
-      transform: scale(0.96);
-    }
-    .station-btn.active {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(59, 130, 246, 0.10)) !important;
-      color: var(--accent-blue) !important;
-      border-color: var(--accent-blue) !important;
-      font-weight: 700;
-      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.25);
-    }
-    .station-btn.active::before {
-      content: '';
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-blue);
-      margin-right: 7px;
-      flex-shrink: 0;
-    }
-
-    @media (orientation: landscape) and (max-height: 740px) {
-      .radio-hero { padding: 10px 12px; gap: 12px; border-radius: 18px; }
-      .radio-cover { border-radius: 16px; }
-    }
-    @media (orientation: portrait) {
-      .radio-hero { padding: 10px 12px; gap: 10px; border-radius: 18px; }
-      .radio-cover { border-radius: 14px; }
-      .radio-title { font-size: 18px; }
-    }
+    /* Компактные состояния нажатия и выравнивание иконки громкости */
+    .ym-launch-btn:active { transform: scale(0.97); }
+    .radio-step-btn:active { transform: scale(0.91); }
+    .radio-play-btn:active { transform: scale(0.92); }
+    .station-btn:active { transform: scale(0.96); }
+    .radio-vol-icon { display: flex; align-items: center; color: var(--text-muted); }
 
     /* === MINIMAL CARPLAY-STYLE RADIO CARD === */
     .slot-b-card {
@@ -3639,8 +3455,8 @@
 
     document.getElementById('btn-reset').onclick = function() {
       isNavigating = false; routeCoords = []; routeSteps = []; announcedSteps.clear(); destLatLng = null; currentRouteDurationSec = 0;
-      if (routePolyline) map.removeLayer(routePolyline);
-      if (destMarker) map.removeLayer(destMarker);
+      if (routePolyline) { map.removeLayer(routePolyline); routePolyline = null; }
+      if (destMarker) { map.removeLayer(destMarker); destMarker = null; }
       const banner = document.getElementById('maneuver-banner');
       if (banner) banner.classList.remove('visible');
       const ssBox = document.getElementById('ss-maneuver-box');
@@ -3849,9 +3665,20 @@
       }, delay);
     }
 
-    radioAudio.addEventListener('error', scheduleRadioReconnect);
+    radioAudio.addEventListener('error', function() {
+      if (isRadioPlaying && radioAudio.currentSrc) scheduleRadioReconnect();
+    });
     radioAudio.addEventListener('stalled', function() {
-      if (isRadioPlaying) scheduleRadioReconnect();
+      if (isRadioPlaying && radioAudio.currentSrc) scheduleRadioReconnect();
+    });
+    radioAudio.addEventListener('waiting', function() {
+      if (isRadioPlaying) radioStatusEl.textContent = 'Буферизация...';
+    });
+    radioAudio.addEventListener('playing', function() {
+      if (isRadioPlaying) {
+        radioReconnectAttempts = 0;
+        radioStatusEl.textContent = 'В эфире';
+      }
     });
 
     function playStation(idx, isRetry) {
@@ -3922,6 +3749,11 @@
         chargersModal.style.display = 'none';
         dimmerModal.style.display = 'none';
         screensaver.classList.remove('active');
+        const remAlert = document.getElementById('rem-alert-overlay');
+        if (remAlert && remAlert.style.display === 'flex') {
+          remAlert.style.display = 'none';
+          isAlertShowing = false;
+        }
         return;
       }
       if (e.code === 'MediaTrackNext' || e.key === 'MediaTrackNext' || e.keyCode === 176) {
@@ -3972,6 +3804,8 @@
       kb.style.display = 'flex';
       if (modal.style.display === 'flex') settingsCard.classList.add('shifted');
       if (notesModal.style.display === 'flex') notesCard.classList.add('shifted');
+      const chgCard = chargersModal.querySelector('.modal-card');
+      if (chargersModal.style.display === 'flex' && chgCard) chgCard.classList.add('shifted');
       setTimeout(function() {
         try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
       }, 60);
@@ -3981,6 +3815,8 @@
       kb.style.display = 'none';
       settingsCard.classList.remove('shifted');
       if (notesCard) notesCard.classList.remove('shifted');
+      const chgCard = chargersModal.querySelector('.modal-card');
+      if (chgCard) chgCard.classList.remove('shifted');
       if (sugBox && sugBox.style.display === 'block') {
         sugBox.style.display = 'none';
         leftCtrls.style.display = 'flex';
@@ -4053,6 +3889,7 @@
         activeInput.setSelectionRange(start + 1, start + 1);
       }
 
+      activeInput.dispatchEvent(new Event('input', { bubbles: true }));
       if (activeInput === addrInput) {
         clearBtn.style.display = addrInput.value ? 'block' : 'none';
         clearTimeout(searchTimer);
@@ -4796,7 +4633,7 @@
       const sumEl = document.getElementById('ev-log-summary');
       if (!listEl || !sumEl) return;
       const log = getEvLog();
-      const ym = new Date().toISOString().slice(0, 7);
+      const ym = localDateKey(new Date()).slice(0, 7);
       let mKwh = 0, mCost = 0;
       log.forEach(function(item) {
         if (item.date && item.date.startsWith(ym)) {
@@ -4884,6 +4721,7 @@
       if (cmd.includes('заставк')) { screensaver.classList.add('active'); return true; }
       if (cmd.includes('без карты') || cmd.includes('скрой карту')) { applyNoMapMode(true); return true; }
       if (cmd.includes('покажи карту') || cmd === 'карта') { applyNoMapMode(false); return true; }
+      if (cmd.includes('сброс') || cmd.includes('отмени маршрут') || cmd.includes('стоп маршрут')) { document.getElementById('btn-reset').click(); showToast('Маршрут сброшен'); return true; }
       return false;
     }
 
@@ -4897,6 +4735,7 @@
       else if (h.startsWith('dest=')) {
         const parts = h.slice(5).split(',').map(Number);
         if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
+          applyNoMapMode(false);
           pendingHashDest = [parts[0], parts[1]];
           if (hasAccurateFix) {
             buildRoute(pendingHashDest[0], pendingHashDest[1], false);
@@ -4916,6 +4755,18 @@
         clearInterval(pendingDestTimer);
       }
     }, 1500);
+
+    // Проверка «зависшего» GPS (туннель / паркинг)
+    setInterval(function() {
+      if (!hasAccurateFix || !lastGpsFix) return;
+      const ageSec = Math.round((Date.now() - lastGpsFix.time) / 1000);
+      if (ageSec > 25) {
+        const stEl = document.getElementById('nav-status');
+        if (stEl) stEl.textContent = '● Нет свежего GPS (' + ageSec + ' с)';
+        const diagEl = document.getElementById('sys-gps-diag');
+        if (diagEl) diagEl.textContent = 'Сигнал устарел: ' + ageSec + ' с назад (±' + Math.round(currentAccuracy) + ' м)';
+      }
+    }, 5000);
 
     // --- 10. SERVICE WORKER ДЛЯ PWA ---
     if ('serviceWorker' in navigator) {
