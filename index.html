@@ -2427,9 +2427,27 @@
       background: #16a34a !important;
     }
     .dialer-call-btn:active { transform: scale(0.96); }
-    .modal-input, .sys-select {
+    .modal-input, .sys-select, textarea.modal-input {
+      background: #ffffff !important;
+      border: 1.5px solid rgba(15, 23, 42, 0.16) !important;
       border-radius: 16px !important;
-      border-color: transparent !important;
+      color: var(--text-main) !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+      outline: none !important;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+    }
+    body.dark-theme .modal-input,
+    body.dark-theme .sys-select,
+    body.dark-theme textarea.modal-input {
+      background: #1f242d !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+    }
+    .modal-input:focus,
+    .sys-select:focus,
+    textarea.modal-input:focus {
+      border-color: var(--aa-cyan) !important;
+      box-shadow: 0 0 0 3px var(--aa-pill-bg) !important;
     }
 
     /* Заставка OLED чёрный */
