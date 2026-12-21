@@ -2506,6 +2506,22 @@
       background: rgba(255, 255, 255, 0.04) !important;
       color: #d1d5db !important;
     }
+    .keyboard.kb-num-mode {
+      width: min(460px, calc(100vw - 32px)) !important;
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) !important;
+      padding: 16px !important;
+    }
+    .keyboard.kb-num-mode .kb-key {
+      height: clamp(58px, 8svh, 92px) !important;
+      font-size: clamp(24px, 2.2vw, 36px) !important;
+    }
+    @media (min-width: 2200px) {
+      .keyboard.kb-num-mode {
+        width: 600px !important;
+      }
+    }
     .kb-key.kb-done {
       background: var(--aa-cyan) !important;
       color: var(--aa-cyan-ink) !important;
@@ -3059,23 +3075,23 @@
       <div class="ev-calc-grid">
         <div class="ev-calc-field">
           <label>Сейчас (%)</label>
-          <input type="number" id="ev-soc-now" class="modal-input" min="0" max="99" value="25">
+          <input type="text" id="ev-soc-now" class="modal-input kb-target" data-kb="num" inputmode="none" value="25">
         </div>
         <div class="ev-calc-field">
           <label>Цель (%)</label>
-          <input type="number" id="ev-soc-target" class="modal-input" min="1" max="100" value="80">
+          <input type="text" id="ev-soc-target" class="modal-input kb-target" data-kb="num" inputmode="none" value="80">
         </div>
         <div class="ev-calc-field">
           <label>Батарея (кВт·ч)</label>
-          <input type="number" id="ev-bat-kwh" class="modal-input" min="10" max="150" step="1" value="60">
+          <input type="text" id="ev-bat-kwh" class="modal-input kb-target" data-kb="num" inputmode="none" value="60">
         </div>
         <div class="ev-calc-field">
           <label>Мощность (кВт)</label>
-          <input type="number" id="ev-power-kw" class="modal-input" min="3" max="350" step="1" value="50">
+          <input type="text" id="ev-power-kw" class="modal-input kb-target" data-kb="num" inputmode="none" value="50">
         </div>
         <div class="ev-calc-field" style="grid-column: 1 / -1;">
           <label>Тариф (BYN / кВт·ч)</label>
-          <input type="number" id="ev-tariff" class="modal-input" min="0" max="10" step="0.01" value="0.49">
+          <input type="text" id="ev-tariff" class="modal-input kb-target" data-kb="num" inputmode="none" value="0.49">
         </div>
       </div>
       <div class="ev-calc-results">
@@ -3097,8 +3113,8 @@
       <div class="ev-log-summary" id="ev-log-summary">За этот месяц: 0 кВт·ч · 0.00 BYN</div>
       <div class="ev-log-form">
         <input type="text" id="ev-log-net" class="modal-input kb-target" placeholder="Сеть (Malanka)" inputmode="none">
-        <input type="number" id="ev-log-kwh" class="modal-input" placeholder="кВт·ч" step="0.1" min="0">
-        <input type="number" id="ev-log-cost" class="modal-input" placeholder="BYN" step="0.01" min="0">
+        <input type="text" id="ev-log-kwh" class="modal-input kb-target" data-kb="num" inputmode="none" placeholder="кВт·ч">
+        <input type="text" id="ev-log-cost" class="modal-input kb-target" data-kb="num" inputmode="none" placeholder="BYN">
         <button type="button" class="btn btn-go" id="btn-ev-log-add">+</button>
       </div>
       <div class="ev-log-list" id="ev-log-list"></div>
@@ -4824,7 +4840,7 @@
     const kb = document.getElementById('virtual-kb');
     const notesCard = document.getElementById('notes-card');
 
-    let activeInput = null, searchTimer = null, kbLang = 'ru', isUpper = false;
+    let activeInput = null, searchTimer = null, kbLang = 'ru', kbLastTextLang = 'ru', isUpper = false;
 
     const layouts = {
       ru: [
@@ -4846,11 +4862,27 @@
         ['-', '_', '/', ':', ';', '(', ')', '@', '&', '='],
         ['.', ',', '?', '!', '+', '*', '#', '%', '"', '⌫'],
         ['RU','EN','←','→','Пробел','Готово','▼']
+      ],
+      num: [
+        ['1','2','3'],
+        ['4','5','6'],
+        ['7','8','9'],
+        ['.','0','⌫'],
+        ['←','→','Готово','▼']
       ]
     };
 
     function showKeyboard(target) {
       activeInput = target;
+      const wantsNum = target && (target.dataset.kb === 'num' || target.getAttribute('inputmode') === 'numeric' || target.getAttribute('inputmode') === 'decimal');
+      if (wantsNum) {
+        if (kbLang !== 'num') kbLastTextLang = kbLang;
+        kbLang = 'num';
+        kb.classList.add('kb-num-mode');
+      } else {
+        if (kbLang === 'num') kbLang = kbLastTextLang || 'ru';
+        kb.classList.remove('kb-num-mode');
+      }
       renderKeyboard();
       kb.style.display = 'flex';
       if (modal.style.display === 'flex') settingsCard.classList.add('shifted');
@@ -4864,6 +4896,7 @@
 
     function hideKeyboard() {
       kb.style.display = 'none';
+      kb.classList.remove('kb-num-mode');
       settingsCard.classList.remove('shifted');
       if (notesCard) notesCard.classList.remove('shifted');
       const chgCard = chargersModal.querySelector('.modal-card');
@@ -5719,13 +5752,14 @@
     if (btnToggleEvLog && evLogBox) {
       btnToggleEvLog.onclick = function() {
         const isOpen = evLogBox.classList.toggle('open');
+        btnToggleEvLog.textContent = isOpen ? 'Скрыть журнал' : 'Журнал зарядок';
         if (isOpen && evCalcBox) { evCalcBox.classList.remove('open'); btnToggleEv.textContent = 'Калькулятор'; }
         renderEvLog();
       };
       document.getElementById('btn-ev-log-add').onclick = function() {
         const net = (document.getElementById('ev-log-net').value || 'Зарядка').trim();
-        const kwh = parseFloat(document.getElementById('ev-log-kwh').value) || 0;
-        const cost = parseFloat(document.getElementById('ev-log-cost').value) || 0;
+        const kwh = parseFloat(String(document.getElementById('ev-log-kwh').value).replace(',', '.')) || 0;
+        const cost = parseFloat(String(document.getElementById('ev-log-cost').value).replace(',', '.')) || 0;
         if (kwh <= 0) { showToast('Укажите кВт·ч'); return; }
         const arr = getEvLog();
         arr.unshift({ date: localDateKey(new Date()), net: net, kwh: kwh, cost: cost });
