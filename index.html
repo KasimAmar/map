@@ -1650,6 +1650,216 @@
       .ss-radio-name { font-size: 22px; max-width: 340px; }
       .ss-radio-btn { width: 54px; height: 54px; font-size: 22px; }
     }
+
+    /* === ВЫДВИЖНОЙ НОМЕРОНАБИРАТЕЛЬ (DIALER) === */
+    .dialer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1100;
+      display: none;
+      justify-content: flex-end;
+    }
+    .dialer-overlay.open { display: flex; }
+
+    .dialer-drawer {
+      width: min(440px, 94vw);
+      height: 100%;
+      background: var(--bg-modal);
+      border-left: 1px solid var(--border-card);
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 14px;
+      animation: dialerSlideIn 0.2s ease-out;
+    }
+    @keyframes dialerSlideIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    .dialer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .dialer-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--input-bg);
+      padding: 4px;
+      border-radius: 14px;
+    }
+    .d-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 44px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .d-tab-btn.active {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+    .dialer-pane { display: none; flex: 1; flex-direction: column; gap: 12px; min-height: 0; }
+    .dialer-pane.active { display: flex; }
+
+    .dialer-display-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 10px 14px;
+      min-height: 64px;
+    }
+    .dialer-display {
+      flex: 1;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+      user-select: text;
+    }
+    .dialer-bksp {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: rgba(148, 163, 184, 0.22);
+      color: var(--text-main);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .dialer-bksp:active { transform: scale(0.92); }
+
+    .dialer-pad {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      min-height: 0;
+    }
+    .dial-key {
+      border: 1px solid var(--border-card);
+      background: var(--input-bg);
+      color: var(--text-main);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 60px;
+      transition: transform 0.08s ease, background 0.1s ease;
+    }
+    .dial-key:active {
+      transform: scale(0.94);
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+    .dial-key span {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      opacity: 0.6;
+      margin-top: 2px;
+    }
+    .dialer-call-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+    }
+    .dialer-call-btn {
+      min-height: 58px;
+      border: none;
+      border-radius: 16px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35);
+    }
+    .dialer-call-btn:active { transform: scale(0.96); }
+    .dialer-call-btn.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+      box-shadow: none;
+    }
+
+    .dialer-contacts-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dialer-contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+    .dialer-contact-row:active { border-color: var(--accent-blue); }
+    .dialer-c-name { font-size: 16px; font-weight: 700; }
+    .dialer-c-phone { font-size: 13px; color: var(--text-muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .dialer-c-call {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 2200px) {
+      .dialer-drawer { width: 540px; padding: 28px; gap: 18px; }
+      .dialer-header { font-size: 25px; }
+      .d-tab-btn { font-size: 18px; min-height: 56px; }
+      .dialer-display-row { min-height: 82px; border-radius: 20px; }
+      .dialer-display { font-size: 36px; }
+      .dialer-bksp { width: 58px; height: 58px; font-size: 24px; }
+      .dial-key { font-size: 36px; min-height: 80px; border-radius: 22px; }
+      .dial-key span { font-size: 13px; }
+      .dialer-call-btn { min-height: 74px; font-size: 23px; border-radius: 20px; }
+      .dialer-c-name { font-size: 21px; }
+      .dialer-c-phone { font-size: 17px; }
+      .dialer-c-call { width: 58px; height: 58px; }
+    }
   </style>
 </head>
 <body>
@@ -1690,6 +1900,12 @@
         <path d="M 41 13 A 38 38 0 0 0 38 87" stroke="#008f5d" stroke-width="6.5" stroke-linecap="round"/>
         <path d="M 59 87 A 38 38 0 0 0 62 13" stroke="#008f5d" stroke-width="6.5" stroke-linecap="round"/>
         <path d="M 54 4 L 31 53 H 49 L 44 96 L 71 45 H 52 Z" fill="#008f5d" stroke="#008f5d" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <button class="nav-btn" id="btn-dialer" title="Номеронабиратель (телефон)">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
       </svg>
     </button>
 
@@ -2272,6 +2488,50 @@
     </div>
     <div class="modal-actions">
       <button type="button" class="btn btn-reset" id="btn-close-dimmer">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialer-overlay" id="dialer-overlay">
+  <div class="dialer-drawer" id="dialer-drawer">
+    <div class="dialer-header">
+      <span>Телефон</span>
+      <button type="button" class="btn btn-reset" id="btn-close-dialer" style="min-height:42px; padding:6px 14px;">✕</button>
+    </div>
+    <div class="dialer-tabs">
+      <button type="button" class="d-tab-btn active" data-dpane="dpane-pad">Клавиатура</button>
+      <button type="button" class="d-tab-btn" data-dpane="dpane-contacts">Контакты</button>
+    </div>
+    <div class="dialer-pane active" id="dpane-pad">
+      <div class="dialer-display-row">
+        <div class="dialer-display" id="dialer-display"></div>
+        <button type="button" class="dialer-bksp" id="btn-dial-bksp" title="Стереть">⌫</button>
+      </div>
+      <div class="dialer-pad" id="dialer-pad">
+        <button type="button" class="dial-key" data-digit="1">1<span>&nbsp;</span></button>
+        <button type="button" class="dial-key" data-digit="2">2<span>ABC</span></button>
+        <button type="button" class="dial-key" data-digit="3">3<span>DEF</span></button>
+        <button type="button" class="dial-key" data-digit="4">4<span>GHI</span></button>
+        <button type="button" class="dial-key" data-digit="5">5<span>JKL</span></button>
+        <button type="button" class="dial-key" data-digit="6">6<span>MNO</span></button>
+        <button type="button" class="dial-key" data-digit="7">7<span>PQRS</span></button>
+        <button type="button" class="dial-key" data-digit="8">8<span>TUV</span></button>
+        <button type="button" class="dial-key" data-digit="9">9<span>WXYZ</span></button>
+        <button type="button" class="dial-key" data-digit="*">*<span>&nbsp;</span></button>
+        <button type="button" class="dial-key" data-digit="0">0<span>+</span></button>
+        <button type="button" class="dial-key" data-digit="#">#<span>&nbsp;</span></button>
+      </div>
+      <div class="dialer-call-row">
+        <button type="button" class="btn btn-reset" id="btn-dial-plus" style="min-height:58px; font-size:22px; font-weight:800;">+</button>
+        <a class="dialer-call-btn disabled" id="btn-dial-call" href="tel:">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+          Позвонить
+        </a>
+      </div>
+    </div>
+    <div class="dialer-pane" id="dpane-contacts">
+      <div class="dialer-contacts-list" id="dialer-contacts-list"></div>
+      <button type="button" class="btn btn-reset" id="btn-dial-edit-contacts">Изменить контакты в настройках</button>
     </div>
   </div>
 </div>
@@ -3749,6 +4009,7 @@
         chargersModal.style.display = 'none';
         dimmerModal.style.display = 'none';
         screensaver.classList.remove('active');
+        if (dialerOverlay) dialerOverlay.classList.remove('open');
         const remAlert = document.getElementById('rem-alert-overlay');
         if (remAlert && remAlert.style.display === 'flex') {
           remAlert.style.display = 'none';
@@ -4326,7 +4587,7 @@
     function isAnyModalOpen() {
       return [modal, notesModal, tripModal, weatherModal, chargersModal, dimmerModal].some(function(m) {
         return m && m.style.display === 'flex';
-      }) || (kb && kb.style.display === 'flex');
+      }) || (kb && kb.style.display === 'flex') || (dialerOverlay && dialerOverlay.classList.contains('open'));
     }
     function resetIdleTimer() {
       clearTimeout(idleTimer);
@@ -4767,6 +5028,97 @@
         if (diagEl) diagEl.textContent = 'Сигнал устарел: ' + ageSec + ' с назад (±' + Math.round(currentAccuracy) + ' м)';
       }
     }, 5000);
+
+    // --- 9.9. ВЫДВИЖНОЙ НОМЕРОНАБИРАТЕЛЬ (DIALER) ---
+    const dialerOverlay = document.getElementById('dialer-overlay');
+    const dialerDisplay = document.getElementById('dialer-display');
+    const dialCallBtn = document.getElementById('btn-dial-call');
+    let dialNumber = '';
+
+    function syncDialerDisplay() {
+      if (dialerDisplay) dialerDisplay.textContent = dialNumber || 'Введите номер';
+      if (dialerDisplay) dialerDisplay.style.opacity = dialNumber ? '1' : '0.42';
+      if (dialCallBtn) {
+        if (dialNumber) {
+          dialCallBtn.href = 'tel:' + dialNumber.replace(/[^+*#\d]/g, '');
+          dialCallBtn.classList.remove('disabled');
+        } else {
+          dialCallBtn.href = 'tel:';
+          dialCallBtn.classList.add('disabled');
+        }
+      }
+    }
+
+    function renderDialerContacts() {
+      const list = document.getElementById('dialer-contacts-list');
+      if (!list) return;
+      const contacts = getContacts().filter(function(c) { return c.name && c.phone; });
+      list.innerHTML = '';
+      if (!contacts.length) {
+        list.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:28px 10px; font-size:14px;">Контактов пока нет.<br>Добавьте их в настройках быстрого набора.</div>';
+        return;
+      }
+      contacts.forEach(function(c) {
+        const a = document.createElement('a');
+        a.className = 'dialer-contact-row';
+        a.href = 'tel:' + c.phone.replace(/[^+\d]/g, '');
+        a.innerHTML = '<div style="min-width:0;"><div class="dialer-c-name">' + escapeHtml(c.name) + '</div><div class="dialer-c-phone">' + escapeHtml(c.phone) + '</div></div>' +
+          '<div class="dialer-c-call">' + PHONE_SVG + '</div>';
+        list.appendChild(a);
+      });
+    }
+
+    document.getElementById('btn-dialer').onclick = function() {
+      syncDialerDisplay();
+      renderDialerContacts();
+      dialerOverlay.classList.add('open');
+    };
+    document.getElementById('btn-close-dialer').onclick = function() {
+      dialerOverlay.classList.remove('open');
+    };
+    dialerOverlay.onclick = function(e) {
+      if (e.target === dialerOverlay) dialerOverlay.classList.remove('open');
+    };
+    document.querySelectorAll('.d-tab-btn').forEach(function(btn) {
+      btn.onclick = function() {
+        document.querySelectorAll('.d-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        document.querySelectorAll('.dialer-pane').forEach(function(p) {
+          p.classList.toggle('active', p.id === btn.dataset.dpane);
+        });
+        if (btn.dataset.dpane === 'dpane-contacts') renderDialerContacts();
+      };
+    });
+    document.querySelectorAll('#dialer-pad .dial-key').forEach(function(btn) {
+      btn.onclick = function() {
+        if (dialNumber.length < 20) {
+          dialNumber += this.dataset.digit;
+          syncDialerDisplay();
+        }
+      };
+    });
+    document.getElementById('btn-dial-plus').onclick = function() {
+      if (dialNumber.length < 20) {
+        dialNumber += '+';
+        syncDialerDisplay();
+      }
+    };
+    const bkspBtn = document.getElementById('btn-dial-bksp');
+    bkspBtn.onclick = function() {
+      dialNumber = dialNumber.slice(0, -1);
+      syncDialerDisplay();
+    };
+    let bkspHold = null;
+    bkspBtn.addEventListener('pointerdown', function() {
+      bkspHold = setTimeout(function() { dialNumber = ''; syncDialerDisplay(); }, 550);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function(evt) {
+      bkspBtn.addEventListener(evt, function() { clearTimeout(bkspHold); });
+    });
+    document.getElementById('btn-dial-edit-contacts').onclick = function() {
+      dialerOverlay.classList.remove('open');
+      openSettingsModal('pane-contacts');
+    };
 
     // --- 10. SERVICE WORKER ДЛЯ PWA ---
     if ('serviceWorker' in navigator) {
