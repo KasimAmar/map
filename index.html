@@ -2692,10 +2692,10 @@
       inset: 0 !important;
       z-index: 1 !important;
       pointer-events: none !important;
-      background: linear-gradient(180deg, rgba(240, 249, 255, 0.25) 0%, rgba(224, 242, 254, 0.45) 55%, rgba(224, 242, 254, 0.90) 100%) !important;
+      background: linear-gradient(180deg, rgba(240, 249, 255, 0.85) 0%, rgba(240, 249, 255, 0.12) 18%, rgba(224, 242, 254, 0.35) 58%, rgba(224, 242, 254, 0.90) 100%) !important;
     }
     body.dark-theme .slot-b-card > .radio-hero::after {
-      background: linear-gradient(180deg, rgba(10, 28, 36, 0.28) 0%, rgba(10, 28, 36, 0.50) 55%, rgba(6, 15, 20, 0.92) 100%) !important;
+      background: linear-gradient(180deg, rgba(13, 34, 44, 0.88) 0%, rgba(10, 28, 36, 0.18) 18%, rgba(10, 28, 36, 0.46) 58%, rgba(6, 15, 20, 0.92) 100%) !important;
     }
 
     .slot-b-card > .media-top-row {
@@ -2733,15 +2733,24 @@
       align-items: stretch !important;
       gap: 0 !important;
       min-height: 0 !important;
-      background: rgba(255, 255, 255, 0.45) !important;
-      border: 1px solid rgba(15, 23, 42, 0.08) !important;
-      border-radius: 22px !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
       box-shadow: none !important;
-      padding: 14px !important;
+      margin: 0 -16px -16px -16px !important;
+      width: calc(100% + 32px) !important;
+      padding: 14px 16px 16px 16px !important;
     }
     body.dark-theme .slot-b-card > .radio-hero {
-      background: rgba(0, 0, 0, 0.22) !important;
-      border-color: rgba(255, 255, 255, 0.08) !important;
+      background: transparent !important;
+      border: none !important;
+    }
+    @media (min-width: 2200px) {
+      .slot-b-card > .radio-hero {
+        margin: 0 -24px -24px -24px !important;
+        width: calc(100% + 48px) !important;
+        padding: 18px 24px 24px 24px !important;
+      }
     }
 
     /* Логотип станции как полноразмерный фон карточки */
@@ -2985,8 +2994,10 @@
       font-size: 13px !important;
     }
     .dashboard.no-map .slot-b-card > .radio-hero {
-      padding: 10px 12px !important;
-      border-radius: 18px !important;
+      margin: 0 -14px -12px -14px !important;
+      width: calc(100% + 28px) !important;
+      padding: 10px 14px 12px 14px !important;
+      border-radius: 0 !important;
     }
     .dashboard.no-map .slot-b-card #btn-radio-toggle.radio-play-btn {
       height: 46px !important;
