@@ -2198,6 +2198,23 @@
       border-radius: 99px !important;
       border: 1px solid rgba(255, 255, 255, 0.12) !important;
     }
+    body:not(.dark-theme) .ym-launch-btn {
+      background: #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+    }
+    body:not(.dark-theme) .radio-station-btn:not(.active),
+    body:not(.dark-theme) .station-btn:not(.active) {
+      background: #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+      color: #111827 !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07) !important;
+    }
+    body:not(.dark-theme) .radio-step-btn {
+      background: #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07) !important;
+    }
 
     /* Компактная карточка быстрых контактов */
     .speed-dial-card {
@@ -2355,50 +2372,30 @@
       margin-bottom: var(--aa-gap) !important;
       height: calc(100svh - var(--aa-gap) * 2) !important;
       width: min(680px, calc(100vw - var(--aa-rail-w) - var(--aa-gap) * 3)) !important;
-      padding: 20px 18px 20px 58px !important;
+      padding: 20px 24px 20px 58px !important;
       background: var(--bg-modal) !important;
       border-radius: 36px 30px 30px 36px !important;
       border: 1px solid var(--border-card) !important;
       box-shadow: 18px 0 44px rgba(0, 0, 0, 0.34) !important;
       animation: drawerSlideOutUnderDock 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
-      scrollbar-width: auto !important;
-      scrollbar-color: rgba(15, 23, 42, 0.28) transparent !important;
-    }
-    body.dark-theme .dialer-drawer,
-    body.dark-theme .modal-card,
-    body.dark-theme .modal-card.wide {
-      scrollbar-color: rgba(255, 255, 255, 0.28) transparent !important;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
     }
     .dialer-drawer::-webkit-scrollbar,
     .modal-card::-webkit-scrollbar,
     .modal-card.wide::-webkit-scrollbar,
-    .dialer-contacts-list::-webkit-scrollbar {
-      width: 14px !important;
+    .dialer-contacts-list::-webkit-scrollbar,
+    .suggestions::-webkit-scrollbar,
+    .dashboard > .sidebar::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
     }
-    .dialer-drawer::-webkit-scrollbar-track,
-    .modal-card::-webkit-scrollbar-track,
-    .modal-card.wide::-webkit-scrollbar-track,
-    .dialer-contacts-list::-webkit-scrollbar-track {
-      background: transparent !important;
-      margin: 26px 0 !important;
-    }
-    .dialer-drawer::-webkit-scrollbar-thumb,
-    .modal-card::-webkit-scrollbar-thumb,
-    .modal-card.wide::-webkit-scrollbar-thumb,
-    .dialer-contacts-list::-webkit-scrollbar-thumb {
-      background: rgba(15, 23, 42, 0.28) !important;
-      border-radius: 99px !important;
-      border: 4px solid transparent !important;
-      background-clip: content-box !important;
-      min-height: 48px !important;
-    }
-    body.dark-theme .dialer-drawer::-webkit-scrollbar-thumb,
-    body.dark-theme .modal-card::-webkit-scrollbar-thumb,
-    body.dark-theme .modal-card.wide::-webkit-scrollbar-thumb,
-    body.dark-theme .dialer-contacts-list::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.26) !important;
-      border: 4px solid transparent !important;
-      background-clip: content-box !important;
+    .dialer-contacts-list,
+    .suggestions,
+    .dashboard > .sidebar {
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
     }
     @keyframes drawerSlideOutUnderDock {
       from { transform: translateX(-100%); opacity: 0.7; }
@@ -2671,14 +2668,10 @@
       .modal-card,
       .modal-card.wide {
         width: min(980px, calc(100vw - var(--aa-rail-w) - var(--aa-gap) * 3)) !important;
-        padding: 28px 22px 28px 68px !important;
+        padding: 28px 28px 28px 68px !important;
         border-radius: 44px 36px 36px 44px !important;
       }
-      .dialer-drawer::-webkit-scrollbar,
-      .modal-card::-webkit-scrollbar,
-      .modal-card.wide::-webkit-scrollbar {
-        width: 16px !important;
-      }
+
     }
   </style>
 </head>
