@@ -3053,6 +3053,91 @@
       }
       .wp-dots { display: none !important; }
     }
+  
+    /* Крупные иконки контактов в 4-карточном режиме без карты */
+    .dashboard.no-map .speed-dial-card {
+      padding: 14px !important;
+    }
+    .dashboard.no-map .contact-item {
+      gap: 8px !important;
+    }
+    .dashboard.no-map .contact-avatar {
+      width: clamp(64px, 28cqh, 96px) !important;
+      height: clamp(64px, 28cqh, 96px) !important;
+      font-size: clamp(26px, 12cqh, 40px) !important;
+    }
+    .dashboard.no-map .contact-name {
+      font-size: clamp(14px, 5.8cqh, 19px) !important;
+      max-width: 100% !important;
+    }
+
+    /* Капсула скорости в правом верхнем углу режима обоев */
+    .wp-speed-pill {
+      position: fixed;
+      top: calc(var(--aa-gap) + 6px);
+      right: calc(var(--aa-gap) + 6px);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(18, 20, 24, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #ffffff;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      z-index: 660;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .wp-speed-pill:active { transform: scale(0.95); }
+    .wp-speed-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #22e5f5;
+      box-shadow: 0 0 10px rgba(34, 229, 245, 0.7);
+      flex-shrink: 0;
+    }
+    .wp-speed-val {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .wp-speed-unit {
+      font-size: 15px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .wp-speed-pill.overspeed {
+      background: rgba(185, 28, 28, 0.92);
+      border-color: #fca5a5;
+    }
+    .wp-speed-pill.overspeed .wp-speed-dot {
+      background: #fef08a;
+      box-shadow: 0 0 10px rgba(254, 240, 138, 0.9);
+    }
+
+    @media (min-width: 2200px) {
+      .dashboard.no-map .contact-avatar {
+        width: clamp(88px, 29cqh, 128px) !important;
+        height: clamp(88px, 29cqh, 128px) !important;
+        font-size: clamp(34px, 13cqh, 52px) !important;
+      }
+      .dashboard.no-map .contact-name {
+        font-size: clamp(18px, 6cqh, 24px) !important;
+      }
+      .wp-speed-pill {
+        padding: 16px 30px;
+        gap: 14px;
+      }
+      .wp-speed-dot { width: 16px; height: 16px; }
+      .wp-speed-val { font-size: 36px; }
+      .wp-speed-unit { font-size: 20px; }
+    }
   </style>
 </head>
 <body>
@@ -3156,6 +3241,11 @@
   </aside>
 
   <div class="wp-backdrop" id="wp-backdrop" aria-hidden="true">
+    <button type="button" class="wp-speed-pill" id="wp-speed-pill" title="Данные поездки">
+      <span class="wp-speed-dot"></span>
+      <span class="wp-speed-val" id="wp-speed-val">0</span>
+      <span class="wp-speed-unit">км/ч</span>
+    </button>
     <div class="wp-dots" id="wp-dots">
       <button type="button" class="wp-dot active" data-wp="0" title="Обои 1"></button>
       <button type="button" class="wp-dot" data-wp="1" title="Обои 2"></button>
@@ -6558,7 +6648,7 @@
       if (wpBackdrop) {
         let startX = null;
         wpBackdrop.addEventListener('pointerdown', function(e) {
-          if (e.target.closest('.wp-dot')) return;
+          if (e.target.closest('.wp-dot, .wp-speed-pill')) return;
           startX = e.clientX;
         });
         wpBackdrop.addEventListener('pointerup', function(e) {
@@ -6571,6 +6661,31 @@
         });
         wpBackdrop.addEventListener('pointercancel', function() { startX = null; });
       }
+    })();
+  
+    /* === СИНХРОНИЗАЦИЯ СКОРОСТИ В РЕЖИМЕ ОБОЕВ === */
+    (function() {
+      const wpPill = document.getElementById('wp-speed-pill');
+      const wpVal = document.getElementById('wp-speed-val');
+      const srcVal = document.getElementById('speed-val');
+      const srcBadge = document.getElementById('speed-badge');
+      if (!wpPill || !wpVal || !srcVal) return;
+
+      function syncSpeed() {
+        wpVal.textContent = srcVal.textContent || '0';
+        if (srcBadge) {
+          wpPill.classList.toggle('overspeed', srcBadge.classList.contains('overspeed'));
+        }
+      }
+      syncSpeed();
+      const obs = new MutationObserver(syncSpeed);
+      obs.observe(srcVal, { childList: true, characterData: true, subtree: true });
+      if (srcBadge) obs.observe(srcBadge, { attributes: true, attributeFilter: ['class'] });
+
+      wpPill.onclick = function(e) {
+        e.stopPropagation();
+        if (srcBadge) srcBadge.click();
+      };
     })();
   </script>
 </body>
