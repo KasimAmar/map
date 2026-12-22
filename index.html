@@ -2898,6 +2898,161 @@
         height: 32px !important;
       }
     }
+  
+    /* === РЕЖИМ БЕЗ КАРТЫ: ОБОИ НА ВЕСЬ ЭКРАН + 4 КАРТОЧКИ ВНИЗУ (СВАЙП 3 ОБОЕВ) === */
+    .wp-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      touch-action: pan-y;
+      cursor: grab;
+      transition: background-image 0.25s ease;
+    }
+    .wp-backdrop:active { cursor: grabbing; }
+    .dashboard.no-map .wp-backdrop { display: block; }
+
+    .wp-dots {
+      position: fixed;
+      left: calc(var(--aa-rail-w) + var(--aa-gap) * 2);
+      right: var(--aa-gap);
+      bottom: calc(clamp(270px, 42svh, 360px) + var(--aa-gap) * 2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+      z-index: 640;
+    }
+    .wp-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .wp-dot.active {
+      width: 28px;
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+
+    /* 4 карточки в один ряд снизу (Часы | Радио | Погода | Контакты) */
+    .dashboard.no-map > .middle-col {
+      left: calc(var(--aa-rail-w) + var(--aa-gap) * 2) !important;
+      right: var(--aa-gap) !important;
+      top: auto !important;
+      bottom: var(--aa-gap) !important;
+      width: auto !important;
+      height: clamp(270px, 42svh, 360px) !important;
+      display: grid !important;
+      grid-template-columns: 0.9fr 1.65fr 0.9fr 1.05fr !important;
+      grid-template-rows: 1fr !important;
+      gap: var(--aa-gap) !important;
+      z-index: 650 !important;
+    }
+    .dashboard.no-map .top-widgets {
+      display: contents !important;
+    }
+    .dashboard.no-map #clock-widget-card { order: 1 !important; height: 100% !important; min-height: 0 !important; }
+    .dashboard.no-map .slot-b-card { order: 2 !important; height: 100% !important; min-height: 0 !important; padding: 12px 14px !important; gap: 8px !important; }
+    .dashboard.no-map #weather-widget-card { order: 3 !important; height: 100% !important; min-height: 0 !important; }
+    .dashboard.no-map #speed-dial-container { order: 4 !important; height: 100% !important; min-height: 0 !important; }
+
+    .dashboard.no-map .speed-dial-grid {
+      grid-template-columns: 1fr 1fr !important;
+      grid-template-rows: 1fr 1fr !important;
+      gap: 8px !important;
+    }
+    .dashboard.no-map .slot-b-card > .media-top-row {
+      padding-bottom: 8px !important;
+      margin-bottom: 0 !important;
+    }
+    .dashboard.no-map .slot-b-card .ym-launch-btn {
+      min-height: 36px !important;
+      height: 36px !important;
+      padding: 4px 8px !important;
+    }
+    .dashboard.no-map .slot-b-card .station-btn {
+      height: 32px !important;
+      min-height: 32px !important;
+      font-size: 13px !important;
+    }
+    .dashboard.no-map .slot-b-card > .radio-hero {
+      padding: 10px 12px !important;
+      border-radius: 18px !important;
+    }
+    .dashboard.no-map .slot-b-card #btn-radio-toggle.radio-play-btn {
+      height: 46px !important;
+      min-width: 92px !important;
+      width: 92px !important;
+    }
+    .dashboard.no-map .slot-b-card .radio-step-btn {
+      width: 44px !important;
+      height: 44px !important;
+    }
+
+    /* Миниатюры выбора 3 обоев в настройках */
+    .wp-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .wp-slot {
+      height: 68px;
+      border-radius: 16px;
+      border: 2px solid var(--border-card);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 6px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .wp-slot span {
+      background: rgba(0, 0, 0, 0.58);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .wp-slot.active {
+      border-color: var(--aa-cyan);
+      box-shadow: 0 0 0 3px var(--aa-pill-bg);
+    }
+    .wp-slot:active { transform: scale(0.96); }
+
+    @media (min-width: 2200px) {
+      .dashboard.no-map > .middle-col {
+        height: clamp(360px, 38svh, 460px) !important;
+      }
+      .wp-dots {
+        bottom: calc(clamp(360px, 38svh, 460px) + var(--aa-gap) * 2);
+      }
+      .wp-slot { height: 92px; }
+      .dashboard.no-map .slot-b-card .ym-launch-btn { min-height: 48px !important; height: 48px !important; }
+      .dashboard.no-map .slot-b-card .station-btn { height: 44px !important; min-height: 44px !important; font-size: 16px !important; }
+      .dashboard.no-map .slot-b-card #btn-radio-toggle.radio-play-btn { height: 60px !important; min-width: 124px !important; width: 124px !important; }
+      .dashboard.no-map .slot-b-card .radio-step-btn { width: 56px !important; height: 56px !important; }
+    }
+    @media (orientation: portrait) {
+      .dashboard.no-map > .middle-col {
+        height: auto !important;
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: auto auto !important;
+      }
+      .wp-dots { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -2999,6 +3154,14 @@
       </svg>
     </button>
   </aside>
+
+  <div class="wp-backdrop" id="wp-backdrop" aria-hidden="true">
+    <div class="wp-dots" id="wp-dots">
+      <button type="button" class="wp-dot active" data-wp="0" title="Обои 1"></button>
+      <button type="button" class="wp-dot" data-wp="1" title="Обои 2"></button>
+      <button type="button" class="wp-dot" data-wp="2" title="Обои 3"></button>
+    </div>
+  </div>
 
   <section class="middle-col">
     <div class="top-widgets">
@@ -3240,6 +3403,20 @@
             <input type="range" id="sys-ui-scale" min="85" max="160" step="5" value="100" style="flex:1; accent-color:var(--accent-blue);">
             <strong id="sys-ui-scale-val" style="min-width:42px; text-align:right; color:var(--accent-blue);">100%</strong>
           </div>
+        </div>
+        <div class="sys-box">
+          <div class="sys-box-title">Обои экрана (режим без карты, 3 слота — можно свайпать)</div>
+          <div class="wp-picker-grid" id="wp-picker-grid">
+            <button type="button" class="wp-slot active" data-wp-slot="0"><span>1</span></button>
+            <button type="button" class="wp-slot" data-wp-slot="1"><span>2</span></button>
+            <button type="button" class="wp-slot" data-wp-slot="2"><span>3</span></button>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <input type="file" id="wp-file-input" accept="image/*" style="display:none;">
+            <button type="button" class="btn btn-go" id="btn-wp-upload" style="flex:1;">Загрузить фото в слот</button>
+            <button type="button" class="btn btn-reset" id="btn-wp-reset">Сбросить</button>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">В режиме без карты свайп влево/вправо по фону переключает между 3 обоями.</div>
         </div>
         <div class="sys-box">
           <div class="sys-box-title">Диагностика GPS и данные</div>
@@ -4135,6 +4312,7 @@
       'pwa_custom_radio',
       'pwa_speed_beep',
       'pwa_no_map',
+      'pwa_active_wp',
       'pwa_reminders'
     ];
 
@@ -6256,6 +6434,143 @@
         const targetId = TRIGGER_MAP[trigger.id];
         closeAllDrawers(targetId);
       }, true);
+    })();
+  
+    /* === 3 ОБОЕВ ДЛЯ РЕЖИМА БЕЗ КАРТЫ (СВАЙП + ЗАГРУЗКА СВОИХ ФОТО) === */
+    (function() {
+      const DEFAULT_WPS = [
+        'linear-gradient(155deg, #f3a6b0 0%, #c07a9b 36%, #503a62 72%, #1d1a2f 100%)',
+        'linear-gradient(145deg, #0b2239 0%, #0e4a5d 45%, #166c7a 75%, #07131e 100%)',
+        'linear-gradient(150deg, #f59e0b 0%, #b45309 32%, #4c1d3d 68%, #140f1c 100%)'
+      ];
+      const WP_KEY = 'pwa_wallpapers';
+      const WP_IDX_KEY = 'pwa_active_wp';
+
+      const wpBackdrop = document.getElementById('wp-backdrop');
+      const wpDots = document.querySelectorAll('#wp-dots .wp-dot');
+      const wpSlots = document.querySelectorAll('#wp-picker-grid .wp-slot');
+      const wpFileInput = document.getElementById('wp-file-input');
+      const btnWpUpload = document.getElementById('btn-wp-upload');
+      const btnWpReset = document.getElementById('btn-wp-reset');
+
+      function loadWps() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(WP_KEY));
+          if (Array.isArray(saved) && saved.length === 3) {
+            return saved.map(function(v, i) { return v || DEFAULT_WPS[i]; });
+          }
+        } catch (e) {}
+        return DEFAULT_WPS.slice();
+      }
+      function saveWps(arr) {
+        try {
+          localStorage.setItem(WP_KEY, JSON.stringify(arr));
+          return true;
+        } catch (e) {
+          if (typeof showToast === 'function') showToast('Недостаточно памяти для такого фото');
+          return false;
+        }
+      }
+      function bgValue(val) {
+        return (typeof val === 'string' && val.startsWith('data:image/'))
+          ? 'url("' + val + '")'
+          : val;
+      }
+
+      let wallpapers = loadWps();
+      let activeWp = parseInt(localStorage.getItem(WP_IDX_KEY) || '0', 10);
+      if (isNaN(activeWp) || activeWp < 0 || activeWp > 2) activeWp = 0;
+
+      function applyWallpaper(idx) {
+        activeWp = ((idx % 3) + 3) % 3;
+        localStorage.setItem(WP_IDX_KEY, String(activeWp));
+        if (wpBackdrop) {
+          wpBackdrop.style.backgroundImage = bgValue(wallpapers[activeWp]);
+        }
+        wpDots.forEach(function(dot, i) {
+          dot.classList.toggle('active', i === activeWp);
+        });
+        wpSlots.forEach(function(slot, i) {
+          slot.style.backgroundImage = bgValue(wallpapers[i]);
+          slot.classList.toggle('active', i === activeWp);
+        });
+      }
+
+      applyWallpaper(activeWp);
+
+      wpDots.forEach(function(dot) {
+        dot.onclick = function(e) {
+          e.stopPropagation();
+          applyWallpaper(parseInt(dot.dataset.wp, 10) || 0);
+        };
+      });
+
+      wpSlots.forEach(function(slot) {
+        slot.onclick = function() {
+          applyWallpaper(parseInt(slot.dataset.wpSlot, 10) || 0);
+        };
+      });
+
+      if (btnWpUpload && wpFileInput) {
+        btnWpUpload.onclick = function() { wpFileInput.click(); };
+        wpFileInput.onchange = function() {
+          const file = wpFileInput.files && wpFileInput.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function(ev) {
+            const img = new Image();
+            img.onload = function() {
+              const maxW = 1600;
+              const scale = Math.min(1, maxW / img.width);
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+              const next = wallpapers.slice();
+              next[activeWp] = dataUrl;
+              if (saveWps(next)) {
+                wallpapers = next;
+                applyWallpaper(activeWp);
+                if (typeof showToast === 'function') showToast('Обои ' + (activeWp + 1) + ' обновлены');
+              }
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+          wpFileInput.value = '';
+        };
+      }
+
+      if (btnWpReset) {
+        btnWpReset.onclick = function() {
+          wallpapers = DEFAULT_WPS.slice();
+          try { localStorage.removeItem(WP_KEY); } catch (e) {}
+          applyWallpaper(activeWp);
+          if (typeof showToast === 'function') showToast('Стандартные обои восстановлены');
+        };
+      }
+
+      // Свайп влево / вправо по фону (touch и мышь)
+      if (wpBackdrop) {
+        let startX = null;
+        wpBackdrop.addEventListener('pointerdown', function(e) {
+          if (e.target.closest('.wp-dot')) return;
+          startX = e.clientX;
+        });
+        wpBackdrop.addEventListener('pointerup', function(e) {
+          if (startX === null) return;
+          const dx = e.clientX - startX;
+          startX = null;
+          if (Math.abs(dx) >= 48) {
+            applyWallpaper(activeWp + (dx < 0 ? 1 : -1));
+          }
+        });
+        wpBackdrop.addEventListener('pointercancel', function() { startX = null; });
+      }
     })();
   </script>
 </body>
