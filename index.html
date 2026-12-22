@@ -3149,6 +3149,36 @@
       .wp-speed-val { font-size: 36px; }
       .wp-speed-unit { font-size: 20px; }
     }
+  
+    /* Точное выравнивание боковых и нижнего отступов плеера под кнопки выше */
+    .slot-b-card > .radio-hero {
+      padding: 0 !important;
+      margin: 0 -16px -16px -16px !important;
+      width: calc(100% + 32px) !important;
+      box-sizing: border-box !important;
+    }
+    .slot-b-card .radio-right-col {
+      box-sizing: border-box !important;
+      padding: 14px 16px 16px 16px !important;
+    }
+    .dashboard.no-map .slot-b-card > .radio-hero {
+      padding: 0 !important;
+      margin: 0 -14px -12px -14px !important;
+      width: calc(100% + 28px) !important;
+    }
+    .dashboard.no-map .slot-b-card .radio-right-col {
+      padding: 10px 14px 12px 14px !important;
+    }
+    @media (min-width: 2200px) {
+      .slot-b-card > .radio-hero {
+        padding: 0 !important;
+        margin: 0 -24px -24px -24px !important;
+        width: calc(100% + 48px) !important;
+      }
+      .slot-b-card .radio-right-col {
+        padding: 18px 24px 24px 24px !important;
+      }
+    }
   </style>
 </head>
 <body>
