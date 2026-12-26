@@ -2913,6 +2913,327 @@
         height: calc(100svh - 20px) !important;
       }
     }
+  
+    /* === ВТОРАЯ СТРАНИЦА ТОЧНО КАК НА 1798308312781.jpg ===
+       Верх: [Плеер (слева)] | [Карта (центр, 2 ряда)] | [Погода (справа, 2 ряда)]
+       Середина слева: [Яндекс] [VK] [Кино] (3 квадратные плитки)
+       Низ на всю ширину: [6 цветных плиток радио] + [4 контакта]
+       Часы скрыты на этой странице. */
+    .p2-app-tiles,
+    .p2-radio-tiles {
+      display: none !important;
+    }
+
+    .dashboard.no-map {
+      display: grid !important;
+      grid-template-columns: var(--left-dock-w) repeat(8, minmax(0, 1fr)) !important;
+      grid-template-rows: minmax(0, 1fr) auto auto !important;
+      gap: var(--bento-gap) !important;
+      padding: var(--bento-gap) !important;
+    }
+
+    .dashboard.no-map > .sidebar {
+      grid-column: 1 !important;
+      grid-row: 1 / 4 !important;
+      z-index: 1200 !important;
+    }
+
+    /* Часы на второй странице скрыты */
+    .dashboard.no-map #clock-widget-card {
+      display: none !important;
+    }
+
+    /* Верх слева (колонки 2-4): компактный плеер */
+    .dashboard.no-map .slot-b-card {
+      grid-column: 2 / 5 !important;
+      grid-row: 1 !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      z-index: 5 !important;
+      padding: 0 !important;
+      gap: 0 !important;
+    }
+    .dashboard.no-map .slot-b-card > .media-top-row,
+    .dashboard.no-map .slot-b-card > .radio-stations-grid {
+      display: none !important;
+    }
+    .dashboard.no-map .slot-b-card > .radio-hero {
+      margin: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 24px !important;
+    }
+    .dashboard.no-map .slot-b-card .radio-right-col {
+      padding: 14px 16px !important;
+      gap: 8px !important;
+    }
+    .dashboard.no-map .slot-b-card .radio-cover img {
+      object-position: center 24% !important;
+      padding: 10px 18px 50px !important;
+    }
+    .dashboard.no-map .slot-b-card #btn-radio-toggle.radio-play-btn {
+      height: 44px !important;
+      min-width: 84px !important;
+      width: 84px !important;
+    }
+    .dashboard.no-map .slot-b-card .radio-step-btn {
+      width: 42px !important;
+      height: 42px !important;
+    }
+
+    /* Под плеером слева (колонки 2-4): 3 квадратные плитки (Яндекс, VK, Кино) строго над первыми 3 нижними */
+    .dashboard.no-map .p2-app-tiles {
+      display: grid !important;
+      grid-column: 2 / 5 !important;
+      grid-row: 2 !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: var(--bento-gap) !important;
+      align-items: stretch !important;
+      z-index: 5 !important;
+      min-height: 0 !important;
+    }
+
+    /* Центр (колонки 5-7, 2 ряда): КАРТА строго над 4-6 нижними кнопками */
+    .dashboard.no-map > .nav-container {
+      display: block !important;
+      grid-column: 5 / 8 !important;
+      grid-row: 1 / 3 !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      z-index: 4 !important;
+    }
+
+    /* Справа (колонки 8-9, 2 ряда): Высокая карточка Погоды строго над 7-8 нижними кнопками */
+    .dashboard.no-map #weather-widget-card {
+      grid-column: 8 / 10 !important;
+      grid-row: 1 / 3 !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      z-index: 5 !important;
+      background: linear-gradient(180deg, rgba(16, 20, 32, 0.90) 0%, rgba(28, 38, 66, 0.88) 100%) !important;
+      color: #f3f5f8 !important;
+    }
+    body:not(.dark-theme) .dashboard.no-map #weather-widget-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(219, 234, 254, 0.90) 100%) !important;
+      color: #0f172a !important;
+    }
+
+    /* Низ на всю ширину (колонки 2-9): 8 квадратных кнопок (контакты скрыты) */
+    .dashboard.no-map #speed-dial-container {
+      display: none !important;
+    }
+    .dashboard.no-map .p2-radio-tiles {
+      display: grid !important;
+      grid-column: 2 / 10 !important;
+      grid-row: 3 !important;
+      grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+      gap: var(--bento-gap) !important;
+      align-items: stretch !important;
+      z-index: 5 !important;
+      min-height: 0 !important;
+    }
+
+    /* Единый квадратный размер и стиль для всех 11 плиток на 2-м экране (3 сверху + 8 снизу) */
+    .dashboard.no-map .p2-tile {
+      width: 100% !important;
+      aspect-ratio: 1 / 1 !important;
+      height: auto !important;
+      background: rgba(44, 46, 51, 0.90) !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+      border-radius: 20px !important;
+      padding: clamp(8px, 1.2svh, 14px) 6px !important;
+      gap: clamp(5px, 0.9svh, 10px) !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32) !important;
+    }
+    body:not(.dark-theme) .dashboard.no-map .p2-tile {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08) !important;
+    }
+    .dashboard.no-map .p2-tile-icon {
+      display: flex !important;
+      width: 54% !important;
+      height: auto !important;
+      aspect-ratio: 1 / 1 !important;
+      border-radius: 24% !important;
+    }
+    .dashboard.no-map .p2-tile-icon svg {
+      width: 58% !important;
+      height: 58% !important;
+    }
+    .dashboard.no-map .p2-tile.active {
+      background: var(--accent-blue) !important;
+      border-color: var(--accent-blue) !important;
+      box-shadow: 0 8px 24px rgba(26, 140, 255, 0.42) !important;
+    }
+    .dashboard.no-map .p2-tile.active .p2-tile-label {
+      color: #ffffff !important;
+    }
+    .dashboard.no-map .p2-tile-label {
+      font-size: clamp(11px, 1.35svh, 15px) !important;
+      font-weight: 700 !important;
+      white-space: nowrap !important;
+      text-align: center !important;
+      line-height: 1.15 !important;
+    }
+
+    /* Первые 6 нижних кнопок: логотип радиостанции на весь фон квадратной кнопки */
+    .dashboard.no-map .p2-radio-bg-btn {
+      position: relative !important;
+      overflow: hidden !important;
+      padding: 0 !important;
+      justify-content: flex-end !important;
+      background: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    }
+    .dashboard.no-map .p2-radio-bg-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 14, 22, 0.00) 42%, rgba(10, 14, 22, 0.84) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .dashboard.no-map .p2-radio-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .dashboard.no-map .p2-radio-bg-btn .p2-tile-label {
+      position: relative;
+      z-index: 2;
+      color: #ffffff !important;
+      width: 100%;
+      padding: 0 8px clamp(7px, 1.1svh, 12px);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.72);
+    }
+    .dashboard.no-map .p2-radio-bg-btn.active {
+      background: #ffffff !important;
+      border: 2.5px solid var(--accent-blue) !important;
+      box-shadow: 0 0 0 3px var(--aa-pill-bg), 0 10px 26px rgba(26, 140, 255, 0.45) !important;
+    }
+    .dashboard.no-map .speed-dial-grid {
+      grid-template-columns: repeat(4, 1fr) !important;
+      grid-template-rows: 1fr !important;
+      gap: 4px !important;
+    }
+    .dashboard.no-map .contact-avatar {
+      width: clamp(36px, 42cqh, 54px) !important;
+      height: clamp(36px, 42cqh, 54px) !important;
+      font-size: clamp(15px, 18cqh, 22px) !important;
+    }
+    .dashboard.no-map .contact-name {
+      font-size: clamp(10px, 10cqh, 12px) !important;
+    }
+
+    /* Стили глянцевых квадратных плиток */
+    .p2-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 22px;
+      padding: 8px 6px;
+      cursor: pointer;
+      color: var(--text-main);
+      font-family: inherit;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .p2-tile:active { transform: scale(0.95); }
+    .p2-tile.active {
+      border: 2px solid var(--accent-blue) !important;
+      box-shadow: 0 0 0 3px var(--aa-pill-bg), var(--shadow-card) !important;
+    }
+    .p2-tile-icon {
+      width: clamp(46px, 6.8svh, 68px);
+      height: clamp(46px, 6.8svh, 68px);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: clamp(18px, 2svh, 24px);
+      font-weight: 800;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.25), 0 8px 18px rgba(0, 0, 0, 0.26);
+    }
+    .p2-tile-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+      background: rgba(255, 255, 255, 0.94);
+    }
+    .p2-tile-label {
+      font-size: clamp(11px, 1.25svh, 14px);
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      line-height: 1.15;
+    }
+
+    .p2-grad-purple { background: linear-gradient(145deg, #c084fc 0%, #7c3aed 100%); }
+    .p2-grad-blue   { background: linear-gradient(145deg, #60a5fa 0%, #2563eb 100%); }
+    .p2-grad-green  { background: linear-gradient(145deg, #6ee7b7 0%, #059669 100%); }
+    .p2-grad-pink   { background: linear-gradient(145deg, #f472b6 0%, #db2777 100%); }
+    .p2-grad-orange { background: linear-gradient(145deg, #fbbf24 0%, #ea580c 100%); }
+    .p2-grad-cyan   { background: linear-gradient(145deg, #22d3ee 0%, #0284c7 100%); }
+    .p2-grad-indigo { background: linear-gradient(145deg, #a5b4fc 0%, #4f46e5 100%); }
+    .p2-grad-rose   { background: linear-gradient(145deg, #fda4af 0%, #e11d48 100%); }
+
+    /* Прячем точки свайпа и капсулу скорости поверх карты (на второй странице карта уже видна!) */
+    .dashboard.no-map .wp-dots,
+    .dashboard.no-map .wp-speed-pill {
+      display: none !important;
+    }
+
+    @media (min-width: 2200px) {
+      .dashboard.no-map {
+        grid-template-rows: minmax(0, 1fr) auto auto !important;
+      }
+      .dashboard.no-map .p2-tile { border-radius: 28px !important; gap: 12px !important; padding: 16px 10px !important; }
+      .dashboard.no-map .p2-tile-icon { font-size: 38px !important; }
+      .dashboard.no-map .p2-tile-label { font-size: 22px !important; }
+      .dashboard.no-map .slot-b-card #btn-radio-toggle.radio-play-btn { height: 60px !important; min-width: 118px !important; width: 118px !important; }
+      .dashboard.no-map .slot-b-card .radio-step-btn { width: 56px !important; height: 56px !important; }
+      .dashboard.no-map .contact-avatar {
+        width: clamp(50px, 44cqh, 72px) !important;
+        height: clamp(50px, 44cqh, 72px) !important;
+        font-size: clamp(22px, 20cqh, 30px) !important;
+      }
+      .dashboard.no-map .contact-name { font-size: 15px !important; }
+    }
+
+    @media (orientation: portrait) {
+      .dashboard.no-map {
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: auto auto minmax(300px, 40vh) auto auto !important;
+      }
+      .dashboard.no-map .slot-b-card { grid-column: 1 / -1 !important; grid-row: 1 !important; min-height: 200px !important; }
+      .dashboard.no-map .p2-app-tiles { grid-column: 1 / -1 !important; grid-row: 2 !important; }
+      .dashboard.no-map > .nav-container { grid-column: 1 / -1 !important; grid-row: 3 !important; }
+      .dashboard.no-map .p2-radio-tiles { grid-column: 1 / -1 !important; grid-row: 4 !important; grid-template-columns: repeat(3, 1fr) !important; }
+      .dashboard.no-map #weather-widget-card { grid-column: 1 / -1 !important; grid-row: 5 !important; }
+    }
   </style>
 </head>
 <body>
@@ -3026,6 +3347,59 @@
       <button type="button" class="wp-dot" data-wp="1" title="Обои 2"></button>
       <button type="button" class="wp-dot" data-wp="2" title="Обои 3"></button>
     </div>
+  </div>
+
+  <div class="p2-app-tiles" id="p2-app-tiles">
+    <button type="button" class="p2-tile p2-app-tile" id="p2-tile-ym" title="Яндекс Музыка">
+      <div class="p2-tile-icon p2-grad-purple">
+        <img src="./yandex music.png" alt="Яндекс Музыка" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <span style="display:none;">♪</span>
+      </div>
+      <span class="p2-tile-label">Яндекс</span>
+    </button>
+    <button type="button" class="p2-tile p2-app-tile" id="p2-tile-s2" title="Сайт 1">
+      <div class="p2-tile-icon p2-grad-blue"><span id="p2-tile-s2-ico">VK</span></div>
+      <span class="p2-tile-label" id="p2-tile-s2-lbl">VK Видео</span>
+    </button>
+    <button type="button" class="p2-tile p2-app-tile" id="p2-tile-s3" title="Сайт 2">
+      <div class="p2-tile-icon p2-grad-green"><span id="p2-tile-s3-ico">КП</span></div>
+      <span class="p2-tile-label" id="p2-tile-s3-lbl">Кинопоиск</span>
+    </button>
+  </div>
+
+  <div class="p2-radio-tiles" id="p2-radio-tiles">
+    <button type="button" class="p2-tile p2-radio-bg-btn" data-station-idx="0" title="Новое Радио">
+      <img class="p2-radio-bg-img" src="./novoe.jpg" alt="Новое Радио">
+      <span class="p2-tile-label">Новое Радио</span>
+    </button>
+    <button type="button" class="p2-tile p2-radio-bg-btn" data-station-idx="1" title="Европа +">
+      <img class="p2-radio-bg-img" src="./europaplus.png" alt="Европа +">
+      <span class="p2-tile-label">Европа +</span>
+    </button>
+    <button type="button" class="p2-tile p2-radio-bg-btn" data-station-idx="2" title="Ретро FM">
+      <img class="p2-radio-bg-img" src="./retrofm.png" alt="Ретро FM">
+      <span class="p2-tile-label">Ретро FM</span>
+    </button>
+    <button type="button" class="p2-tile p2-radio-bg-btn" data-station-idx="3" title="Дорожное">
+      <img class="p2-radio-bg-img" src="./dorognoe.png" alt="Дорожное">
+      <span class="p2-tile-label">Дорожное</span>
+    </button>
+    <button type="button" class="p2-tile p2-radio-bg-btn" data-station-idx="4" title="Радио 7">
+      <img class="p2-radio-bg-img" src="./radio7.png" alt="Радио 7">
+      <span class="p2-tile-label">Радио 7</span>
+    </button>
+    <button type="button" class="p2-tile p2-radio-bg-btn" data-station-idx="5" title="Радио Маяк">
+      <img class="p2-radio-bg-img" src="./mayak.png" alt="Радио Маяк">
+      <span class="p2-tile-label">Радио Маяк</span>
+    </button>
+    <button type="button" class="p2-tile p2-dock-btn" data-trigger="btn-dialer">
+      <div class="p2-tile-icon p2-grad-green"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+      <span class="p2-tile-label">Телефон</span>
+    </button>
+    <button type="button" class="p2-tile p2-dock-btn" data-trigger="btn-settings">
+      <div class="p2-tile-icon p2-grad-pink"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+      <span class="p2-tile-label">Настройки</span>
+    </button>
   </div>
 
   <section class="middle-col">
@@ -5901,7 +6275,7 @@
       localStorage.setItem('pwa_no_map', noMapMode ? '1' : '0');
       dashboardEl.classList.toggle('no-map', noMapMode);
       if (btnToggleMap) btnToggleMap.classList.toggle('active', noMapMode);
-      if (!noMapMode && map) setTimeout(function() { map.invalidateSize({ animate: false }); syncRouteLayer(); }, 180);
+      if (map) setTimeout(function() { map.invalidateSize({ animate: false }); syncRouteLayer(); }, 180);
     }
     if (btnToggleMap) {
       btnToggleMap.onclick = function() {
@@ -6461,6 +6835,125 @@
         e.stopPropagation();
         if (srcBadge) srcBadge.click();
       };
+    })();
+  
+    /* === ПЛИТКИ ВТОРОЙ СТРАНИЦЫ (ЯНДЕКС/VK/КИНО + 6 ЦВЕТНЫХ РАДИО) === */
+    (function() {
+      const GRADS = ['p2-grad-pink', 'p2-grad-blue', 'p2-grad-orange', 'p2-grad-green', 'p2-grad-indigo', 'p2-grad-rose', 'p2-grad-cyan', 'p2-grad-purple'];
+      const radioBox = document.getElementById('p2-radio-tiles');
+      const tileYm = document.getElementById('p2-tile-ym');
+      const tileS2 = document.getElementById('p2-tile-s2');
+      const tileS3 = document.getElementById('p2-tile-s3');
+      const s2Lbl = document.getElementById('p2-tile-s2-lbl');
+      const s3Lbl = document.getElementById('p2-tile-s3-lbl');
+      const s2Ico = document.getElementById('p2-tile-s2-ico');
+      const s3Ico = document.getElementById('p2-tile-s3-ico');
+
+      if (tileYm) tileYm.onclick = function() { const b = document.getElementById('btn-ymusic'); if (b) b.click(); };
+      if (tileS2) tileS2.onclick = function() { const b = document.getElementById('btn-media-slot2'); if (b) b.click(); };
+      if (tileS3) tileS3.onclick = function() { const b = document.getElementById('btn-media-slot3'); if (b) b.click(); };
+
+      function shortCode(name) {
+        const words = (name || '').trim().split(/\s+/).filter(Boolean);
+        if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+        return (words[0] || 'FM').slice(0, 2).toUpperCase();
+      }
+
+      function syncAppTiles() {
+        const b2 = document.getElementById('btn-media-slot2');
+        const b3 = document.getElementById('btn-media-slot3');
+        if (b2 && s2Lbl && s2Ico) {
+          const t = (b2.textContent || 'VK Видео').trim();
+          s2Lbl.textContent = t;
+          s2Ico.textContent = shortCode(t);
+        }
+        if (b3 && s3Lbl && s3Ico) {
+          const t = (b3.textContent || 'Кинопоиск').trim();
+          s3Lbl.textContent = t;
+          s3Ico.textContent = shortCode(t);
+        }
+      }
+
+      function renderP2RadioTiles() {
+        if (!radioBox || typeof RADIO_STATIONS === 'undefined') return;
+        radioBox.innerHTML = '';
+        RADIO_STATIONS.forEach(function(st, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'p2-tile' + (typeof activeStationIdx !== 'undefined' && idx === activeStationIdx ? ' active' : '');
+
+          const ico = document.createElement('div');
+          ico.className = 'p2-tile-icon ' + GRADS[idx % GRADS.length];
+          if (st.logo) {
+            const img = document.createElement('img');
+            img.src = st.logo;
+            img.alt = st.name || '';
+            img.onerror = function() {
+              ico.textContent = st.short || shortCode(st.name);
+            };
+            ico.appendChild(img);
+          } else {
+            ico.textContent = st.short || shortCode(st.name);
+          }
+
+          const lbl = document.createElement('span');
+          lbl.className = 'p2-tile-label';
+          lbl.textContent = st.name || ('Радио ' + (idx + 1));
+
+          btn.appendChild(ico);
+          btn.appendChild(lbl);
+          btn.onclick = function() {
+            if (typeof playStation === 'function') playStation(idx);
+          };
+          radioBox.appendChild(btn);
+        });
+      }
+
+      syncAppTiles();
+      function syncP2RadioBgButtons() {
+        document.querySelectorAll('.p2-radio-bg-btn').forEach(function(btn) {
+          const idx = parseInt(btn.dataset.stationIdx, 10);
+          if (typeof RADIO_STATIONS !== 'undefined' && RADIO_STATIONS[idx]) {
+            const st = RADIO_STATIONS[idx];
+            const lbl = btn.querySelector('.p2-tile-label');
+            const img = btn.querySelector('.p2-radio-bg-img');
+            if (lbl && st.name) lbl.textContent = st.name;
+            if (img && st.logo && img.getAttribute('src') !== st.logo) img.src = st.logo;
+            btn.title = st.name || '';
+          }
+          btn.classList.toggle('active', typeof activeStationIdx !== 'undefined' && idx === activeStationIdx);
+        });
+      }
+      document.querySelectorAll('.p2-radio-bg-btn').forEach(function(btn) {
+        btn.onclick = function() {
+          const idx = parseInt(btn.dataset.stationIdx, 10);
+          if (typeof playStation === 'function' && !isNaN(idx)) {
+            playStation(idx);
+            syncP2RadioBgButtons();
+          }
+        };
+      });
+      syncP2RadioBgButtons();
+      const stationGridEl = document.querySelector('.radio-stations-grid');
+      if (stationGridEl) {
+        const stObs = new MutationObserver(syncP2RadioBgButtons);
+        stObs.observe(stationGridEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+      }
+      document.querySelectorAll('.p2-dock-btn').forEach(function(btn) {
+        btn.onclick = function() {
+          const targetId = btn.dataset.trigger;
+          const el = targetId ? document.getElementById(targetId) : null;
+          if (el) el.click();
+        };
+      });
+
+      // Автосинхронизация при переключении/редактировании станций и ярлыков
+      const srcRadioGrid = document.getElementById('radio-stations');
+
+      const b2 = document.getElementById('btn-media-slot2');
+      const b3 = document.getElementById('btn-media-slot3');
+      if (b2) new MutationObserver(syncAppTiles).observe(b2, { childList: true, characterData: true, subtree: true });
+      if (b3) new MutationObserver(syncAppTiles).observe(b3, { childList: true, characterData: true, subtree: true });
     })();
   </script>
 </body>
