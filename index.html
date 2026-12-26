@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -1966,273 +1967,215 @@
       to { transform: translateX(0); }
     }
 
-    /* === ANDROID AUTO COOLWALK FULL-SCREEN MAP BACKGROUND === */
+    /* === AUTOMOTIVE DARK-GLASS BENTO COCKPIT REDESIGN === */
     :root {
-      --bg-app: #e4e9f2;
-      --bg-sidebar: rgba(255, 255, 255, 0.90);
-      --bg-card: rgba(255, 255, 255, 0.92);
-      --bg-modal: #ffffff;
+      --bg-app: #e7ecf3;
+      --bg-app-grad: linear-gradient(155deg, #f3f6fa 0%, #dfe6f0 55%, #d5dde9 100%);
+      --bg-sidebar: rgba(255, 255, 255, 0.86);
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --bg-modal: rgba(255, 255, 255, 0.96);
       --border-card: rgba(15, 23, 42, 0.10);
-      --text-main: #111827;
+      --text-main: #0f172a;
       --text-muted: #526071;
-      --accent-blue: #1a73e8;
-      --accent-blue-dark: #1557b0;
-      --aa-cyan: #0891b2;
+      --accent-blue: #1a8cff;
+      --accent-blue-dark: #0f6fd6;
+      --aa-cyan: #1a8cff;
       --aa-cyan-ink: #ffffff;
-      --aa-nav-green: #007a4d;
+      --aa-nav-green: #0f6fd6;
       --aa-eta-green: #059669;
-      --aa-pill-bg: #e0f2fe;
-      --aa-media-bg: linear-gradient(155deg, rgba(224, 242, 254, 0.95) 0%, rgba(240, 249, 255, 0.95) 60%, rgba(255, 255, 255, 0.95) 100%);
-      --aa-float-bg: rgba(255, 255, 255, 0.93);
-      --shadow-card: 0 8px 28px rgba(15, 23, 42, 0.16);
+      --aa-pill-bg: rgba(26, 140, 255, 0.14);
+      --aa-float-bg: rgba(255, 255, 255, 0.90);
+      --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.12);
       --input-bg: #eef2f7;
-      --aa-rail-w: 76px;
-      --aa-right-w: clamp(340px, 30vw, 440px);
-      --aa-gap: 12px;
+      --dock-h: 74px;
+      --bento-gap: 14px;
+      --aa-rail-w: 0px;
+      --aa-right-w: 0px;
+      --aa-gap: 14px;
     }
 
     body.dark-theme {
-      --bg-app: #000000;
-      --bg-sidebar: rgba(8, 10, 14, 0.88);
-      --bg-card: rgba(14, 17, 22, 0.88);
-      --bg-modal: #0e1015;
-      --border-card: rgba(255, 255, 255, 0.10);
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --accent-blue: #8ab4f8;
-      --accent-blue-dark: #1a73e8;
-      --aa-cyan: #22e5f5;
-      --aa-cyan-ink: #041317;
-      --aa-nav-green: #007a4d;
-      --aa-eta-green: #4ade80;
-      --aa-pill-bg: rgba(34, 229, 245, 0.18);
-      --aa-media-bg: linear-gradient(155deg, rgba(22, 58, 73, 0.92) 0%, rgba(13, 34, 44, 0.92) 58%, rgba(9, 18, 23, 0.94) 100%);
-      --aa-float-bg: rgba(10, 12, 16, 0.90);
-      --shadow-card: 0 12px 34px rgba(0, 0, 0, 0.62);
-      --input-bg: #1c1f26;
+      --bg-app: #0a0d14;
+      --bg-app-grad: radial-gradient(ellipse at 12% -5%, rgba(145, 134, 108, 0.34) 0%, rgba(19, 25, 36, 0.94) 44%, #090c12 100%);
+      --bg-sidebar: rgba(14, 18, 26, 0.82);
+      --bg-card: rgba(20, 26, 36, 0.76);
+      --bg-modal: rgba(16, 20, 29, 0.95);
+      --border-card: rgba(255, 255, 255, 0.11);
+      --text-main: #f3f5f8;
+      --text-muted: #9aa4b2;
+      --accent-blue: #1a8cff;
+      --accent-blue-dark: #0f6fd6;
+      --aa-cyan: #1a8cff;
+      --aa-cyan-ink: #ffffff;
+      --aa-nav-green: #14539a;
+      --aa-eta-green: #38bdf8;
+      --aa-pill-bg: rgba(26, 140, 255, 0.22);
+      --aa-float-bg: rgba(14, 18, 26, 0.86);
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.50);
+      --input-bg: #1a212e;
     }
 
     body {
-      background: var(--bg-app) !important;
+      background: var(--bg-app-grad) !important;
       overflow: hidden !important;
     }
 
-    /* Каркас: карта на ВЕСЬ ЭКРАН как живой фон, а все панели парят поверх неё */
+    /* 3-колоночная Bento-сетка над нижней горизонтальной панелью (как на концепте) */
     .dashboard {
-      display: block !important;
-      position: relative !important;
-      width: 100vw !important;
-      height: 100svh !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      background: var(--bg-app) !important;
-      overflow: hidden !important;
-    }
-
-    /* Полноэкранная карта-фон */
-    .dashboard > .nav-container {
-      position: fixed !important;
-      inset: 0 !important;
-      width: 100vw !important;
-      height: 100svh !important;
-      border-radius: 0 !important;
-      border: none !important;
-      box-shadow: none !important;
-      z-index: 1 !important;
-    }
-
-    /* Левый плавающий OLED-док */
-    .dashboard > .sidebar {
-      position: fixed !important;
-      left: var(--aa-gap) !important;
-      top: var(--aa-gap) !important;
-      bottom: var(--aa-gap) !important;
-      width: var(--aa-rail-w) !important;
-      z-index: 1200 !important;
-      background: var(--bg-sidebar) !important;
-      border: 1px solid var(--border-card) !important;
-      border-radius: 36px !important;
-      box-shadow: var(--shadow-card) !important;
-      backdrop-filter: blur(18px) !important;
-      -webkit-backdrop-filter: blur(18px) !important;
-      padding: 12px 6px !important;
-      gap: 8px !important;
-      align-items: center !important;
-      justify-content: flex-start !important;
-      overflow-y: auto !important;
-    }
-
-    .nav-btn {
-      width: 56px !important;
-      height: 56px !important;
-      min-height: 56px !important;
-      border-radius: 99px !important;
-      background: rgba(15, 23, 42, 0.055) !important;
-      border: 1px solid rgba(15, 23, 42, 0.11) !important;
-      color: var(--text-main) !important;
-      flex-shrink: 0 !important;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
-      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease !important;
-    }
-    body.dark-theme .nav-btn {
-      background: rgba(255, 255, 255, 0.08) !important;
-      border: 1px solid rgba(255, 255, 255, 0.12) !important;
-      color: #e5e7eb !important;
-      box-shadow: none !important;
-    }
-    .nav-btn.active {
-      background: var(--aa-pill-bg) !important;
-      border: 1.5px solid var(--aa-cyan) !important;
-      color: var(--aa-cyan) !important;
-      box-shadow: none !important;
-    }
-    .nav-btn:active {
-      transform: scale(0.92) !important;
-    }
-
-    /* Правая стопка парящих карточек поверх карты */
-    .dashboard > .middle-col {
-      position: fixed !important;
-      right: var(--aa-gap) !important;
-      top: var(--aa-gap) !important;
-      bottom: var(--aa-gap) !important;
-      width: var(--aa-right-w) !important;
-      height: auto !important;
       display: grid !important;
-      grid-template-rows: 21% minmax(0, 1fr) 17% !important;
-      gap: var(--aa-gap) !important;
-      z-index: 650 !important;
-      pointer-events: none !important;
-    }
-    .dashboard > .middle-col .widget-card {
-      pointer-events: auto !important;
-      backdrop-filter: blur(20px) !important;
-      -webkit-backdrop-filter: blur(20px) !important;
-    }
-
-    /* Режим без карты */
-    .dashboard.no-map > .middle-col {
-      left: calc(var(--aa-rail-w) + var(--aa-gap) * 2) !important;
-      right: var(--aa-gap) !important;
-      width: auto !important;
+      grid-template-columns: minmax(220px, 0.88fr) minmax(0, 1.95fr) minmax(270px, 1.05fr) !important;
+      grid-template-rows: minmax(0, 0.78fr) minmax(0, 1.22fr) var(--dock-h) !important;
+      gap: var(--bento-gap) !important;
+      padding: var(--bento-gap) !important;
+      width: 100vw !important;
+      height: 100svh !important;
+      background: transparent !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
     }
 
+    /* Разворачиваем обёртки, чтобы все 5 карточек встали прямо в Bento-сетку */
+    .dashboard > .middle-col,
+    .dashboard > .middle-col > .top-widgets {
+      display: contents !important;
+    }
+
+    .dashboard #clock-widget-card {
+      grid-column: 1 !important;
+      grid-row: 1 !important;
+      height: 100% !important;
+      min-height: 0 !important;
+    }
+    .dashboard #speed-dial-container {
+      grid-column: 1 !important;
+      grid-row: 2 !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      padding: 14px !important;
+    }
+    .dashboard > .nav-container {
+      grid-column: 2 !important;
+      grid-row: 1 / 3 !important;
+      position: relative !important;
+      inset: auto !important;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 24px !important;
+      border: 1px solid var(--border-card) !important;
+      box-shadow: var(--shadow-card) !important;
+      overflow: hidden !important;
+      z-index: 2 !important;
+    }
+    .dashboard #weather-widget-card {
+      grid-column: 3 !important;
+      grid-row: 1 !important;
+      height: 100% !important;
+      min-height: 0 !important;
+    }
+    .dashboard .slot-b-card {
+      grid-column: 3 !important;
+      grid-row: 2 !important;
+      height: 100% !important;
+      min-height: 0 !important;
+    }
+
+    /* Стеклянные Bento-карточки */
     .widget-card {
       background: var(--bg-card) !important;
       border: 1px solid var(--border-card) !important;
-      border-radius: 28px !important;
+      border-radius: 24px !important;
       box-shadow: var(--shadow-card) !important;
+      backdrop-filter: blur(22px) !important;
+      -webkit-backdrop-filter: blur(22px) !important;
     }
 
-    .top-widgets {
-      display: grid !important;
-      grid-template-columns: 1fr 1.15fr !important;
+    /* Быстрые контакты 2x2 с крупными аватарами */
+    .speed-dial-grid {
+      grid-template-columns: 1fr 1fr !important;
+      grid-template-rows: 1fr 1fr !important;
       gap: 10px !important;
-      height: 100% !important;
-      min-height: 0 !important;
+    }
+    .contact-avatar {
+      width: clamp(56px, 22cqh, 92px) !important;
+      height: clamp(56px, 22cqh, 92px) !important;
+      font-size: clamp(24px, 10cqh, 38px) !important;
+    }
+    .contact-name {
+      font-size: clamp(13px, 5cqh, 17px) !important;
+      max-width: 100% !important;
     }
 
-    /* Медиа / Радио карточка (Spotify Coolwalk) */
-    .slot-b-card {
-      background: var(--aa-media-bg) !important;
-      border: 1px solid rgba(34, 229, 245, 0.22) !important;
-      height: 100% !important;
-      min-height: 0 !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-      padding: 16px !important;
-      gap: 12px !important;
-      overflow: hidden !important;
+    /* Горизонтальный нижний док-бар (как в BYD/концепте) */
+    .dashboard > .sidebar {
+      grid-column: 1 / -1 !important;
+      grid-row: 3 !important;
+      position: relative !important;
+      inset: auto !important;
+      width: 100% !important;
+      height: var(--dock-h) !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 10px !important;
+      padding: 8px 14px !important;
+      background: var(--bg-sidebar) !important;
+      border: 1px solid var(--border-card) !important;
+      border-radius: 22px !important;
+      box-shadow: var(--shadow-card) !important;
+      backdrop-filter: blur(22px) !important;
+      -webkit-backdrop-filter: blur(22px) !important;
+      z-index: 1200 !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
     }
-    body:not(.dark-theme) .slot-b-card {
-      border-color: rgba(8, 145, 178, 0.20) !important;
-    }
-    .radio-hero {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      padding: 0 !important;
-    }
-    .radio-cover {
-      border-radius: 20px !important;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
-    }
-    .radio-play-btn {
-      background: var(--aa-cyan) !important;
-      color: var(--aa-cyan-ink) !important;
-      border: none !important;
-      border-radius: 99px !important;
-      min-width: 72px !important;
-      height: 48px !important;
-      box-shadow: 0 6px 18px rgba(34, 229, 245, 0.30) !important;
-    }
-    .radio-play-btn svg {
-      fill: var(--aa-cyan-ink) !important;
-      stroke: var(--aa-cyan-ink) !important;
-    }
-    .radio-step-btn {
-      background: rgba(255, 255, 255, 0.12) !important;
-      border: none !important;
-      border-radius: 99px !important;
+    .dashboard > .sidebar::-webkit-scrollbar { display: none !important; }
+
+    .nav-btn {
+      width: auto !important;
+      min-width: 66px !important;
+      height: 54px !important;
+      min-height: 54px !important;
+      padding: 0 18px !important;
+      border-radius: 16px !important;
+      background: rgba(15, 23, 42, 0.055) !important;
+      border: 1px solid rgba(15, 23, 42, 0.10) !important;
       color: var(--text-main) !important;
+      flex-shrink: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease !important;
     }
-    body:not(.dark-theme) .radio-step-btn {
-      background: rgba(15, 23, 42, 0.08) !important;
+    body.dark-theme .nav-btn {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+      color: #dce2ec !important;
     }
-    .radio-vol-slider {
-      accent-color: var(--aa-cyan) !important;
+    .nav-btn.active {
+      background: var(--accent-blue) !important;
+      border-color: var(--accent-blue) !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 20px rgba(26, 140, 255, 0.42) !important;
     }
-    .radio-station-btn,
-    .station-btn {
-      border-radius: 99px !important;
-      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    .nav-btn.active svg {
+      stroke: #ffffff !important;
     }
-    .radio-station-btn.active,
-    .station-btn.active {
-      background: var(--aa-cyan) !important;
-      color: var(--aa-cyan-ink) !important;
-      border-color: transparent !important;
-    }
-    .ym-launch-btn {
-      border-radius: 99px !important;
-      border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    }
-    body:not(.dark-theme) .ym-launch-btn {
-      background: #ffffff !important;
-      border: 1px solid rgba(15, 23, 42, 0.12) !important;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
-    }
-    body:not(.dark-theme) .radio-station-btn:not(.active),
-    body:not(.dark-theme) .station-btn:not(.active) {
-      background: #ffffff !important;
-      border: 1px solid rgba(15, 23, 42, 0.12) !important;
-      color: #111827 !important;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07) !important;
-    }
-    body:not(.dark-theme) .radio-step-btn {
-      background: #ffffff !important;
-      border: 1px solid rgba(15, 23, 42, 0.12) !important;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07) !important;
+    .nav-btn:active {
+      transform: scale(0.94) !important;
     }
 
-    /* Компактная карточка быстрых контактов */
-    .speed-dial-card {
-      height: 100% !important;
-      min-height: 0 !important;
-      padding: 10px 14px !important;
-    }
-
-    /* Элементы управления картой — строго внутри видимой левой зоны */
+    /* Элементы поверх карты — строго внутри центральной Bento-карточки */
     #nav-box .search-box {
-      left: calc(var(--aa-rail-w) + var(--aa-gap) * 2) !important;
-      top: var(--aa-gap) !important;
-      width: min(520px, calc(100vw - var(--aa-rail-w) - var(--aa-right-w) - var(--aa-gap) * 5)) !important;
+      left: 14px !important;
+      top: 14px !important;
+      width: min(440px, calc(100% - 118px)) !important;
       max-width: none !important;
       background: var(--aa-float-bg) !important;
       border: 1px solid var(--border-card) !important;
-      border-radius: 28px !important;
-      padding: 12px 16px !important;
+      border-radius: 22px !important;
+      padding: 10px 14px !important;
       box-shadow: var(--shadow-card) !important;
       backdrop-filter: blur(18px) !important;
       -webkit-backdrop-filter: blur(18px) !important;
@@ -2243,478 +2186,133 @@
       gap: 8px !important;
     }
     .suggestions {
-      margin-top: 10px !important;
-      padding: 6px 0 2px !important;
+      margin-top: 8px !important;
+      padding: 4px 0 2px !important;
       border: none !important;
       border-top: 1px solid var(--border-card) !important;
-      border-radius: 0 !important;
-      max-height: 270px !important;
+      max-height: 240px !important;
       overflow-y: auto !important;
+      scrollbar-width: none !important;
     }
+    .suggestions::-webkit-scrollbar { display: none !important; }
     .suggestion-item {
-      padding: 12px 12px !important;
-      border-radius: 14px !important;
+      padding: 11px 10px !important;
+      border-radius: 12px !important;
       border-bottom: 1px solid var(--border-card) !important;
       line-height: 1.35 !important;
-      font-size: 15px !important;
-      transition: background 0.14s ease !important;
+      font-size: 14px !important;
     }
-    .suggestion-item:last-child {
-      border-bottom: none !important;
-    }
-    .suggestion-item:active {
-      background: var(--aa-pill-bg) !important;
-      color: var(--aa-cyan) !important;
-    }
+    .suggestion-item:last-child { border-bottom: none !important; }
 
     .maneuver-banner {
-      left: calc(var(--aa-rail-w) + var(--aa-gap) * 2) !important;
-      top: 96px !important;
-      width: min(500px, calc(100vw - var(--aa-rail-w) - var(--aa-right-w) - var(--aa-gap) * 5)) !important;
+      left: 14px !important;
+      top: 86px !important;
+      width: min(440px, calc(100% - 118px)) !important;
       max-width: none !important;
       background: var(--aa-nav-green) !important;
       color: #ffffff !important;
-      border-radius: 26px !important;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42) !important;
       border: none !important;
-      padding: 14px 18px !important;
+      padding: 12px 16px !important;
     }
     .maneuver-icon-box {
       background: rgba(255, 255, 255, 0.16) !important;
-      border-radius: 16px !important;
+      border-radius: 14px !important;
     }
 
     .left-map-controls {
-      left: calc(var(--aa-rail-w) + var(--aa-gap) * 2) !important;
-      top: 196px !important;
+      left: 14px !important;
+      top: 184px !important;
     }
-
     .right-controls {
-      right: calc(var(--aa-right-w) + var(--aa-gap) * 2) !important;
-      top: var(--aa-gap) !important;
+      right: 14px !important;
+      top: 14px !important;
     }
-
     .ctrl-btn {
       background: var(--aa-float-bg) !important;
       border: 1px solid var(--border-card) !important;
-      border-radius: 99px !important;
+      border-radius: 16px !important;
       box-shadow: var(--shadow-card) !important;
       backdrop-filter: blur(14px) !important;
       -webkit-backdrop-filter: blur(14px) !important;
     }
     .ctrl-btn.active {
-      background: var(--aa-cyan) !important;
-      color: var(--aa-cyan-ink) !important;
+      background: var(--accent-blue) !important;
+      color: #ffffff !important;
       border-color: transparent !important;
     }
     .speed-badge {
       background: var(--aa-float-bg) !important;
       border: 1px solid var(--border-card) !important;
-      border-radius: 24px !important;
+      border-radius: 20px !important;
       box-shadow: var(--shadow-card) !important;
       backdrop-filter: blur(14px) !important;
       -webkit-backdrop-filter: blur(14px) !important;
     }
 
-    /* Плавающая тёмная карточка маршрута / ETA внизу слева */
     .bottom-bar {
-      left: calc(var(--aa-rail-w) + var(--aa-gap) * 2) !important;
-      bottom: var(--aa-gap) !important;
-      right: auto !important;
+      left: 14px !important;
+      right: 14px !important;
+      bottom: 14px !important;
       width: auto !important;
-      max-width: calc(100vw - var(--aa-rail-w) - var(--aa-right-w) - var(--aa-gap) * 4) !important;
+      max-width: none !important;
       background: var(--aa-float-bg) !important;
       border: 1px solid var(--border-card) !important;
-      border-radius: 26px !important;
-      padding: 12px 16px !important;
-      gap: 14px !important;
+      border-radius: 20px !important;
+      padding: 10px 14px !important;
+      gap: 10px !important;
       box-shadow: var(--shadow-card) !important;
       backdrop-filter: blur(18px) !important;
       -webkit-backdrop-filter: blur(18px) !important;
       flex-wrap: wrap !important;
     }
-    #stat-eta, #stat-time {
-      color: var(--aa-eta-green) !important;
-    }
+    #stat-eta, #stat-time { color: var(--aa-eta-green) !important; }
     .bottom-bar .btn {
-      border-radius: 99px !important;
-      padding: 10px 18px !important;
+      border-radius: 14px !important;
+      padding: 9px 16px !important;
       font-weight: 700 !important;
     }
     .btn-go {
-      background: var(--aa-cyan) !important;
-      color: var(--aa-cyan-ink) !important;
+      background: var(--accent-blue) !important;
+      color: #ffffff !important;
     }
     .btn-reset {
-      background: rgba(255, 255, 255, 0.12) !important;
+      background: rgba(255, 255, 255, 0.10) !important;
       color: var(--text-main) !important;
     }
     body:not(.dark-theme) .btn-reset {
       background: rgba(15, 23, 42, 0.08) !important;
     }
 
-    /* Выезжающие панели прямо ИЗ-ПОД левого главного меню (как на эскизе) */
-    .dialer-overlay,
-    .modal-overlay {
-      background: rgba(0, 0, 0, 0.28) !important;
-      backdrop-filter: blur(2px) !important;
-      -webkit-backdrop-filter: blur(2px) !important;
-      z-index: 1100 !important;
-    }
-    #rem-alert-overlay {
-      z-index: 1500 !important;
-    }
-    .dialer-drawer,
-    .modal-card,
-    .modal-card.wide {
-      margin-left: calc(var(--aa-rail-w) + var(--aa-gap) - 38px) !important;
-      margin-top: var(--aa-gap) !important;
-      margin-bottom: var(--aa-gap) !important;
-      height: calc(100svh - var(--aa-gap) * 2) !important;
-      width: min(680px, calc(100vw - var(--aa-rail-w) - var(--aa-gap) * 3)) !important;
-      padding: 20px 24px 20px 58px !important;
-      background: var(--bg-modal) !important;
-      border-radius: 36px 30px 30px 36px !important;
-      border: 1px solid var(--border-card) !important;
-      box-shadow: 18px 0 44px rgba(0, 0, 0, 0.34) !important;
-      animation: drawerSlideOutUnderDock 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
-      scrollbar-width: none !important;
-      -ms-overflow-style: none !important;
-    }
-    .dialer-drawer::-webkit-scrollbar,
-    .modal-card::-webkit-scrollbar,
-    .modal-card.wide::-webkit-scrollbar,
-    .dialer-contacts-list::-webkit-scrollbar,
-    .suggestions::-webkit-scrollbar,
-    .dashboard > .sidebar::-webkit-scrollbar {
-      display: none !important;
-      width: 0 !important;
-      height: 0 !important;
-    }
-    .dialer-contacts-list,
-    .suggestions,
-    .dashboard > .sidebar {
-      scrollbar-width: none !important;
-      -ms-overflow-style: none !important;
-    }
-    @keyframes drawerSlideOutUnderDock {
-      from { transform: translateX(-100%); opacity: 0.7; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-    .dialer-tabs,
-    .modal-tabs,
-    .weather-tabs {
-      border-radius: 99px !important;
-      padding: 4px !important;
-      background: var(--input-bg) !important;
-    }
-    .d-tab-btn,
-    .m-tab-btn,
-    .w-tab-btn {
-      border-radius: 99px !important;
-    }
-    .d-tab-btn.active,
-    .m-tab-btn.active,
-    .w-tab-btn.active {
-      background: var(--aa-pill-bg) !important;
-      color: var(--aa-cyan) !important;
-    }
-    .dial-key {
-      border-radius: 99px !important;
-      border: none !important;
-    }
-    .dialer-call-btn {
-      border-radius: 99px !important;
-      background: #16a34a !important;
-    }
-    .dialer-call-btn:active { transform: scale(0.96); }
-    .modal-input, .sys-select, textarea.modal-input {
-      background: #ffffff !important;
-      border: 1.5px solid rgba(15, 23, 42, 0.16) !important;
-      border-radius: 16px !important;
-      color: var(--text-main) !important;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
-      outline: none !important;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
-    }
-    body.dark-theme .modal-input,
-    body.dark-theme .sys-select,
-    body.dark-theme textarea.modal-input {
-      background: #1f242d !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35) !important;
-    }
-    .modal-input:focus,
-    .sys-select:focus,
-    textarea.modal-input:focus {
-      border-color: var(--aa-cyan) !important;
-      box-shadow: 0 0 0 3px var(--aa-pill-bg) !important;
-    }
-
-    /* Заставка OLED чёрный */
-    .ss-speed-box,
-    .ss-maneuver-box,
-    .ss-radio-bar {
-      background: #0d1015 !important;
-      border: 1px solid rgba(255, 255, 255, 0.08) !important;
-      border-radius: 28px !important;
-    }
-    .ss-radio-bar {
-      border-radius: 99px !important;
-      padding: 16px 32px !important;
-      gap: 28px !important;
-      bottom: 56px !important;
-    }
-    .ss-radio-name {
-      font-size: 30px !important;
-      max-width: 440px !important;
-      color: #f3f4f6 !important;
-    }
-    .ss-radio-btn {
-      width: 76px !important;
-      height: 76px !important;
-      font-size: 30px !important;
-      background: rgba(255, 255, 255, 0.12) !important;
-    }
-    .ss-radio-btn.play {
-      background: var(--aa-cyan) !important;
-      color: var(--aa-cyan-ink) !important;
-      box-shadow: 0 8px 24px rgba(34, 229, 245, 0.30) !important;
-    }
-    @media (min-width: 2200px) {
-      .ss-radio-bar {
-        padding: 24px 44px !important;
-        gap: 38px !important;
-        bottom: 64px !important;
-      }
-      .ss-radio-name {
-        font-size: 42px !important;
-        max-width: 640px !important;
-      }
-      .ss-radio-btn {
-        width: 104px !important;
-        height: 104px !important;
-        font-size: 40px !important;
-      }
-    }
-    .ss-maneuver-icon {
-      background: var(--aa-nav-green) !important;
-      color: #ffffff !important;
-      border-radius: 18px !important;
-    }
-    .ss-speed-val { color: var(--aa-cyan) !important; }
-
-    /* Экранная клавиатура Android Auto Coolwalk (стекло + циановый акцент) */
-    .keyboard {
-      background: var(--aa-float-bg) !important;
-      backdrop-filter: blur(22px) !important;
-      -webkit-backdrop-filter: blur(22px) !important;
-      border: 1px solid var(--border-card) !important;
-      border-radius: 30px !important;
-      padding: 14px !important;
-      gap: 9px !important;
-      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.28) !important;
-    }
-    .kb-row {
-      gap: 8px !important;
-    }
-    .kb-key {
-      border-radius: 16px !important;
-      border: 1px solid var(--border-card) !important;
-      background: var(--bg-card) !important;
-      color: var(--text-main) !important;
-      font-weight: 600 !important;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
-      transition: background 0.12s ease, transform 0.08s ease, color 0.12s ease !important;
-    }
-    body.dark-theme .kb-key {
-      background: rgba(255, 255, 255, 0.09) !important;
-      border-color: rgba(255, 255, 255, 0.06) !important;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
-    }
-    .kb-key.kb-func {
-      background: rgba(15, 23, 42, 0.08) !important;
-      color: var(--text-main) !important;
-    }
-    body.dark-theme .kb-key.kb-func {
-      background: rgba(255, 255, 255, 0.04) !important;
-      color: #d1d5db !important;
-    }
-    .keyboard.kb-num-mode {
-      width: min(460px, calc(100vw - 32px)) !important;
-      left: 50% !important;
-      right: auto !important;
-      transform: translateX(-50%) !important;
-      padding: 16px !important;
-    }
-    .keyboard.kb-num-mode .kb-key {
-      height: clamp(58px, 8svh, 92px) !important;
-      font-size: clamp(24px, 2.2vw, 36px) !important;
-    }
-    @media (min-width: 2200px) {
-      .keyboard.kb-num-mode {
-        width: 600px !important;
-      }
-    }
-    .kb-key.kb-done {
-      background: var(--aa-cyan) !important;
-      color: var(--aa-cyan-ink) !important;
-      border: none !important;
-      border-radius: 99px !important;
-      font-weight: 700 !important;
-      box-shadow: 0 6px 18px rgba(8, 145, 178, 0.28) !important;
-    }
-    .kb-key.caps-active {
-      background: var(--aa-pill-bg) !important;
-      color: var(--aa-cyan) !important;
-      border-color: var(--aa-cyan) !important;
-    }
-    .kb-key:active, .kb-key.pressed {
-      background: var(--aa-pill-bg) !important;
-      color: var(--aa-cyan) !important;
-      box-shadow: none !important;
-      transform: scale(0.95) !important;
-    }
-
-    /* Портретная ориентация (fallback) */
-    @media (orientation: portrait) {
-      body { overflow: auto !important; }
-      .dashboard {
-        display: grid !important;
-        grid-template-columns: 1fr !important;
-        grid-template-rows: auto minmax(380px, 52vh) auto !important;
-        height: auto !important;
-        min-height: 100svh !important;
-        padding: 10px !important;
-        gap: 10px !important;
-      }
-      .dashboard > .sidebar,
-      .dashboard > .nav-container,
-      .dashboard > .middle-col {
-        position: relative !important;
-        inset: auto !important;
-        width: 100% !important;
-        height: auto !important;
-      }
-      .dashboard > .sidebar { flex-direction: row !important; border-radius: 28px !important; overflow-x: auto !important; }
-      .dashboard > .nav-container { border-radius: 24px !important; }
-      #nav-box .search-box, .maneuver-banner, .left-map-controls { left: 12px !important; width: calc(100% - 92px) !important; }
-      .right-controls { right: 12px !important; }
-      .bottom-bar { left: 12px !important; right: 12px !important; max-width: none !important; }
-      .dialer-drawer, .modal-card, .modal-card.wide {
-        margin: 0 !important;
-        height: 100svh !important;
-        width: min(520px, 94vw) !important;
-        padding-left: 20px !important;
-        border-radius: 0 28px 28px 0 !important;
-      }
-    }
-
-    /* Адаптация Coolwalk Full-Screen Map под 2.5K (2560px) Deepal S05 */
-    @media (min-width: 2200px) {
-      :root {
-        --aa-rail-w: 98px;
-        --aa-right-w: clamp(540px, 27vw, 680px);
-        --aa-gap: 18px;
-      }
-      .dashboard > .sidebar {
-        border-radius: 44px !important;
-        padding: 18px 8px !important;
-        gap: 12px !important;
-      }
-      .nav-btn {
-        width: 72px !important;
-        height: 72px !important;
-        min-height: 72px !important;
-      }
-      .dashboard > .middle-col {
-        grid-template-rows: 20% minmax(0, 1fr) 16% !important;
-      }
-      .top-widgets {
-        gap: 14px !important;
-      }
-      .slot-b-card {
-        padding: 24px !important;
-        gap: 16px !important;
-      }
-      .radio-play-btn {
-        min-width: 98px !important;
-        height: 64px !important;
-      }
-      #nav-box .search-box {
-        padding: 16px 22px !important;
-        width: min(680px, calc(100vw - var(--aa-rail-w) - var(--aa-right-w) - var(--aa-gap) * 5)) !important;
-      }
-      .suggestions { max-height: 360px !important; }
-      .suggestion-item { padding: 16px 14px !important; font-size: 19px !important; }
-      .maneuver-banner {
-        top: 124px !important;
-        padding: 18px 24px !important;
-        border-radius: 30px !important;
-        width: min(680px, calc(100vw - var(--aa-rail-w) - var(--aa-right-w) - var(--aa-gap) * 5)) !important;
-      }
-      .left-map-controls {
-        top: 242px !important;
-      }
-      .bottom-bar {
-        padding: 16px 22px !important;
-        border-radius: 30px !important;
-      }
-      .bottom-bar .btn {
-        padding: 14px 24px !important;
-        font-size: 19px !important;
-      }
-      .dialer-drawer,
-      .modal-card,
-      .modal-card.wide {
-        width: min(980px, calc(100vw - var(--aa-rail-w) - var(--aa-gap) * 3)) !important;
-        padding: 28px 28px 28px 68px !important;
-        border-radius: 44px 36px 36px 44px !important;
-      }
-
-    }
-  
-    /* === COOLWALK MEDIA CARD: СТАНЦИИ ВВЕРХУ, ЛОГОТИП НА ФОНЕ, PLAY/PREV/NEXT ВНИЗУ === */
+    /* === МЕДИА / РАДИО BENTO-КАРТОЧКА (ЯРЛЫКИ, СТАНЦИИ, ЛОГОТИП НА ВСЮ ШИРИНУ, РОВНЫЕ ОТСТУПЫ) === */
     .slot-b-card {
       position: relative !important;
       overflow: hidden !important;
       display: flex !important;
       flex-direction: column !important;
       justify-content: flex-start !important;
+      padding: 14px !important;
       gap: 10px !important;
     }
-    .slot-b-card::after {
-      display: none !important;
-    }
-    .slot-b-card > .radio-hero::after {
-      content: '' !important;
-      position: absolute !important;
-      inset: 0 !important;
-      z-index: 1 !important;
-      pointer-events: none !important;
-      background: linear-gradient(180deg, rgba(240, 249, 255, 0.85) 0%, rgba(240, 249, 255, 0.12) 18%, rgba(224, 242, 254, 0.35) 58%, rgba(224, 242, 254, 0.90) 100%) !important;
-    }
-    body.dark-theme .slot-b-card > .radio-hero::after {
-      background: linear-gradient(180deg, rgba(13, 34, 44, 0.88) 0%, rgba(10, 28, 36, 0.18) 18%, rgba(10, 28, 36, 0.46) 58%, rgba(6, 15, 20, 0.92) 100%) !important;
-    }
-
+    .slot-b-card::after { display: none !important; }
     .slot-b-card > .media-top-row {
       order: 1 !important;
       position: relative !important;
       z-index: 2 !important;
       flex-shrink: 0 !important;
-      padding-bottom: 12px !important;
+      padding-bottom: 10px !important;
       margin-bottom: 2px !important;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.12) !important;
-    }
-    body.dark-theme .slot-b-card > .media-top-row {
-      border-bottom-color: rgba(255, 255, 255, 0.14) !important;
+      border-bottom: 1px solid var(--border-card) !important;
     }
     .slot-b-card .ym-launch-btn {
-      border-radius: 16px !important;
+      border-radius: 14px !important;
+      border: 1px solid var(--border-card) !important;
     }
-    .slot-b-card > .radio-stations-grid {
-      padding-top: 2px !important;
+    body:not(.dark-theme) .ym-launch-btn {
+      background: #ffffff !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
     }
     .slot-b-card > .radio-stations-grid {
       order: 2 !important;
@@ -2722,6 +2320,23 @@
       z-index: 2 !important;
       flex-shrink: 0 !important;
     }
+    .radio-station-btn, .station-btn {
+      border-radius: 99px !important;
+      border: 1px solid var(--border-card) !important;
+    }
+    body:not(.dark-theme) .radio-station-btn:not(.active),
+    body:not(.dark-theme) .station-btn:not(.active) {
+      background: #ffffff !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      color: #0f172a !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+    }
+    .radio-station-btn.active, .station-btn.active {
+      background: var(--accent-blue) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+    }
+
     .slot-b-card > .radio-hero {
       order: 3 !important;
       position: relative !important;
@@ -2730,44 +2345,38 @@
       display: flex !important;
       flex-direction: column !important;
       justify-content: flex-end !important;
-      align-items: stretch !important;
-      gap: 0 !important;
       min-height: 0 !important;
       background: transparent !important;
       border: none !important;
       border-radius: 0 !important;
       box-shadow: none !important;
-      margin: 0 -16px -16px -16px !important;
-      width: calc(100% + 32px) !important;
-      padding: 14px 16px 16px 16px !important;
+      margin: 0 -14px -14px -14px !important;
+      width: calc(100% + 28px) !important;
+      padding: 0 !important;
     }
-    body.dark-theme .slot-b-card > .radio-hero {
-      background: transparent !important;
-      border: none !important;
+    .slot-b-card > .radio-hero::after {
+      content: '' !important;
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: 1 !important;
+      pointer-events: none !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.14) 22%, rgba(255, 255, 255, 0.42) 60%, rgba(255, 255, 255, 0.90) 100%) !important;
     }
-    @media (min-width: 2200px) {
-      .slot-b-card > .radio-hero {
-        margin: 0 -24px -24px -24px !important;
-        width: calc(100% + 48px) !important;
-        padding: 18px 24px 24px 24px !important;
-      }
+    body.dark-theme .slot-b-card > .radio-hero::after {
+      background: linear-gradient(180deg, rgba(20, 26, 36, 0.78) 0%, rgba(20, 26, 36, 0.16) 22%, rgba(16, 21, 30, 0.48) 60%, rgba(11, 15, 22, 0.92) 100%) !important;
     }
-
-    /* Логотип станции как полноразмерный фон карточки */
     .slot-b-card .radio-cover {
       position: absolute !important;
       inset: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      min-width: 0 !important;
-      min-height: 0 !important;
       max-width: none !important;
       max-height: none !important;
       border-radius: 0 !important;
       border: none !important;
       box-shadow: none !important;
       z-index: 0 !important;
-      opacity: 0.55 !important;
+      opacity: 0.56 !important;
       pointer-events: none !important;
       display: flex !important;
       align-items: center !important;
@@ -2779,19 +2388,17 @@
       width: 100% !important;
       height: 100% !important;
       object-fit: contain !important;
-      object-position: center 32% !important;
-      padding: 10px 16px 42px !important;
-      filter: saturate(1.08) !important;
+      object-position: center 30% !important;
+      padding: 8px 14px 44px !important;
+      filter: saturate(1.1) !important;
       transform: none !important;
     }
     .slot-b-card .radio-cover > span {
-      font-size: clamp(64px, 16cqh, 130px) !important;
+      font-size: clamp(54px, 14cqh, 110px) !important;
       font-weight: 800 !important;
       opacity: 0.25 !important;
     }
-    .slot-b-card .radio-cover > .radio-cover-sub {
-      display: none !important;
-    }
+    .slot-b-card .radio-cover > .radio-cover-sub { display: none !important; }
 
     .slot-b-card .radio-right-col {
       position: relative !important;
@@ -2799,15 +2406,17 @@
       display: flex !important;
       flex-direction: column !important;
       justify-content: flex-end !important;
-      gap: 12px !important;
+      gap: 10px !important;
       width: 100% !important;
       height: 100% !important;
+      box-sizing: border-box !important;
+      padding: 12px 14px 14px 14px !important;
     }
     .slot-b-card .radio-hero-info {
       margin-top: auto !important;
       display: flex !important;
       flex-direction: column !important;
-      gap: 6px !important;
+      gap: 5px !important;
       width: 100% !important;
     }
     .slot-b-card .radio-vol-row {
@@ -2822,93 +2431,193 @@
       width: 100% !important;
       max-width: none !important;
       min-width: 0 !important;
+      accent-color: var(--accent-blue) !important;
     }
-
-    /* Нижняя панель управления: крупная циановая кнопка Play/Pause слева, Prev/Next справа */
     .slot-b-card .radio-controls {
       display: flex !important;
       align-items: center !important;
       justify-content: space-between !important;
       width: 100% !important;
-      gap: 12px !important;
+      gap: 10px !important;
       margin-top: 2px !important;
     }
     .slot-b-card #btn-radio-toggle.radio-play-btn {
       order: 1 !important;
-      min-width: 112px !important;
-      width: 112px !important;
-      height: 56px !important;
-      border-radius: 18px !important;
-      background: var(--aa-cyan) !important;
-      color: var(--aa-cyan-ink) !important;
+      min-width: 96px !important;
+      width: 96px !important;
+      height: 50px !important;
+      border-radius: 16px !important;
+      background: var(--accent-blue) !important;
+      color: #ffffff !important;
       border: none !important;
-      box-shadow: 0 8px 22px rgba(34, 229, 245, 0.34) !important;
+      box-shadow: 0 8px 22px rgba(26, 140, 255, 0.36) !important;
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
       flex-shrink: 0 !important;
     }
     .slot-b-card #btn-radio-toggle.radio-play-btn svg {
-      width: 26px !important;
-      height: 26px !important;
-      fill: var(--aa-cyan-ink) !important;
-      stroke: var(--aa-cyan-ink) !important;
+      width: 24px !important;
+      height: 24px !important;
+      fill: #ffffff !important;
+      stroke: #ffffff !important;
     }
-    .slot-b-card #btn-radio-prev.radio-step-btn {
-      order: 2 !important;
-      margin-left: 0 !important;
-    }
-    .slot-b-card #btn-radio-next.radio-step-btn {
-      order: 3 !important;
-    }
+    .slot-b-card #btn-radio-prev.radio-step-btn { order: 2 !important; margin-left: 0 !important; }
+    .slot-b-card #btn-radio-next.radio-step-btn { order: 3 !important; }
     .slot-b-card .radio-step-btn {
-      width: 52px !important;
-      height: 52px !important;
+      width: 48px !important;
+      height: 48px !important;
       border-radius: 99px !important;
-      background: rgba(255, 255, 255, 0.14) !important;
-      border: none !important;
+      background: rgba(255, 255, 255, 0.12) !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
       color: var(--text-main) !important;
       box-shadow: none !important;
       flex-shrink: 0 !important;
     }
     body:not(.dark-theme) .slot-b-card .radio-step-btn {
-      background: rgba(255, 255, 255, 0.88) !important;
-      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+      background: rgba(255, 255, 255, 0.90) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
     }
-    .slot-b-card .radio-step-btn svg {
-      width: 24px !important;
-      height: 24px !important;
+
+    /* === ЛЕВЫЕ ВЫЕЗЖАЮЩИЕ ПАНЕЛИ (ПОД ЛЕВЫЙ РУЛЬ, БЕЗ СКРОЛЛБАРА, ВИДИМЫЕ ПОЛЯ) === */
+    .dialer-overlay, .modal-overlay {
+      justify-content: flex-start !important;
+      background: rgba(0, 0, 0, 0.34) !important;
+      backdrop-filter: blur(4px) !important;
+      -webkit-backdrop-filter: blur(4px) !important;
+      z-index: 1300 !important;
+    }
+    #rem-alert-overlay { z-index: 1500 !important; }
+    .dialer-drawer, .modal-card, .modal-card.wide {
+      margin: var(--bento-gap) !important;
+      margin-bottom: calc(var(--dock-h) + var(--bento-gap) * 2) !important;
+      height: calc(100svh - var(--dock-h) - var(--bento-gap) * 3) !important;
+      width: min(680px, calc(100vw - var(--bento-gap) * 2)) !important;
+      padding: 22px 24px !important;
+      background: var(--bg-modal) !important;
+      backdrop-filter: blur(26px) !important;
+      -webkit-backdrop-filter: blur(26px) !important;
+      border-radius: 26px !important;
+      border: 1px solid var(--border-card) !important;
+      box-shadow: 18px 0 48px rgba(0, 0, 0, 0.45) !important;
+      animation: drawerSlideOutLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+    @keyframes drawerSlideOutLeft {
+      from { transform: translateX(-105%); opacity: 0.7; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .dialer-drawer::-webkit-scrollbar,
+    .modal-card::-webkit-scrollbar,
+    .modal-card.wide::-webkit-scrollbar,
+    .dialer-contacts-list::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+    .dialer-contacts-list { scrollbar-width: none !important; }
+
+    .dialer-tabs, .modal-tabs, .weather-tabs {
+      border-radius: 99px !important;
+      padding: 4px !important;
+      background: var(--input-bg) !important;
+    }
+    .d-tab-btn, .m-tab-btn, .w-tab-btn { border-radius: 99px !important; }
+    .d-tab-btn.active, .m-tab-btn.active, .w-tab-btn.active {
+      background: var(--aa-pill-bg) !important;
+      color: var(--accent-blue) !important;
+    }
+    .dial-key { border-radius: 99px !important; border: none !important; }
+    .dialer-call-btn { border-radius: 99px !important; background: #16a34a !important; }
+    .dialer-call-btn:active { transform: scale(0.96); }
+
+    .modal-input, .sys-select, textarea.modal-input {
+      background: #ffffff !important;
+      border: 1.5px solid rgba(15, 23, 42, 0.16) !important;
+      border-radius: 16px !important;
+      color: var(--text-main) !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+      outline: none !important;
+    }
+    body.dark-theme .modal-input,
+    body.dark-theme .sys-select,
+    body.dark-theme textarea.modal-input {
+      background: #1d2432 !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+    }
+    .modal-input:focus, .sys-select:focus, textarea.modal-input:focus {
+      border-color: var(--accent-blue) !important;
+      box-shadow: 0 0 0 3px var(--aa-pill-bg) !important;
     }
 
-    @media (min-width: 2200px) {
-      .slot-b-card {
-        gap: 14px !important;
-      }
-      .slot-b-card .radio-right-col {
-        gap: 16px !important;
-      }
-      .slot-b-card #btn-radio-toggle.radio-play-btn {
-        min-width: 152px !important;
-        width: 152px !important;
-        height: 74px !important;
-        border-radius: 22px !important;
-      }
-      .slot-b-card #btn-radio-toggle.radio-play-btn svg {
-        width: 34px !important;
-        height: 34px !important;
-      }
-      .slot-b-card .radio-step-btn {
-        width: 70px !important;
-        height: 70px !important;
-      }
-      .slot-b-card .radio-step-btn svg {
-        width: 32px !important;
-        height: 32px !important;
-      }
+    /* === ЗАСТАВКА (OLED + УВЕЛИЧЕННЫЙ В 2 РАЗА МИНИ-ПЛЕЕР) === */
+    .ss-speed-box, .ss-maneuver-box, .ss-radio-bar {
+      background: rgba(16, 21, 30, 0.92) !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+      border-radius: 28px !important;
     }
-  
-    /* === РЕЖИМ БЕЗ КАРТЫ: ОБОИ НА ВЕСЬ ЭКРАН + 4 КАРТОЧКИ ВНИЗУ (СВАЙП 3 ОБОЕВ) === */
+    .ss-radio-bar {
+      border-radius: 99px !important;
+      padding: 16px 32px !important;
+      gap: 28px !important;
+      bottom: 56px !important;
+    }
+    .ss-radio-name { font-size: 30px !important; max-width: 440px !important; color: #f3f5f8 !important; }
+    .ss-radio-btn { width: 76px !important; height: 76px !important; font-size: 30px !important; background: rgba(255, 255, 255, 0.12) !important; }
+    .ss-radio-btn.play { background: var(--accent-blue) !important; color: #ffffff !important; box-shadow: 0 8px 24px rgba(26, 140, 255, 0.40) !important; }
+    .ss-maneuver-icon { background: var(--accent-blue) !important; color: #ffffff !important; border-radius: 18px !important; }
+    .ss-speed-val { color: var(--accent-blue) !important; }
+
+    /* === КЛАВИАТУРА (СТЕКЛО + ЦИФРОВОЙ БЛОК) === */
+    .keyboard {
+      background: var(--aa-float-bg) !important;
+      backdrop-filter: blur(22px) !important;
+      -webkit-backdrop-filter: blur(22px) !important;
+      border: 1px solid var(--border-card) !important;
+      border-radius: 26px !important;
+      padding: 14px !important;
+      gap: 9px !important;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.32) !important;
+    }
+    .kb-row { gap: 8px !important; }
+    .kb-key {
+      border-radius: 14px !important;
+      border: 1px solid var(--border-card) !important;
+      background: var(--bg-card) !important;
+      color: var(--text-main) !important;
+      font-weight: 600 !important;
+    }
+    body.dark-theme .kb-key {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.06) !important;
+    }
+    .kb-key.kb-func { background: rgba(15, 23, 42, 0.08) !important; }
+    body.dark-theme .kb-key.kb-func { background: rgba(255, 255, 255, 0.04) !important; color: #d1d5db !important; }
+    .keyboard.kb-num-mode {
+      width: min(460px, calc(100vw - 32px)) !important;
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) !important;
+      padding: 16px !important;
+    }
+    .keyboard.kb-num-mode .kb-key {
+      height: clamp(58px, 8svh, 92px) !important;
+      font-size: clamp(24px, 2.2vw, 36px) !important;
+    }
+    .kb-key.kb-done {
+      background: var(--accent-blue) !important;
+      color: #ffffff !important;
+      border: none !important;
+      border-radius: 99px !important;
+      font-weight: 700 !important;
+      box-shadow: 0 6px 18px rgba(26, 140, 255, 0.34) !important;
+    }
+    .kb-key.caps-active { background: var(--aa-pill-bg) !important; color: var(--accent-blue) !important; border-color: var(--accent-blue) !important; }
+    .kb-key:active, .kb-key.pressed { background: var(--aa-pill-bg) !important; color: var(--accent-blue) !important; transform: scale(0.95) !important; }
+
+    /* === РЕЖИМ БЕЗ КАРТЫ: 3 СВАЙПАЕМЫХ ОБОЕВ + 4 КАРТОЧКИ ВНИЗУ + КАПСУЛА СКОРОСТИ === */
     .wp-backdrop {
       display: none;
       position: fixed;
@@ -2923,261 +2632,114 @@
     }
     .wp-backdrop:active { cursor: grabbing; }
     .dashboard.no-map .wp-backdrop { display: block; }
+    .dashboard.no-map > .nav-container { display: none !important; }
+
+    .dashboard.no-map {
+      grid-template-columns: 0.9fr 1.65fr 0.9fr 1.05fr !important;
+      grid-template-rows: 1fr clamp(260px, 38svh, 340px) var(--dock-h) !important;
+    }
+    .dashboard.no-map #clock-widget-card { grid-column: 1 !important; grid-row: 2 !important; z-index: 5 !important; }
+    .dashboard.no-map .slot-b-card { grid-column: 2 !important; grid-row: 2 !important; z-index: 5 !important; padding: 12px 14px !important; gap: 8px !important; }
+    .dashboard.no-map #weather-widget-card { grid-column: 3 !important; grid-row: 2 !important; z-index: 5 !important; }
+    .dashboard.no-map #speed-dial-container { grid-column: 4 !important; grid-row: 2 !important; z-index: 5 !important; }
+    .dashboard.no-map .slot-b-card > .radio-hero { margin: 0 -14px -12px -14px !important; width: calc(100% + 28px) !important; }
+    .dashboard.no-map .slot-b-card .radio-right-col { padding: 10px 14px 12px 14px !important; }
+    .dashboard.no-map .slot-b-card .ym-launch-btn { min-height: 36px !important; height: 36px !important; padding: 4px 8px !important; }
+    .dashboard.no-map .slot-b-card .station-btn { height: 32px !important; min-height: 32px !important; font-size: 13px !important; }
+    .dashboard.no-map .slot-b-card #btn-radio-toggle.radio-play-btn { height: 46px !important; min-width: 92px !important; width: 92px !important; }
+    .dashboard.no-map .slot-b-card .radio-step-btn { width: 44px !important; height: 44px !important; }
 
     .wp-dots {
       position: fixed;
-      left: calc(var(--aa-rail-w) + var(--aa-gap) * 2);
-      right: var(--aa-gap);
-      bottom: calc(clamp(270px, 42svh, 360px) + var(--aa-gap) * 2);
+      left: 0;
+      right: 0;
+      bottom: calc(var(--dock-h) + clamp(260px, 38svh, 340px) + var(--bento-gap) * 3);
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 10px;
-      pointer-events: auto;
-      z-index: 640;
+      z-index: 6;
     }
     .wp-dot {
-      width: 10px;
-      height: 10px;
-      padding: 0;
-      border-radius: 99px;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      background: rgba(255, 255, 255, 0.35);
-      cursor: pointer;
-      transition: width 0.2s ease, background 0.2s ease;
+      width: 10px; height: 10px; padding: 0; border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.35);
+      cursor: pointer; transition: width 0.2s ease, background 0.2s ease;
     }
-    .wp-dot.active {
-      width: 28px;
-      background: #ffffff;
-      border-color: #ffffff;
-    }
+    .wp-dot.active { width: 28px; background: #ffffff; border-color: #ffffff; }
 
-    /* 4 карточки в один ряд снизу (Часы | Радио | Погода | Контакты) */
-    .dashboard.no-map > .middle-col {
-      left: calc(var(--aa-rail-w) + var(--aa-gap) * 2) !important;
-      right: var(--aa-gap) !important;
-      top: auto !important;
-      bottom: var(--aa-gap) !important;
-      width: auto !important;
-      height: clamp(270px, 42svh, 360px) !important;
-      display: grid !important;
-      grid-template-columns: 0.9fr 1.65fr 0.9fr 1.05fr !important;
-      grid-template-rows: 1fr !important;
-      gap: var(--aa-gap) !important;
-      z-index: 650 !important;
-    }
-    .dashboard.no-map .top-widgets {
-      display: contents !important;
-    }
-    .dashboard.no-map #clock-widget-card { order: 1 !important; height: 100% !important; min-height: 0 !important; }
-    .dashboard.no-map .slot-b-card { order: 2 !important; height: 100% !important; min-height: 0 !important; padding: 12px 14px !important; gap: 8px !important; }
-    .dashboard.no-map #weather-widget-card { order: 3 !important; height: 100% !important; min-height: 0 !important; }
-    .dashboard.no-map #speed-dial-container { order: 4 !important; height: 100% !important; min-height: 0 !important; }
-
-    .dashboard.no-map .speed-dial-grid {
-      grid-template-columns: 1fr 1fr !important;
-      grid-template-rows: 1fr 1fr !important;
-      gap: 8px !important;
-    }
-    .dashboard.no-map .slot-b-card > .media-top-row {
-      padding-bottom: 8px !important;
-      margin-bottom: 0 !important;
-    }
-    .dashboard.no-map .slot-b-card .ym-launch-btn {
-      min-height: 36px !important;
-      height: 36px !important;
-      padding: 4px 8px !important;
-    }
-    .dashboard.no-map .slot-b-card .station-btn {
-      height: 32px !important;
-      min-height: 32px !important;
-      font-size: 13px !important;
-    }
-    .dashboard.no-map .slot-b-card > .radio-hero {
-      margin: 0 -14px -12px -14px !important;
-      width: calc(100% + 28px) !important;
-      padding: 10px 14px 12px 14px !important;
-      border-radius: 0 !important;
-    }
-    .dashboard.no-map .slot-b-card #btn-radio-toggle.radio-play-btn {
-      height: 46px !important;
-      min-width: 92px !important;
-      width: 92px !important;
-    }
-    .dashboard.no-map .slot-b-card .radio-step-btn {
-      width: 44px !important;
-      height: 44px !important;
-    }
-
-    /* Миниатюры выбора 3 обоев в настройках */
-    .wp-picker-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .wp-slot {
-      height: 68px;
-      border-radius: 16px;
-      border: 2px solid var(--border-card);
-      background-size: cover;
-      background-position: center;
-      position: relative;
-      cursor: pointer;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-end;
-      padding: 6px;
-      transition: border-color 0.15s ease, transform 0.12s ease;
-    }
-    .wp-slot span {
-      background: rgba(0, 0, 0, 0.58);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 99px;
-    }
-    .wp-slot.active {
-      border-color: var(--aa-cyan);
-      box-shadow: 0 0 0 3px var(--aa-pill-bg);
-    }
-    .wp-slot:active { transform: scale(0.96); }
-
-    @media (min-width: 2200px) {
-      .dashboard.no-map > .middle-col {
-        height: clamp(360px, 38svh, 460px) !important;
-      }
-      .wp-dots {
-        bottom: calc(clamp(360px, 38svh, 460px) + var(--aa-gap) * 2);
-      }
-      .wp-slot { height: 92px; }
-      .dashboard.no-map .slot-b-card .ym-launch-btn { min-height: 48px !important; height: 48px !important; }
-      .dashboard.no-map .slot-b-card .station-btn { height: 44px !important; min-height: 44px !important; font-size: 16px !important; }
-      .dashboard.no-map .slot-b-card #btn-radio-toggle.radio-play-btn { height: 60px !important; min-width: 124px !important; width: 124px !important; }
-      .dashboard.no-map .slot-b-card .radio-step-btn { width: 56px !important; height: 56px !important; }
-    }
-    @media (orientation: portrait) {
-      .dashboard.no-map > .middle-col {
-        height: auto !important;
-        grid-template-columns: 1fr 1fr !important;
-        grid-template-rows: auto auto !important;
-      }
-      .wp-dots { display: none !important; }
-    }
-  
-    /* Крупные иконки контактов в 4-карточном режиме без карты */
-    .dashboard.no-map .speed-dial-card {
-      padding: 14px !important;
-    }
-    .dashboard.no-map .contact-item {
-      gap: 8px !important;
-    }
-    .dashboard.no-map .contact-avatar {
-      width: clamp(64px, 28cqh, 96px) !important;
-      height: clamp(64px, 28cqh, 96px) !important;
-      font-size: clamp(26px, 12cqh, 40px) !important;
-    }
-    .dashboard.no-map .contact-name {
-      font-size: clamp(14px, 5.8cqh, 19px) !important;
-      max-width: 100% !important;
-    }
-
-    /* Капсула скорости в правом верхнем углу режима обоев */
     .wp-speed-pill {
       position: fixed;
-      top: calc(var(--aa-gap) + 6px);
-      right: calc(var(--aa-gap) + 6px);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 22px;
-      border-radius: 99px;
+      top: calc(var(--bento-gap) + 6px);
+      right: calc(var(--bento-gap) + 6px);
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 22px; border-radius: 99px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(18, 20, 24, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      color: #ffffff;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      z-index: 660;
-      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+      background: rgba(16, 21, 30, 0.88);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      color: #ffffff; font-family: inherit; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38); z-index: 6;
     }
-    .wp-speed-pill:active { transform: scale(0.95); }
-    .wp-speed-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #22e5f5;
-      box-shadow: 0 0 10px rgba(34, 229, 245, 0.7);
-      flex-shrink: 0;
+    .wp-speed-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent-blue); box-shadow: 0 0 10px rgba(26, 140, 255, 0.7); }
+    .wp-speed-val { font-size: 26px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+    .wp-speed-unit { font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.72); }
+    .wp-speed-pill.overspeed { background: rgba(185, 28, 28, 0.92); border-color: #fca5a5; }
+    .wp-speed-pill.overspeed .wp-speed-dot { background: #fef08a; }
+
+    .wp-picker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .wp-slot {
+      height: 68px; border-radius: 16px; border: 2px solid var(--border-card);
+      background-size: cover; background-position: center;
+      display: flex; align-items: flex-end; justify-content: flex-end; padding: 6px; cursor: pointer;
     }
-    .wp-speed-val {
-      font-size: 26px;
-      font-weight: 800;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-    .wp-speed-unit {
-      font-size: 15px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.72);
-    }
-    .wp-speed-pill.overspeed {
-      background: rgba(185, 28, 28, 0.92);
-      border-color: #fca5a5;
-    }
-    .wp-speed-pill.overspeed .wp-speed-dot {
-      background: #fef08a;
-      box-shadow: 0 0 10px rgba(254, 240, 138, 0.9);
+    .wp-slot span { background: rgba(0, 0, 0, 0.58); color: #fff; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+    .wp-slot.active { border-color: var(--accent-blue); box-shadow: 0 0 0 3px var(--aa-pill-bg); }
+
+    /* Портретная ориентация (fallback) */
+    @media (orientation: portrait) {
+      body { overflow: auto !important; }
+      .dashboard {
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: auto auto minmax(340px, 46vh) auto auto !important;
+        height: auto !important;
+        min-height: 100svh !important;
+      }
+      .dashboard #clock-widget-card { grid-column: 1 !important; grid-row: 1 !important; }
+      .dashboard #weather-widget-card { grid-column: 2 !important; grid-row: 1 !important; }
+      .dashboard > .nav-container { grid-column: 1 / -1 !important; grid-row: 3 !important; }
+      .dashboard .slot-b-card { grid-column: 1 / -1 !important; grid-row: 2 !important; }
+      .dashboard #speed-dial-container { grid-column: 1 / -1 !important; grid-row: 4 !important; }
+      .dashboard > .sidebar { grid-column: 1 / -1 !important; grid-row: 5 !important; }
+      .dialer-drawer, .modal-card, .modal-card.wide { width: min(560px, 94vw) !important; margin: 10px !important; height: calc(100svh - 20px) !important; }
     }
 
+    /* Адаптация под 2.5K (2560px) Deepal S05 */
     @media (min-width: 2200px) {
-      .dashboard.no-map .contact-avatar {
-        width: clamp(88px, 29cqh, 128px) !important;
-        height: clamp(88px, 29cqh, 128px) !important;
-        font-size: clamp(34px, 13cqh, 52px) !important;
+      :root {
+        --dock-h: 98px;
+        --bento-gap: 18px;
+        --aa-gap: 18px;
       }
-      .dashboard.no-map .contact-name {
-        font-size: clamp(18px, 6cqh, 24px) !important;
-      }
-      .wp-speed-pill {
-        padding: 16px 30px;
-        gap: 14px;
-      }
-      .wp-speed-dot { width: 16px; height: 16px; }
+      .nav-btn { min-width: 88px !important; height: 72px !important; min-height: 72px !important; padding: 0 26px !important; border-radius: 20px !important; }
+      .slot-b-card { padding: 20px !important; gap: 14px !important; }
+      .slot-b-card > .radio-hero { margin: 0 -20px -20px -20px !important; width: calc(100% + 40px) !important; }
+      .slot-b-card .radio-right-col { padding: 18px 20px 20px 20px !important; gap: 14px !important; }
+      .slot-b-card #btn-radio-toggle.radio-play-btn { min-width: 136px !important; width: 136px !important; height: 68px !important; border-radius: 20px !important; }
+      .slot-b-card #btn-radio-toggle.radio-play-btn svg { width: 32px !important; height: 32px !important; }
+      .slot-b-card .radio-step-btn { width: 64px !important; height: 64px !important; }
+      .slot-b-card .radio-step-btn svg { width: 28px !important; height: 28px !important; }
+      .dialer-drawer, .modal-card, .modal-card.wide { width: min(980px, calc(100vw - 36px)) !important; padding: 28px 30px !important; border-radius: 32px !important; }
+      .keyboard.kb-num-mode { width: 600px !important; }
+      .ss-radio-bar { padding: 24px 44px !important; gap: 38px !important; bottom: 64px !important; }
+      .ss-radio-name { font-size: 42px !important; max-width: 640px !important; }
+      .ss-radio-btn { width: 104px !important; height: 104px !important; font-size: 40px !important; }
+      .dashboard.no-map { grid-template-rows: 1fr clamp(340px, 36svh, 440px) var(--dock-h) !important; }
+      .wp-dots { bottom: calc(var(--dock-h) + clamp(340px, 36svh, 440px) + var(--bento-gap) * 3); }
+      .wp-speed-pill { padding: 16px 30px; gap: 14px; }
       .wp-speed-val { font-size: 36px; }
       .wp-speed-unit { font-size: 20px; }
-    }
-  
-    /* Точное выравнивание боковых и нижнего отступов плеера под кнопки выше */
-    .slot-b-card > .radio-hero {
-      padding: 0 !important;
-      margin: 0 -16px -16px -16px !important;
-      width: calc(100% + 32px) !important;
-      box-sizing: border-box !important;
-    }
-    .slot-b-card .radio-right-col {
-      box-sizing: border-box !important;
-      padding: 14px 16px 16px 16px !important;
-    }
-    .dashboard.no-map .slot-b-card > .radio-hero {
-      padding: 0 !important;
-      margin: 0 -14px -12px -14px !important;
-      width: calc(100% + 28px) !important;
-    }
-    .dashboard.no-map .slot-b-card .radio-right-col {
-      padding: 10px 14px 12px 14px !important;
-    }
-    @media (min-width: 2200px) {
-      .slot-b-card > .radio-hero {
-        padding: 0 !important;
-        margin: 0 -24px -24px -24px !important;
-        width: calc(100% + 48px) !important;
-      }
-      .slot-b-card .radio-right-col {
-        padding: 18px 24px 24px 24px !important;
-      }
+      .wp-slot { height: 92px; }
+      .maneuver-banner { top: 108px !important; }
+      .left-map-controls { top: 220px !important; }
     }
   </style>
 </head>
@@ -4503,7 +4065,7 @@
     function setCarMapView(latlng, zoom) {
       const z = (typeof zoom === 'number') ? zoom : map.getZoom();
       const dash = document.getElementById('dashboard');
-      if (window.matchMedia && window.matchMedia('(orientation: landscape)').matches && dash && !dash.classList.contains('no-map')) {
+      if (false && dash && !dash.classList.contains('no-map')) {
         const rightCol = document.querySelector('.middle-col');
         const sidebarEl = document.querySelector('.sidebar');
         const rightW = rightCol ? rightCol.getBoundingClientRect().width : 0;
