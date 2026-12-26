@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -2740,6 +2739,179 @@
       .wp-slot { height: 92px; }
       .maneuver-banner { top: 108px !important; }
       .left-map-controls { top: 220px !important; }
+    }
+  
+    /* === МЕНЮ СЛЕВА + КОМПАКТНАЯ КАРТОЧКА КОНТАКТОВ (4 В ОДНУ ЛИНИЮ) === */
+    :root {
+      --left-dock-w: 80px;
+    }
+
+    .dashboard {
+      grid-template-columns: var(--left-dock-w) minmax(260px, 0.96fr) minmax(0, 1.9fr) minmax(280px, 1.05fr) !important;
+      grid-template-rows: minmax(0, 1fr) minmax(112px, 0.36fr) !important;
+    }
+
+    /* Вертикальное меню слева */
+    .dashboard > .sidebar {
+      grid-column: 1 !important;
+      grid-row: 1 / 3 !important;
+      width: var(--left-dock-w) !important;
+      height: 100% !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      align-items: center !important;
+      padding: 12px 6px !important;
+      gap: 8px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+    }
+    .nav-btn {
+      width: 56px !important;
+      min-width: 56px !important;
+      height: 56px !important;
+      min-height: 56px !important;
+      padding: 0 !important;
+      border-radius: 16px !important;
+    }
+
+    /* Колонка 2: Часы сверху, компактные контакты снизу (в 2 раза ниже) */
+    .dashboard #clock-widget-card {
+      grid-column: 2 !important;
+      grid-row: 1 !important;
+    }
+    .dashboard #speed-dial-container {
+      grid-column: 2 !important;
+      grid-row: 2 !important;
+      padding: 10px 12px !important;
+    }
+
+    /* 4 иконки контактов в одну линию */
+    .speed-dial-grid {
+      grid-template-columns: repeat(4, 1fr) !important;
+      grid-template-rows: 1fr !important;
+      gap: 6px !important;
+      height: 100% !important;
+      align-items: center !important;
+    }
+    .contact-item {
+      gap: 5px !important;
+    }
+    .contact-avatar {
+      width: clamp(42px, 44cqh, 62px) !important;
+      height: clamp(42px, 44cqh, 62px) !important;
+      font-size: clamp(18px, 19cqh, 26px) !important;
+    }
+    .contact-name {
+      font-size: clamp(11px, 11cqh, 14px) !important;
+      max-width: 100% !important;
+    }
+
+    /* Колонка 3: Карта на всю высоту */
+    .dashboard > .nav-container {
+      grid-column: 3 !important;
+      grid-row: 1 / 3 !important;
+    }
+
+    /* Колонка 4: Погода сверху, Радио/Музыка снизу */
+    .dashboard #weather-widget-card {
+      grid-column: 4 !important;
+      grid-row: 1 !important;
+      height: 100% !important;
+    }
+    .dashboard .slot-b-card {
+      grid-column: 4 !important;
+      grid-row: 2 !important;
+      height: 100% !important;
+    }
+    /* Чтобы радио оставалось крупным, правая колонка делит высоту 40/60 независимо от левой */
+    .dashboard {
+      grid-template-rows: minmax(0, 0.72fr) minmax(0, 0.56fr) minmax(112px, 0.36fr) !important;
+    }
+    .dashboard > .sidebar { grid-row: 1 / 4 !important; }
+    .dashboard #clock-widget-card { grid-row: 1 / 3 !important; }
+    .dashboard #speed-dial-container { grid-row: 3 !important; }
+    .dashboard > .nav-container { grid-row: 1 / 4 !important; }
+    .dashboard #weather-widget-card { grid-row: 1 !important; }
+    .dashboard .slot-b-card { grid-row: 2 / 4 !important; }
+
+    /* Выезжающие панели открываются справа от левого меню на всю высоту */
+    .dialer-drawer, .modal-card, .modal-card.wide {
+      margin: var(--bento-gap) var(--bento-gap) var(--bento-gap) calc(var(--left-dock-w) + var(--bento-gap) * 2) !important;
+      height: calc(100svh - var(--bento-gap) * 2) !important;
+      width: min(680px, calc(100vw - var(--left-dock-w) - var(--bento-gap) * 3)) !important;
+    }
+
+    /* Режим без карты: меню слева, 4 карточки в ряд снизу */
+    .dashboard.no-map {
+      grid-template-columns: var(--left-dock-w) 0.85fr 1.6fr 0.85fr 1.1fr !important;
+      grid-template-rows: 1fr clamp(260px, 38svh, 340px) !important;
+    }
+    .dashboard.no-map > .sidebar { grid-column: 1 !important; grid-row: 1 / 3 !important; }
+    .dashboard.no-map #clock-widget-card { grid-column: 2 !important; grid-row: 2 !important; }
+    .dashboard.no-map .slot-b-card { grid-column: 3 !important; grid-row: 2 !important; }
+    .dashboard.no-map #weather-widget-card { grid-column: 4 !important; grid-row: 2 !important; }
+    .dashboard.no-map #speed-dial-container { grid-column: 5 !important; grid-row: 2 !important; }
+    .dashboard.no-map .wp-dots {
+      left: calc(var(--left-dock-w) + var(--bento-gap) * 2);
+      bottom: calc(clamp(260px, 38svh, 340px) + var(--bento-gap) * 2);
+    }
+
+    @media (min-width: 2200px) {
+      :root {
+        --left-dock-w: 100px;
+      }
+      .dashboard {
+        grid-template-columns: var(--left-dock-w) minmax(360px, 0.92fr) minmax(0, 1.95fr) minmax(420px, 1.05fr) !important;
+        grid-template-rows: minmax(0, 0.72fr) minmax(0, 0.56fr) minmax(146px, 0.34fr) !important;
+      }
+      .nav-btn {
+        width: 72px !important;
+        min-width: 72px !important;
+        height: 72px !important;
+        min-height: 72px !important;
+        border-radius: 20px !important;
+      }
+      .contact-avatar {
+        width: clamp(54px, 46cqh, 80px) !important;
+        height: clamp(54px, 46cqh, 80px) !important;
+        font-size: clamp(24px, 20cqh, 34px) !important;
+      }
+      .contact-name {
+        font-size: clamp(14px, 11cqh, 18px) !important;
+      }
+      .dialer-drawer, .modal-card, .modal-card.wide {
+        width: min(980px, calc(100vw - var(--left-dock-w) - var(--bento-gap) * 3)) !important;
+      }
+      .dashboard.no-map {
+        grid-template-rows: 1fr clamp(340px, 36svh, 440px) !important;
+      }
+      .dashboard.no-map .wp-dots {
+        bottom: calc(clamp(340px, 36svh, 440px) + var(--bento-gap) * 2);
+      }
+    }
+
+    @media (orientation: portrait) {
+      .dashboard {
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: auto auto minmax(340px, 46vh) auto auto !important;
+      }
+      .dashboard > .sidebar {
+        grid-column: 1 / -1 !important;
+        grid-row: 5 !important;
+        width: 100% !important;
+        height: auto !important;
+        flex-direction: row !important;
+      }
+      .dashboard #clock-widget-card { grid-column: 1 !important; grid-row: 1 !important; }
+      .dashboard #weather-widget-card { grid-column: 2 !important; grid-row: 1 !important; }
+      .dashboard .slot-b-card { grid-column: 1 / -1 !important; grid-row: 2 !important; }
+      .dashboard > .nav-container { grid-column: 1 / -1 !important; grid-row: 3 !important; }
+      .dashboard #speed-dial-container { grid-column: 1 / -1 !important; grid-row: 4 !important; }
+      .dialer-drawer, .modal-card, .modal-card.wide {
+        margin: 10px !important;
+        width: min(560px, 94vw) !important;
+        height: calc(100svh - 20px) !important;
+      }
     }
   </style>
 </head>
